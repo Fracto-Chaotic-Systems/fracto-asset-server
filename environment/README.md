@@ -220,3 +220,9 @@ completeness, concurrency, resources and a fresh subsequent rename.
 A record may carry `effects` (see `@fracto/sdk/FractoMaterialEffects.js`; v1 `fire`).
 Listings and the material construction runtime include the normalized list as
 `effects`; an invalid list is returned as `[]` so one bad record never breaks a listing.
+
+`media_feed.js` serves read-only media feeds at `/media-runtime` (public, GET only):
+`/feeds/<feed>` lists the current media of the feed's folder (`models/media/feeds.json`)
+with `no-cache`, and `/feeds/<feed>/files/<id>/<sha256>.<ext>` serves a current item's file
+with immutable caching after verifying its checksum. It reads catalog files only, with no
+registry or database, so feeds work like published runtime content.
