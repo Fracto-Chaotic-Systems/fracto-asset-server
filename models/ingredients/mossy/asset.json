@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "mossy",
+  "version": "1.0.0",
+  "name": "mossy",
+  "description": "Imported environment asset.",
+  "category": "environment",
+  "model_category": "material",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "import_fingerprint": "39c429d95a9a3b9c49018eabe360b8fe67b7a8bfc495b6d0982d9fdf12a7d203",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported from a selected local folder. Creator and license details need review."
+  },
+  "sources": [
+    {
+      "path": "source/files/MossyRocks_blend.zip",
+      "format": "zip",
+      "sha256": "2449ef72688f8ec7021f1be5bdd0827fa2c2c648c53f5a50de10f3aa76b99311",
+      "bytes": 4960714
+    }
+  ],
+  "working_files": [
+    "source/extracted/MossyRocks_blend/Mossy Rocks.blend",
+    "working/blender-export.json"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "runtime/model.glb",
+    "format": "glb",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/MossyRocks_blend.zip",
+      "source/extracted/MossyRocks_blend/Mossy Rocks.blend",
+      "runtime/model.glb"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-11-28",
+      "action": "derive-runtime",
+      "description": "Exported the Blender source to a separate GLB for Inventory. Evaluated modifiers for the static preview; original .blend and texture files are unchanged. Review procedural materials and scale. "
+    },
+    {
+      "date": "2026-11-28",
+      "action": "delete-model",
+      "description": "Removed the model from the inventory; files and provenance retained."
+    }
+  ],
+  "conversion": {
+    "source": "source/extracted/MossyRocks_blend/Mossy Rocks.blend",
+    "path": "runtime/model.glb",
+    "format": "glb",
+    "report_file": "working/blender-export.json",
+    "report": {
+      "blender_version": "3.4.1",
+      "warnings": [],
+      "particles": {
+        "configured_particles": 0,
+        "evaluated_instances": 0,
+        "preview_instances": 0,
+        "triangle_budget": 500000
+      },
+      "mesh_objects": 4,
+      "materials": 1,
+      "source_unit_scale": 1,
+      "source_unit_system": "NONE",
+      "export": "glb",
+      "original_saved": false
+    }
+  },
+  "archived": true
+}

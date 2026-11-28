@@ -54,7 +54,12 @@ accepted input limits are documented in `components/README.md`.
 doorway materials (stone-pillar, stone-lintel, stone-wall-block-large/-medium/-small)
 into each asset's `runtime/`. NumPy + Pillow only; deterministic. Geometry is in
 meters (Y up, grounded, centred) with rounded, chipped edges. Two tileable JPEG sets
-(base color, normal, roughness): weathered granite for the wall blocks and a pale
-limestone for the pillar and lintel, so the doorway frame stands out (`STYLES`).
+(base color, normal, roughness): generated weathered granite for the wall blocks;
+the pillar and lintel use the ambientCG Granite003A scan (CC0) preserved in their
+source/files, with roughness remapped from polished to honed and a 1 m tile (`STYLES`).
 Re-running rewrites the GLBs, so record a new version in each asset.json when the
 output changes.
+
+`package_surface_archive.py <id> <archive> <prefix> [--meters N]` packages a preserved PBR
+texture archive (ambientCG layout) in an asset folder as a floor surface: the color map
+unchanged as the floor texture and a one-tile preview GLB. Used for `ground-079s`.

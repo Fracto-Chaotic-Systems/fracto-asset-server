@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "mossy-2",
+  "version": "1.0.0",
+  "name": "mossy",
+  "description": "Imported environment asset.",
+  "category": "environment",
+  "model_category": "material",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "import_fingerprint": "7ecbf2ae7bdb278ac3b94b62611140e6f37c8ea097fd626956ca267aa6f07f2a",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported from a selected local folder. Creator and license details need review."
+  },
+  "sources": [
+    {
+      "path": "source/files/MossyRocks_blend.zip",
+      "format": "zip",
+      "sha256": "2449ef72688f8ec7021f1be5bdd0827fa2c2c648c53f5a50de10f3aa76b99311",
+      "bytes": 4960714
+    },
+    {
+      "path": "source/files/MossyRocks_obj.zip",
+      "format": "zip",
+      "sha256": "231ea1429505580473b9ea0233810684d25112961583a5446bbd86e04e37732d",
+      "bytes": 4802736
+    }
+  ],
+  "working_files": [
+    "source/extracted/MossyRocks_obj/Mossy Rock 1.obj"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "source/extracted/MossyRocks_obj/Mossy Rock 1.obj",
+    "format": "obj",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/MossyRocks_blend.zip",
+      "source/extracted/MossyRocks_blend/Mossy Rocks.blend",
+      "source/files/MossyRocks_obj.zip",
+      "source/extracted/MossyRocks_obj/Colormap.jpg",
+      "source/extracted/MossyRocks_obj/Mossy Rock 1.mtl",
+      "source/extracted/MossyRocks_obj/Mossy Rock 1.obj",
+      "source/extracted/MossyRocks_obj/Mossy Rock 2.mtl",
+      "source/extracted/MossyRocks_obj/Mossy Rock 2.obj",
+      "source/extracted/MossyRocks_obj/Mossy Rock 3.mtl",
+      "source/extracted/MossyRocks_obj/Mossy Rock 3.obj",
+      "source/extracted/MossyRocks_obj/Normalmap.jpg"
+    ],
+    "units": "unverified",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-11-28",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    }
+  ],
+  "folder_path": "terrain/rocks"
+}

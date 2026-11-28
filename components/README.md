@@ -42,3 +42,23 @@ Then deploy the release directory with the asset service and explicitly select i
 manifest in the consuming game's release binding. Publishing creates a new hash;
 editing an authoring document never changes an existing game release. The authoring
 description remains in the data service and is excluded from runtime manifests.
+
+## Publishing for play
+
+`publications.js` publishes a saved component as one decision: it fetches the
+saved revision from the data service, rebases each authored variant onto it and
+requires it to still apply, packages it with `publish_component`, applies the
+lossless Meshopt step to every GLB of at least 1 MB that supports it, and prepends
+an entry to `published/<key>/publications.json` (atomic replace). Entries hold the
+release, source revision and scene hash, the previous release, the time, the
+user's one-line message and the carried variants; the newest is the game's release.
+The key comes from the existing log for the component, otherwise from its name.
+Publishes run one at a time; an unchanged scene is rejected (`already_published`).
+
+`publication_routes.js` mounts at `/component-publications` (authorized like other
+authoring routes, trusted UI origin for POST): `GET ?component_id=` returns the
+log or null; `POST {component_id, message}` publishes. The runtime router serves
+the log read-only at `/component-runtime/<key>/publications.json` with `no-cache`.
+Public nginx blocks the publish route; publishing is a lab step. Each publish
+writes the unoptimized and the optimized release directories (~95 MB for the
+grass strip); git stores unchanged files once, but disk use grows with each publish.

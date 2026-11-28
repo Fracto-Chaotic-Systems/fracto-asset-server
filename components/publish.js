@@ -91,7 +91,14 @@ export async function publish_component({
                   format: null,
                   resources: [component.floor.texture_file],
                 }
-              : descriptor.runtime;
+              : {
+                  // Manifests carry only these fields; live-only extras such as
+                  // fire `effects` are not part of a published package yet.
+                  id: descriptor.runtime.id,
+                  model: descriptor.runtime.model,
+                  format: descriptor.runtime.format,
+                  resources: descriptor.runtime.resources,
+                };
           const file_paths = {};
           materials.push({
             material: { id: ref.id, revision: ref.revision, construction },

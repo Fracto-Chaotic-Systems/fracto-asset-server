@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "key": "grass-strip",
+  "component_id": "0bb37175-0459-49bf-b5fc-f918bf090563",
+  "entries": [
+    {
+      "release": "3d9561803474afa04783cf66e140f5b504f51e516fcecf9b439b1a21c261fd7f",
+      "source_revision": 21,
+      "source_document_sha256": "b114eed8f8f932e826fae1e314951748bb8743fcb99a2fede630b438a7d5491c",
+      "previous_release": "c538d51e3634fdfed21e334b1ff90f7c131ddf18a9cd50b04980ca4eff323769",
+      "published_at": "2026-11-28T17:59:08.474Z",
+      "message": "Darker shadows on the new soil",
+      "variants": [
+        {
+          "key": "ladybug-zoomies",
+          "name": "Ladybug zoomies",
+          "revision": 9,
+          "base": {
+            "component_id": "0bb37175-0459-49bf-b5fc-f918bf090563",
+            "scene_revision": 21
+          },
+          "role_groups": {
+            "grass_cover": "4e31f7e0-3eda-4344-9966-7e79da33273b",
+            "walking_insects": "854b759b-83ed-42fc-929a-5b460126651e",
+            "edge_softening": "33b60781-50f4-4466-a514-3f14272e4b4f",
+            "unique_pebbles": "d38a349b-591e-44d7-af47-496060bb801a"
+          },
+          "overrides": [
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "motion.algorithm"
+              },
+              "operation": "replace",
+              "value": "facing-wander-v1"
+            },
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "motion.speed_mps"
+              },
+              "operation": "multiply",
+              "value": 8
+            },
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "walk_clip.playback_rate"
+              },
+              "operation": "multiply",
+              "value": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "release": "c538d51e3634fdfed21e334b1ff90f7c131ddf18a9cd50b04980ca4eff323769",
+      "source_revision": 20,
+      "source_document_sha256": "8d170eb9fd04e86dec67eeb40662b38be30193b4c334453bf537162463aa76d0",
+      "previous_release": "d3c10f00d5b6585b4a4bc311b4c3ccf324ed2b8ecfb4106582886683414f74c4",
+      "published_at": "2026-11-28T16:35:37.000Z",
+      "message": "Darker shadows on the light soil: sky light 0.8",
+      "variants": [
+        {
+          "key": "ladybug-zoomies",
+          "name": "Ladybug zoomies",
+          "revision": 9,
+          "base": {
+            "component_id": "0bb37175-0459-49bf-b5fc-f918bf090563",
+            "scene_revision": 20
+          },
+          "role_groups": {
+            "grass_cover": "4e31f7e0-3eda-4344-9966-7e79da33273b",
+            "walking_insects": "854b759b-83ed-42fc-929a-5b460126651e",
+            "edge_softening": "33b60781-50f4-4466-a514-3f14272e4b4f",
+            "unique_pebbles": "d38a349b-591e-44d7-af47-496060bb801a"
+          },
+          "overrides": [
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "motion.algorithm"
+              },
+              "operation": "replace",
+              "value": "facing-wander-v1"
+            },
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "motion.speed_mps"
+              },
+              "operation": "multiply",
+              "value": 8
+            },
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "walk_clip.playback_rate"
+              },
+              "operation": "multiply",
+              "value": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "release": "d3c10f00d5b6585b4a4bc311b4c3ccf324ed2b8ecfb4106582886683414f74c4",
+      "source_revision": 19,
+      "source_document_sha256": "cc2ebf3cee4c6ae0feee7804a0d7f8177be27568def72efb8134ffe533c700a8",
+      "previous_release": "bd9af53adc6de4a1be2b1bf8a789ef99fa5bd6399dcedf35b0db1d5a655caf69",
+      "published_at": "2026-11-28T16:25:23.000Z",
+      "message": "New ground: ambientCG Ground079S soil replaces dry_dirt",
+      "variants": [
+        {
+          "key": "ladybug-zoomies",
+          "name": "Ladybug zoomies",
+          "revision": 8,
+          "base": {
+            "component_id": "0bb37175-0459-49bf-b5fc-f918bf090563",
+            "scene_revision": 19
+          },
+          "role_groups": {
+            "grass_cover": "4e31f7e0-3eda-4344-9966-7e79da33273b",
+            "walking_insects": "854b759b-83ed-42fc-929a-5b460126651e",
+            "edge_softening": "33b60781-50f4-4466-a514-3f14272e4b4f",
+            "unique_pebbles": "d38a349b-591e-44d7-af47-496060bb801a"
+          },
+          "overrides": [
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "motion.algorithm"
+              },
+              "operation": "replace",
+              "value": "facing-wander-v1"
+            },
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "motion.speed_mps"
+              },
+              "operation": "multiply",
+              "value": 8
+            },
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "walk_clip.playback_rate"
+              },
+              "operation": "multiply",
+              "value": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "release": "bd9af53adc6de4a1be2b1bf8a789ef99fa5bd6399dcedf35b0db1d5a655caf69",
+      "source_revision": 17,
+      "source_document_sha256": "e734fc425c2d1b8438510e10783af8b37c766c2e8fa49712f83aaa451d83bb5d",
+      "previous_release": null,
+      "published_at": "2026-11-25T19:31:09.000Z",
+      "message": "Grass strip with shelter grass, 84 buried rocks and grounded roots; lossless grass compression",
+      "variants": [
+        {
+          "key": "ladybug-zoomies",
+          "name": "Ladybug zoomies",
+          "revision": 7,
+          "base": {
+            "component_id": "0bb37175-0459-49bf-b5fc-f918bf090563",
+            "scene_revision": 17
+          },
+          "role_groups": {
+            "grass_cover": "4e31f7e0-3eda-4344-9966-7e79da33273b",
+            "walking_insects": "854b759b-83ed-42fc-929a-5b460126651e",
+            "edge_softening": "33b60781-50f4-4466-a514-3f14272e4b4f",
+            "unique_pebbles": "d38a349b-591e-44d7-af47-496060bb801a"
+          },
+          "overrides": [
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "motion.algorithm"
+              },
+              "operation": "replace",
+              "value": "facing-wander-v1"
+            },
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "motion.speed_mps"
+              },
+              "operation": "multiply",
+              "value": 8
+            },
+            {
+              "target": {
+                "role": "walking_insects",
+                "property": "walk_clip.playback_rate"
+              },
+              "operation": "multiply",
+              "value": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

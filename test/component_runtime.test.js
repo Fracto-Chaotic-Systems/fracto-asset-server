@@ -51,6 +51,8 @@ async function fixture(t) {
       model: "tree.glb",
       format: "glb",
       resources: ["tree.glb"],
+      // The live catalog also returns effects; manifests must omit them.
+      effects: [],
     },
   };
   const options = {

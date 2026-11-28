@@ -2,9 +2,11 @@
 
 Writes runtime/<name>.glb into each asset folder under models/ingredients/. Pure
 NumPy + Pillow, deterministic (fixed seeds), meters, Y up, grounded and centred.
-Two tileable texture sets (base color, normal, roughness), embedded as JPEG so
-each GLB is self-contained: darker weathered granite for the wall blocks, and a
-pale, finer limestone for the pillars and lintel so the doorway frame stands out.
+Texture sets (base color, normal, roughness) are embedded as JPEG so each GLB is
+self-contained: a generated darker weathered granite for the wall blocks, and for
+the pillars and lintel the authentic ambientCG Granite003A scan (CC0) preserved in
+those assets' source/files, lighter than the wall so the doorway frame stands out.
+A generated pale limestone style remains available.
 
     python servers/fracto-asset-server/scripts/generate_stone_materials.py [--only id ...]
 """
@@ -12,6 +14,7 @@ import argparse
 import io
 import json
 import struct
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -23,8 +26,8 @@ TEXTURE_METERS = 1.6  # one texture tile covers 1.6 m of stone surface
 
 # id: (file stem, width x, height y, depth z, edge radius, top taper, face bulge, chip depth, seed, uv offset, style)
 PIECES = {
-    "stone-pillar": ("stone_pillar", 1.0, 2.5, 0.8, 0.045, 0.06, 0.006, 0.035, 11, (0.13, 0.41), "pale_limestone"),
-    "stone-lintel": ("stone_lintel", 5.2, 0.55, 0.95, 0.05, 0.0, 0.008, 0.04, 23, (0.57, 0.08), "pale_limestone"),
+    "stone-pillar": ("stone_pillar", 1.0, 2.5, 0.8, 0.045, 0.06, 0.006, 0.035, 11, (0.13, 0.41), "ambientcg_granite003a"),
+    "stone-lintel": ("stone_lintel", 5.2, 0.55, 0.95, 0.05, 0.0, 0.008, 0.04, 23, (0.57, 0.08), "ambientcg_granite003a"),
     "stone-wall-block-large": ("stone_wall_block_large", 1.8, 0.7, 0.6, 0.04, 0.0, 0.012, 0.03, 31, (0.31, 0.72), "weathered_granite"),
     "stone-wall-block-medium": ("stone_wall_block_medium", 1.2, 0.7, 0.6, 0.04, 0.0, 0.012, 0.03, 37, (0.84, 0.25), "weathered_granite"),
     "stone-wall-block-small": ("stone_wall_block_small", 0.75, 0.7, 0.6, 0.04, 0.0, 0.012, 0.03, 41, (0.46, 0.93), "weathered_granite"),
@@ -36,6 +39,12 @@ STYLES = {
                               light_specks=0.25, lichen=0.7, pale=0.6, cracks=0.35, relief=1.0),
     "pale_limestone": dict(seed=19, base=(0.86, 0.82, 0.73), variation=0.6, grime=0.10, dark_specks=0.12,
                            light_specks=0.08, lichen=0.22, pale=0.25, cracks=0.12, relief=0.75),
+    # Authentic scan. The pack's roughness is a polished slab (~0.03); it is
+    # remapped into a honed, weathered range keeping its pattern. One tile = 1 m.
+    # Brightened (linear-light gain) so the frame stays lighter than the wall.
+    "ambientcg_granite003a": dict(archive="stone-pillar/source/files/Granite003A_1K-JPG.zip",
+                                  prefix="Granite003A_1K-JPG", roughness=(0.55, 0.80), meters=1.0,
+                                  brightness=1.65),
 }
 
 
@@ -104,6 +113,36 @@ def stone_textures(seed=7, base=(0.60, 0.585, 0.55), variation=1.0, grime=0.22, 
         "base": jpeg(base_color, 88),
         "normal": jpeg(normal, 92),
         "roughness": jpeg(mr, 85),
+        "meters": TEXTURE_METERS,
+    }
+
+
+def archive_textures(archive, prefix, roughness, meters, brightness=1.0):
+    """Texture set from a preserved PBR archive: the OpenGL normal map is embedded
+    byte-for-byte; roughness is rescaled into `roughness` (lo, hi); the color map is
+    embedded unchanged at brightness 1, otherwise scaled in linear light."""
+    with zipfile.ZipFile(MODELS / archive) as zipped:
+        read = lambda name: zipped.read(f"{prefix}_{name}.jpg")
+        color, normal, rough = read("Color"), read("NormalGL"), read("Roughness")
+    r = np.asarray(Image.open(io.BytesIO(rough)).convert("L"), float) / 255
+    lo, hi = np.percentile(r, [1, 99])
+    r = roughness[0] + (roughness[1] - roughness[0]) * np.clip((r - lo) / max(hi - lo, 1e-6), 0, 1)
+    mr = np.dstack([np.ones_like(r), r, np.zeros_like(r)])  # glTF: G roughness, B metal
+    image = Image.fromarray((mr * 255).round().astype(np.uint8), "RGB")
+    buffer = io.BytesIO()
+    image.save(buffer, "JPEG", quality=90, optimize=True)
+    color_image = Image.open(io.BytesIO(color)).convert("RGB")
+    if brightness != 1.0:
+        linear = (np.asarray(color_image, float) / 255) ** 2.2 * brightness
+        color_image = Image.fromarray((np.clip(linear, 0, 1) ** (1 / 2.2) * 255).round().astype(np.uint8), "RGB")
+        out = io.BytesIO()
+        color_image.save(out, "JPEG", quality=92, optimize=True)
+        color = out.getvalue()
+    return {
+        "base": (color, color_image),
+        "normal": (normal, None),
+        "roughness": (buffer.getvalue(), image),
+        "meters": meters,
     }
 
 
@@ -144,7 +183,7 @@ def axis_samples(half, radius, step, segments=4):
     return np.concatenate([-band[::-1], core, band])
 
 
-def stone_block(size, radius, taper, bulge, chip, seed, uv_offset, step=0.035):
+def stone_block(size, radius, taper, bulge, chip, seed, uv_offset, step=0.035, texture_meters=TEXTURE_METERS):
     """Rounded, weathered block: per-face grids projected onto a rounded box,
     then displaced along the surface normal (face bulge, edge chips)."""
     half = np.array(size) / 2
@@ -176,7 +215,7 @@ def stone_block(size, radius, taper, bulge, chip, seed, uv_offset, step=0.035):
                 uv = np.stack([q[:, 0], q[:, 2] * sign], 1)
             positions.append(p)
             normals_in.append(direction)
-            uvs.append(uv / TEXTURE_METERS + np.array(uv_offset))
+            uvs.append(uv / texture_meters + np.array(uv_offset))
             nu, nv = len(su), len(sv)
             idx = np.arange(nu * nv).reshape(nu, nv) + offset
             a, b = idx[:-1, :-1].ravel(), idx[1:, :-1].ravel()
@@ -299,14 +338,18 @@ def main():
     parser.add_argument("--only", nargs="*", default=None)
     parser.add_argument("--texture-preview", type=Path, default=None)
     args = parser.parse_args()
-    textures = {name: stone_textures(**style) for name, style in STYLES.items()}
+    textures = {
+        name: archive_textures(**style) if "archive" in style else stone_textures(**style)
+        for name, style in STYLES.items()
+    }
     if args.texture_preview:
         for name, maps in textures.items():
             maps["base"][1].save(args.texture_preview.with_name(f"{args.texture_preview.stem}_{name}.png"))
     for asset_id, (stem, sx, sy, sz, radius, taper, bulge, chip, seed, uv_offset, style) in PIECES.items():
         if args.only and asset_id not in args.only:
             continue
-        mesh = stone_block((sx, sy, sz), radius, taper, bulge, chip, seed, uv_offset)
+        mesh = stone_block((sx, sy, sz), radius, taper, bulge, chip, seed, uv_offset,
+                           texture_meters=textures[style]["meters"])
         out = MODELS / asset_id / "runtime" / f"{stem}.glb"
         out.parent.mkdir(parents=True, exist_ok=True)
         write_glb(out, stem, mesh, textures[style], style)

@@ -6,6 +6,8 @@ import {
   component_runtime_json,
   COMPONENT_RUNTIME_MANIFEST_LIMIT,
 } from "@fracto/sdk/FractoComponentRuntime.js";
+import { publication_log_json } from "@fracto/sdk/FractoComponentPublication.js";
+import { read_publication_log } from "./publications.js";
 
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const unchanged = (req, res, hash) => {
@@ -55,6 +57,26 @@ export function create_component_runtime_router({
     if (!["GET", "HEAD"].includes(req.method))
       return res.status(405).set("Allow", "GET, HEAD").end();
     next();
+  });
+  // The game's release pointer and history: the publication log, newest first.
+  // Small and changing, so it is revalidated on every load.
+  router.get("/:key/publications.json", async (req, res) => {
+    res.set("X-Content-Type-Options", "nosniff");
+    res.set("Cache-Control", "no-cache");
+    try {
+      const log = await read_publication_log(req.params.key, root);
+      if (!log)
+        return res
+          .status(404)
+          .json({ error: "runtime_release_not_found" });
+      const json = publication_log_json(log);
+      if (unchanged(req, res, sha(json))) return;
+      res.type("json").send(json);
+    } catch (error) {
+      res
+        .status(error.message === "invalid_publication_key" ? 404 : 503)
+        .json({ error: "runtime_release_unavailable" });
+    }
   });
   router.get("/:key/:release/*file", async (req, res) => {
     try {

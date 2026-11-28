@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "ground-079s",
+  "version": "1.0.0",
+  "name": "ground_079s",
+  "description": "Sandy, gravelly soil scan (ambientCG Ground079S, CC0): warm tan earth with scattered small pebbles. Floor surface material; one texture tile covers 1 x 1 m.",
+  "category": "environment",
+  "model_category": "material",
+  "tags": [
+    "ground",
+    "soil",
+    "sand",
+    "gravel",
+    "dirt",
+    "terrain",
+    "floor"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "import_fingerprint": null,
+  "attribution": {
+    "status": "recorded-unverified",
+    "creator_name": "ambientCG",
+    "creator_profile_url": "https://ambientcg.com",
+    "source_url": null,
+    "license_name": "CC0 1.0",
+    "license_file": null,
+    "credit_text": "Ground079S from ambientCG.com, licensed under CC0 1.0.",
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "From Ground079S_1K-JPG.zip, identified as ambientCG by its archive layout (Color/NormalGL/NormalDX/Roughness/AmbientOcclusion/Displacement, .mtlx/.usdc/.tres/.blend); no license file inside; confirm the asset page and license. Floor texture is the archive's color map unchanged; the preview GLB embeds color, OpenGL normal and roughness."
+  },
+  "sources": [
+    {
+      "path": "source/files/Ground079S_1K-JPG.zip",
+      "format": "zip",
+      "sha256": "0112b7b5727f3299b0a2ce8cfb3e21657fe7836e03a34073bcdd970379964bcc",
+      "bytes": 9972160
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "runtime/ground_079s.glb",
+    "format": "glb",
+    "status": "imported-awaiting-review",
+    "files": [
+      "runtime/ground_079s.glb",
+      "runtime/ground_079s_color.jpg"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": true
+  },
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "import",
+      "description": "Preserved Ground079S_1K-JPG.zip; packaged its color map as the floor texture and a 1 m preview plane with package_surface_archive.py."
+    }
+  ],
+  "construction": {
+    "schema_version": 1,
+    "kind": "surface",
+    "source_units": null,
+    "meters_per_unit": null,
+    "dimensions_m": null,
+    "up_axis": null,
+    "forward_axis": null,
+    "ground_anchor_m": null,
+    "footprint_m": null,
+    "texture_size_m": [
+      1,
+      1
+    ],
+    "placement": "floor"
+  },
+  "folder_path": "terrain",
+  "deployment_todo": [
+    {
+      "id": "texture-source",
+      "added": "2026-11-28",
+      "item": "Confirm Ground079S's ambientCG page and CC0 license, then record source_url and set attribution status to verified."
+    }
+  ]
+}
