@@ -824,3 +824,75 @@ test("material effects are validated into listings and the construction runtime"
   );
   assert.deepEqual((await store.list()).assets[0].effects, []);
 });
+
+test("media records share listing, files and editing with 3D categories", async (t) => {
+  const { directory, store } = await fixture(t);
+  const media = {
+    schema_version: 1,
+    id: "screen-test",
+    version: "1.0.0",
+    name: "screen_test",
+    description: "A test image.",
+    category: "screen",
+    model_category: "media",
+    tags: ["screen"],
+    parent_id: null,
+    attribution: { status: "unresolved" },
+    sources: [],
+    working_files: [],
+    preview: null,
+    runtime: {
+      path: "files/test.png",
+      format: "png",
+      status: "catalogued",
+      files: ["files/test.png"],
+    },
+    media: {
+      schema_version: 1,
+      type: "image",
+      format: "png",
+      width: 4,
+      height: 3,
+      duration_s: null,
+      frame_rate: null,
+      video_codec: null,
+      audio_codec: null,
+    },
+    history: [],
+    folder_path: "tv screens",
+  };
+  await mkdir(path.join(directory, "media", media.id, "files"), {
+    recursive: true,
+  });
+  await writeFile(
+    path.join(directory, "media", media.id, "files", "test.png"),
+    "png-bytes",
+  );
+  await writeFile(
+    path.join(directory, "media", media.id, "asset.json"),
+    JSON.stringify(media),
+  );
+  const index = JSON.parse(
+    await readFile(path.join(directory, "catalog.json"), "utf8"),
+  );
+  index.assets.push({ id: media.id, record: `media/${media.id}/asset.json` });
+  await writeFile(path.join(directory, "catalog.json"), JSON.stringify(index));
+  const listed = (await store.list("media")).assets;
+  assert.deepEqual(
+    listed.map((a) => [a.id, a.category, a.format, a.folder_path]),
+    [["screen-test", "media", "png", "tv screens"]],
+  );
+  assert.deepEqual(listed[0].media, media.media);
+  assert.equal((await store.list("material")).assets[0].media, null);
+  assert.equal(
+    await readFile(await store.file(media.id, "files/test.png"), "utf8"),
+    "png-bytes",
+  );
+  await assert.rejects(store.get_construction(media.id), /asset_not_found/);
+  const view = await store.get(media.id);
+  const moved = await store.update(
+    media.id,
+    edit(view, { folder_path: "tv screens/old" }),
+  );
+  assert.equal(moved.record.folder_path, "tv screens/old");
+});

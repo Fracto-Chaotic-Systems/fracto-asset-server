@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "screen-pink-flower",
+  "version": "1.0.0",
+  "name": "pink_flower",
+  "description": "Photo of a pink hibiscus flower among leaves.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "photo",
+    "flower",
+    "image"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens)."
+  },
+  "sources": [
+    {
+      "path": "files/screen-pink-flower.jpg",
+      "format": "jpg",
+      "sha256": "32772defa0b8df4274ec9d2887cff03d345f685c88912dc807557a22178807df",
+      "bytes": 25947
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-pink-flower.jpg",
+    "format": "jpg",
+    "status": "catalogued",
+    "files": [
+      "files/screen-pink-flower.jpg"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "image",
+    "format": "jpg",
+    "width": 407,
+    "height": 365,
+    "duration_s": null,
+    "frame_rate": null,
+    "video_codec": null,
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from Pink Flower.jpg, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the flower photo 'Pink Flower.jpg' and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}

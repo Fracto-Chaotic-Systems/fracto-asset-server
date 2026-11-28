@@ -1,7 +1,8 @@
 # Model asset library
 
-`models/` contains all 3D assets used by the app, mostly for the games. It is
-the asset service's canonical 3D library. Runtime catalog access,
+`models/` contains all catalogued assets used by the app, mostly for the games:
+3D models and, in `media/`, images, video and audio. It is the asset service's
+canonical library. Runtime catalog access,
 folder imports, Python validation and Compose persistence use this directory.
 
 ## Organization
@@ -11,6 +12,7 @@ folder imports, Python validation and Compose persistence use this directory.
 | `ingredients/`  | The simplest reusable forms and pieces, including the existing grass assets. | Original meshes, materials and textures belonging to each asset. |
 | `composites/`   | Ingredients combined into macro-scale, reusable objects.                     | Ingredients, with other composites where useful.                 |
 | `environments/` | Complete environments for play.                                              | Mostly composites, with ingredients added as needed.             |
+| `media/`        | Images, video and audio (for example the Game Play TV's screens).            | One unchanged media file per record, with measured facts.        |
 
 ```text
 models/
@@ -21,6 +23,7 @@ models/
     grasses3/
   composites/
   environments/
+  media/
 ```
 
 Each tier has its own README. Folder imports default to `ingredients/`. The root

@@ -4,7 +4,10 @@ import {
   bounded_unzip,
   expand_asset_files,
 } from "@fracto/sdk/FractoAssetArchive.js";
-import { validate_model_category } from "@fracto/sdk/FractoEnvironmentCatalog.js";
+import {
+  catalog_category_kind,
+  validate_model_category,
+} from "@fracto/sdk/FractoEnvironmentCatalog.js";
 import { expand_rar_resources } from "./rar_resources.js";
 
 // Shared preparation for read-only inspection and publication. Decode once per
@@ -36,6 +39,9 @@ export async function prepare_environment_import(
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest))
     throw new Error("invalid_import");
   const category = validate_model_category(manifest.model_category);
+  // The import pipeline converts 3D archives; media records are catalogued
+  // through their own path.
+  if (catalog_category_kind(category) !== "model") throw new Error("invalid_import");
   const originals = Object.entries(envelope)
     .filter(([name]) => name.startsWith("files/"))
     .map(([name, data]) => ({ path: name.slice(6), data }));

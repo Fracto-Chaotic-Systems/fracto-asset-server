@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "screen-piano-interior",
+  "version": "1.0.0",
+  "name": "piano_interior",
+  "description": "Photo of a piano's exposed interior: strings, hammers and action.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "photo",
+    "piano",
+    "image"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens). Original filename 'In Process 2.jpg'."
+  },
+  "sources": [
+    {
+      "path": "files/screen-piano-interior.jpg",
+      "format": "jpg",
+      "sha256": "c7ea1e2f90443a1a974a0a47404dd2df847c115f0713662b45596f46b64bfa5f",
+      "bytes": 68454
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-piano-interior.jpg",
+    "format": "jpg",
+    "status": "catalogued",
+    "files": [
+      "files/screen-piano-interior.jpg"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "image",
+    "format": "jpg",
+    "width": 771,
+    "height": 444,
+    "duration_s": null,
+    "frame_rate": null,
+    "video_codec": null,
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from In Process 2.jpg, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the piano interior photo 'In Process 2.jpg' and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}

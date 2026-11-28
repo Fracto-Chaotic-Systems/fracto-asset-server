@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "screen-color-bars-chaos",
+  "version": "1.0.0",
+  "name": "color_bars_chaos",
+  "description": "Silent loop of SMPTE colour bars with irregular randomized colour swaps.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "video",
+    "test-pattern",
+    "generated"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "recorded-unverified",
+    "creator_name": "Fracto (generated)",
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Generated for Fracto by servers/fracto-ui/scripts/render_chaotic_bars.py from FFmpeg's smptebars test pattern."
+  },
+  "sources": [
+    {
+      "path": "files/screen-color-bars-chaos.mp4",
+      "format": "mp4",
+      "sha256": "01aa4c7306727647dbabcab1cc8223e0d8713e7f974b9cc26d0b7433fd3186bf",
+      "bytes": 45060
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-color-bars-chaos.mp4",
+    "format": "mp4",
+    "status": "catalogued",
+    "files": [
+      "files/screen-color-bars-chaos.mp4"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "video",
+    "format": "mp4",
+    "width": 640,
+    "height": 480,
+    "duration_s": 12.0,
+    "frame_rate": 30.0,
+    "video_codec": "h264",
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from smpte-color-bars-chaos.mp4, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": []
+}

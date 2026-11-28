@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "screen-porthole",
+  "version": "1.0.0",
+  "name": "porthole",
+  "description": "Concentric multicoloured interference pattern, wide format.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "pattern",
+    "image"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens)."
+  },
+  "sources": [
+    {
+      "path": "files/screen-porthole.png",
+      "format": "png",
+      "sha256": "09433132d783f4fff12e885f078d2adef3020b9bd03d86cc8567d8fb1afae060",
+      "bytes": 1049170
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-porthole.png",
+    "format": "png",
+    "status": "catalogued",
+    "files": [
+      "files/screen-porthole.png"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "image",
+    "format": "png",
+    "width": 1024,
+    "height": 432,
+    "duration_s": null,
+    "frame_rate": null,
+    "video_codec": null,
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from porthole_1024.png, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the interference pattern porthole_1024.png (likely generated) and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "screen-pong",
+  "version": "1.0.0",
+  "name": "pong_rally",
+  "description": "Original silent pixel-art Pong rally: paddles, rebounds, a dashed net and score changes.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "video",
+    "pong",
+    "generated"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "recorded-unverified",
+    "creator_name": "Fracto (generated)",
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Generated for Fracto by servers/fracto-ui/scripts/render_pong.py (Python standard library and FFmpeg)."
+  },
+  "sources": [
+    {
+      "path": "files/screen-pong.mp4",
+      "format": "mp4",
+      "sha256": "208bd6d62c98f611b07e8d442abc8c684bb671b6ac7c06ccb8940a5c5f252fa9",
+      "bytes": 37287
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-pong.mp4",
+    "format": "mp4",
+    "status": "catalogued",
+    "files": [
+      "files/screen-pong.mp4"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "video",
+    "format": "mp4",
+    "width": 640,
+    "height": 480,
+    "duration_s": 16.0,
+    "frame_rate": 30.0,
+    "video_codec": "h264",
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from pong.mp4, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": []
+}

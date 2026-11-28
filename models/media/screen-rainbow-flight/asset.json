@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "screen-rainbow-flight",
+  "version": "1.0.0",
+  "name": "rainbow_flight",
+  "description": "Silent video of a small rainbow-coloured flying creature.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "video",
+    "flight"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens). H.264 conversion of an MPEG-4 Part 2 original (rbFlight)."
+  },
+  "sources": [
+    {
+      "path": "files/screen-rainbow-flight.mp4",
+      "format": "mp4",
+      "sha256": "dff649ff7b5827758bcf4494c2053ada46e09c6e9bbf5df6a88269e70987ce17",
+      "bytes": 305417
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-rainbow-flight.mp4",
+    "format": "mp4",
+    "status": "catalogued",
+    "files": [
+      "files/screen-rainbow-flight.mp4"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "video",
+    "format": "mp4",
+    "width": 720,
+    "height": 480,
+    "duration_s": 16.65,
+    "frame_rate": 29.97,
+    "video_codec": "h264",
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from rbFlight.browser.mp4, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the video rbFlight and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}

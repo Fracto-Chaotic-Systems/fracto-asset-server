@@ -13,6 +13,7 @@ import {
 } from "@fracto/sdk/FractoMaterialMetadata.js";
 import { create_material_search } from "./material_search.js";
 import { material_effects_or_empty } from "@fracto/sdk/FractoMaterialEffects.js";
+import { media_metadata_or_null } from "@fracto/sdk/FractoMediaMetadata.js";
 import { asset_relative_path } from "@fracto/sdk/FractoAssetArchive.js";
 
 import {
@@ -107,6 +108,7 @@ export function create_environment_catalog({
                     record.runtime?.files ||
                     [record.runtime?.path].filter(Boolean),
                   effects: material_effects_or_empty(record.effects),
+                  media: media_metadata_or_null(record),
                 };
               }),
             )),
@@ -212,6 +214,7 @@ export function create_environment_catalog({
             ...asset,
             resources: entry?.resources || [],
             effects: entry?.effects || [],
+            media: entry?.media ?? null,
           };
         }),
       };

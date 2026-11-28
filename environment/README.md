@@ -32,8 +32,12 @@ it for existing installations. The service-owned library is named `models/`;
 model and metadata contents are preserved when moving an existing library to
 this location. `models/ingredients/` holds simple reusable pieces,
 `models/composites/` holds combined macro-scale objects, and
-`models/environments/` holds complete playable scenes. One root `catalog.json`
-indexes all tiers; record-relative paths and stable IDs preserve preview/save
+`models/environments/` holds complete playable scenes, and `models/media/` holds
+images, video and audio (category `media`, kind "media" in the SDK's
+`CATALOG_CATEGORY_KINDS`). Media records share the layout, registry, folders,
+listing, files route, attribution, history and deployment checklist; they carry a
+`media` section (`FractoMediaMetadata.js`) instead of 3D construction metadata, and
+the 3D import pipeline refuses them. One root `catalog.json` indexes all tiers; record-relative paths and stable IDs preserve preview/save
 URLs when an asset moves between tiers. Existing
 deployments with external storage should keep the override pointing to that store;
 do not initialize a second empty library. Compose mounts the service-owned library.

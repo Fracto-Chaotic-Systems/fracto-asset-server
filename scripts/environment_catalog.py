@@ -1,9 +1,11 @@
-"""Search and check the local 3D model catalog without external services."""
+"""Search and check the local model and media catalog without external services."""
 import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
+
+MEDIA_FORMATS = {'image': {'jpg', 'jpeg', 'png', 'webp', 'gif'}, 'video': {'mp4'}, 'audio': {'mp3', 'ogg', 'wav'}}
 
 ROOT = Path(os.environ.get('FRACTO_ENVIRONMENT_CATALOG_DIR', Path(__file__).resolve().parents[1] / 'models'))
 
@@ -13,6 +15,21 @@ def local_path(base, relative):
     if not path.is_relative_to(base.resolve()):
         raise ValueError(f'Path outside asset directory: {relative}')
     return path
+
+
+def check_media(record):
+    """Media records keep the shared layout plus a `media` section; no 3D construction."""
+    media = record.get('media') or {}
+    kind = media.get('type')
+    fmt = (record['runtime'].get('format') or '').lower()
+    if record.get('model_category') != 'media' or kind not in MEDIA_FORMATS:
+        raise ValueError(f"Invalid media record: {record['id']}")
+    if fmt not in MEDIA_FORMATS[kind] or media.get('format') != fmt:
+        raise ValueError(f"Media format mismatch: {record['id']}")
+    if kind != 'image' and not media.get('duration_s'):
+        raise ValueError(f"Missing media duration: {record['id']}")
+    if record.get('construction') is not None:
+        raise ValueError(f"Media record has 3D construction: {record['id']}")
 
 
 def main():
@@ -46,6 +63,8 @@ def main():
                          *record['working_files']]:
             if relative and not local_path(base, relative).is_file():
                 raise ValueError(f'Missing asset file: {relative}')
+        if record.get('model_category') == 'media' or entry['record'].startswith('media/'):
+            check_media(record)
         print(f"OK {asset_id}; attribution: {record['attribution']['status']}; "
               f"runtime: {record['runtime']['status']}")
     if args.command == 'validate':

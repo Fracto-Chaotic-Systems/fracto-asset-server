@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "screen-masks-logo",
+  "version": "1.0.0",
+  "name": "masks_logo",
+  "description": "Line drawing: comedy and tragedy masks between music staves.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "drawing",
+    "logo",
+    "image"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens). Original filename Logo.jpg."
+  },
+  "sources": [
+    {
+      "path": "files/screen-masks-logo.jpg",
+      "format": "jpg",
+      "sha256": "36caac681e23d67c93a990c6b8e112af786ce21fca4ff288a6acf4cdb2f456eb",
+      "bytes": 74003
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-masks-logo.jpg",
+    "format": "jpg",
+    "status": "catalogued",
+    "files": [
+      "files/screen-masks-logo.jpg"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "image",
+    "format": "jpg",
+    "width": 1144,
+    "height": 372,
+    "duration_s": null,
+    "frame_rate": null,
+    "video_codec": null,
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from Logo.jpg, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the masks drawing Logo.jpg and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}

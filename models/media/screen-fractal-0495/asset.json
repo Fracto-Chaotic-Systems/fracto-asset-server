@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "screen-fractal-0495",
+  "version": "1.0.0",
+  "name": "fractal_0495",
+  "description": "Fractal render on a transparent background, square.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "fractal",
+    "image"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens)."
+  },
+  "sources": [
+    {
+      "path": "files/screen-fractal-0495.png",
+      "format": "png",
+      "sha256": "27e02a8fe26e3de097eeacec18c0e678b06ffb009371e56c3d69cf1c50b81df7",
+      "bytes": 365379
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-fractal-0495.png",
+    "format": "png",
+    "status": "catalogued",
+    "files": [
+      "files/screen-fractal-0495.png"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "image",
+    "format": "png",
+    "width": 1024,
+    "height": 1024,
+    "duration_s": null,
+    "frame_rate": null,
+    "video_codec": null,
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from 0495.png, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the fractal render 0495.png (likely a Fracto render) and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}

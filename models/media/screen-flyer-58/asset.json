@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "screen-flyer-58",
+  "version": "1.0.0",
+  "name": "flyer_straight_from_new_orleans",
+  "description": "Scanned concert flyer: 'Straight from New Orleans', Kenny Holladay, Delta Blues. Portrait.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "flyer",
+    "scan",
+    "image"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens). A third-party concert flyer."
+  },
+  "sources": [
+    {
+      "path": "files/screen-flyer-58.jpg",
+      "format": "jpg",
+      "sha256": "fc7edc80507b1e3bbbbbcff319bb81092bcec556358ffbead264f6598aaa6a87",
+      "bytes": 2797196
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-flyer-58.jpg",
+    "format": "jpg",
+    "status": "catalogued",
+    "files": [
+      "files/screen-flyer-58.jpg"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "image",
+    "format": "jpg",
+    "width": 2552,
+    "height": 3508,
+    "duration_s": null,
+    "frame_rate": null,
+    "video_codec": null,
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from 58.jpg, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm the right to show the scanned Kenny Holladay concert flyer (58.jpg) publicly; its artwork and photo belong to their makers."
+    }
+  ]
+}

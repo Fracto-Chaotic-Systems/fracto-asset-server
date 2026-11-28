@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "screen-ntsc-ink",
+  "version": "1.0.0",
+  "name": "ntsc_003_upperleft_9x",
+  "description": "Video of abstract black shapes on white, with sound.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "video",
+    "abstract"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens). H.264 conversion of an AVI original (CRF 23, deinterlaced); the AVI is not kept."
+  },
+  "sources": [
+    {
+      "path": "files/screen-ntsc-ink.mp4",
+      "format": "mp4",
+      "sha256": "3eb211b07ac570ac59dc8a271690ca0ac378308fdee1fbb763dffa74fe108f52",
+      "bytes": 6424307
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-ntsc-ink.mp4",
+    "format": "mp4",
+    "status": "catalogued",
+    "files": [
+      "files/screen-ntsc-ink.mp4"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "video",
+    "format": "mp4",
+    "width": 720,
+    "height": 480,
+    "duration_s": 46.28,
+    "frame_rate": 29.97,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from ntsc.003.upperleft.9x.mp4, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the video ntsc.003.upperleft.9x (converted from an AVI original) and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}

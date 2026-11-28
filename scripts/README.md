@@ -63,3 +63,10 @@ output changes.
 `package_surface_archive.py <id> <archive> <prefix> [--meters N]` packages a preserved PBR
 texture archive (ambientCG layout) in an asset folder as a floor surface: the color map
 unchanged as the floor texture and a one-tile preview GLB. Used for `ground-079s`.
+
+`catalogue_media.py FILE --id ID --name NAME --description TEXT [--folder PATH]
+[--tags a,b] [--provenance TEXT] [--todo TEXT] [--creator NAME]` copies an image, video or
+audio file unchanged into `models/media/<id>/files/`, measures it (Pillow, ffprobe), writes
+its record with provenance notes and an optional `provenance` deployment item, and indexes
+it in `catalog.json`. It refuses to overwrite a record. List a new item in
+`deploy/DEPLOYMENT_CHECKLIST.md`.

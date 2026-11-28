@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "screen-starry-night-drawing",
+  "version": "1.0.0",
+  "name": "starry_night_drawing",
+  "description": "Drawing of a sleeping face within a crescent moon, with a bright star. Named 'Starry Night' by its filename; not Van Gogh's painting.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "drawing",
+    "moon",
+    "image"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens). Artist unknown."
+  },
+  "sources": [
+    {
+      "path": "files/screen-starry-night-drawing.jpg",
+      "format": "jpg",
+      "sha256": "bee2f3fa5029f10440f7835568885924f42b12c45cf711b3c62cd6a2d504e385",
+      "bytes": 2096126
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-starry-night-drawing.jpg",
+    "format": "jpg",
+    "status": "catalogued",
+    "files": [
+      "files/screen-starry-night-drawing.jpg"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "image",
+    "format": "jpg",
+    "width": 2450,
+    "height": 3031,
+    "duration_s": null,
+    "frame_rate": null,
+    "video_codec": null,
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from Starry Night.jpg, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the drawing 'Starry Night.jpg' (artist unknown) and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}

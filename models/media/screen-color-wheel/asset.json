@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "screen-color-wheel",
+  "version": "1.0.0",
+  "name": "numbered_color_wheel",
+  "description": "Screenshot of a circular chart of numbered colour sectors in rings.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "screenshot",
+    "color",
+    "image"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens). Screenshot dated 2025-02-20."
+  },
+  "sources": [
+    {
+      "path": "files/screen-color-wheel.png",
+      "format": "png",
+      "sha256": "ab3f5fb72f3f38b2d99fc6e270c1fbe449336b9c7975f78918e1fd0450d94453",
+      "bytes": 252474
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-color-wheel.png",
+    "format": "png",
+    "status": "catalogued",
+    "files": [
+      "files/screen-color-wheel.png"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "image",
+    "format": "png",
+    "width": 816,
+    "height": 807,
+    "duration_s": null,
+    "frame_rate": null,
+    "video_codec": null,
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from Screenshot 2025-02-20 201957.png, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the colour-wheel screenshot of 2025-02-20 (and what it shows) and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}

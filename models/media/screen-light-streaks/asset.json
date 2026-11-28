@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "screen-light-streaks",
+  "version": "1.0.0",
+  "name": "light_streaks_13_10_13_06",
+  "description": "Video of white light streaks on a dark background, with sound.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "video",
+    "light"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens). H.264 conversion of an AVI original (CRF 23, deinterlaced); the AVI is not kept."
+  },
+  "sources": [
+    {
+      "path": "files/screen-light-streaks.mp4",
+      "format": "mp4",
+      "sha256": "6b32d3f0f3fb8460938147b9150d99eeaf0bd024df9dc9df1b855e73672de9f8",
+      "bytes": 7321000
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-light-streaks.mp4",
+    "format": "mp4",
+    "status": "catalogued",
+    "files": [
+      "files/screen-light-streaks.mp4"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "video",
+    "format": "mp4",
+    "width": 720,
+    "height": 480,
+    "duration_s": 44.177,
+    "frame_rate": 29.97,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from 13.10.13-06.mp4, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the video 13.10.13-06 (converted from an AVI original) and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "screen-toggle-switches",
+  "version": "1.0.0",
+  "name": "toggle_switches",
+  "description": "Screenshot of a photo of two ON/OFF toggle switches.",
+  "category": "screen",
+  "model_category": "media",
+  "tags": [
+    "screenshot",
+    "switch",
+    "image"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Source unknown; catalogued from the Game Play TV playlist (servers/fracto-ui/public/screens). Screenshot dated 2026-11-16; the photo inside may be a third party's."
+  },
+  "sources": [
+    {
+      "path": "files/screen-toggle-switches.png",
+      "format": "png",
+      "sha256": "0af54f22bfdb928fd47056c7871a1e1246a0e638aa8847110139417f522f4042",
+      "bytes": 218857
+    }
+  ],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "files/screen-toggle-switches.png",
+    "format": "png",
+    "status": "catalogued",
+    "files": [
+      "files/screen-toggle-switches.png"
+    ]
+  },
+  "media": {
+    "schema_version": 1,
+    "type": "image",
+    "format": "png",
+    "width": 606,
+    "height": 415,
+    "duration_s": null,
+    "frame_rate": null,
+    "video_codec": null,
+    "audio_codec": null
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "catalogue",
+      "description": "Catalogued from Screenshot 2026-11-16 161339.png, unchanged."
+    }
+  ],
+  "folder_path": "tv screens",
+  "deployment_todo": [
+    {
+      "id": "provenance",
+      "added": "2026-11-28",
+      "item": "Confirm who made the toggle-switch screenshot of 2026-11-16 (the photo inside it may be a stock image) and that it may be shown publicly; record the creator and licence."
+    }
+  ]
+}
