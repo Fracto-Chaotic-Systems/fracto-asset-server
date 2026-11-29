@@ -13,6 +13,7 @@ folder imports, Python validation and Compose persistence use this directory.
 | `composites/`   | Ingredients combined into macro-scale, reusable objects.                     | Ingredients, with other composites where useful.                 |
 | `environments/` | Complete environments for play.                                              | Mostly composites, with ingredients added as needed.             |
 | `media/`        | Images, video and audio (for example the Game Play TV's screens).            | One unchanged media file per record, with measured facts.        |
+| `midi/`         | MIDI files: musical assets played by the MIDI player.                        | One unchanged MIDI file per record, with measured facts.         |
 
 ```text
 models/
@@ -24,6 +25,7 @@ models/
   composites/
   environments/
   media/
+  midi/
 ```
 
 Each tier has its own README. Folder imports default to `ingredients/`. The root

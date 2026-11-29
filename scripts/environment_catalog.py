@@ -1,4 +1,4 @@
-"""Search and check the local model and media catalog without external services."""
+"""Search and check the local model, media and MIDI catalog without external services."""
 import argparse
 import hashlib
 import json
@@ -30,6 +30,17 @@ def check_media(record):
         raise ValueError(f"Missing media duration: {record['id']}")
     if record.get('construction') is not None:
         raise ValueError(f"Media record has 3D construction: {record['id']}")
+
+
+def check_midi(record):
+    """MIDI records keep the shared layout plus a `midi` section of measured facts."""
+    midi = record.get('midi') or {}
+    if record.get('model_category') != 'midi' or record['runtime'].get('format') != 'mid':
+        raise ValueError(f"Invalid MIDI record: {record['id']}")
+    if midi.get('schema_version') != 1 or not isinstance(midi.get('tracks'), int) or midi.get('format') not in (0, 1, 2):
+        raise ValueError(f"Invalid MIDI facts: {record['id']}")
+    if record.get('construction') is not None:
+        raise ValueError(f"MIDI record has 3D construction: {record['id']}")
 
 
 def main():
@@ -65,6 +76,8 @@ def main():
                 raise ValueError(f'Missing asset file: {relative}')
         if record.get('model_category') == 'media' or entry['record'].startswith('media/'):
             check_media(record)
+        if record.get('model_category') == 'midi' or entry['record'].startswith('midi/'):
+            check_midi(record)
         print(f"OK {asset_id}; attribution: {record['attribution']['status']}; "
               f"runtime: {record['runtime']['status']}")
     if args.command == 'validate':

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "id": "bwv910",
+  "version": "1.0.0",
+  "name": "bwv910",
+  "description": "harpsichord: John Sankey",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-28",
+  "import_fingerprint": "d6f58bcb1cce1ff91600b1f876003397969a65bda7221edfa9bd8ad022a2825b",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bwv910.mid",
+      "format": "mid",
+      "sha256": "d6f58bcb1cce1ff91600b1f876003397969a65bda7221edfa9bd8ad022a2825b",
+      "bytes": 33861,
+      "original_name": "bwv910.mid"
+    }
+  ],
+  "working_files": [
+    "working/bwv910.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bwv910.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bwv910.mid",
+      "files/bwv910.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 1,
+    "ppq": 384,
+    "tracks": 3,
+    "notes": 4167,
+    "duration_s": 542.958,
+    "tempo_bpm": 66,
+    "time_signature": "4/4",
+    "channels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12
+    ],
+    "programs": [
+      7
+    ],
+    "percussion": false,
+    "track_names": [
+      "Ger.8l",
+      "Track 2"
+    ],
+    "title": "harpsichord: John Sankey"
+  },
+  "midi_text": [
+    {
+      "kind": "text",
+      "track": 1,
+      "seconds": 0,
+      "text": "harpsichord: John Sankey"
+    },
+    {
+      "kind": "track_name",
+      "track": 1,
+      "seconds": 0,
+      "text": "Ger.8l"
+    },
+    {
+      "kind": "track_name",
+      "track": 2,
+      "seconds": 0,
+      "text": "Track 2"
+    }
+  ],
+  "midi_warnings": [
+    {
+      "code": "trailing_bytes_ignored",
+      "count": 60
+    }
+  ],
+  "midi_working": {
+    "sha256": "d6f58bcb1cce1ff91600b1f876003397969a65bda7221edfa9bd8ad022a2825b",
+    "bytes": 33861,
+    "modified": false
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-28",
+      "action": "import",
+      "description": "Imported bwv910.mid unchanged and measured it with the MIDI parser."
+    },
+    {
+      "date": "2026-11-28",
+      "action": "measure",
+      "description": "Recorded the file's parser findings with the MIDI parser."
+    },
+    {
+      "date": "2026-11-28",
+      "action": "record-source-name",
+      "description": "Recorded the imported file's original name, bwv910.mid, from the import history."
+    },
+    {
+      "date": "2026-11-28",
+      "action": "make-working-copy",
+      "description": "Made a working copy for edits; the imported file is unchanged."
+    }
+  ],
+  "folder_path": ""
+}

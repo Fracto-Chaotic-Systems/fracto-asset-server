@@ -14,6 +14,11 @@ import {
 import { create_material_search } from "./material_search.js";
 import { material_effects_or_empty } from "@fracto/sdk/FractoMaterialEffects.js";
 import { media_metadata_or_null } from "@fracto/sdk/FractoMediaMetadata.js";
+import {
+  midi_facts_or_null,
+  midi_text_or_null,
+  midi_warnings_or_null,
+} from "@fracto/sdk/FractoMidiCatalog.js";
 import { asset_relative_path } from "@fracto/sdk/FractoAssetArchive.js";
 
 import {
@@ -109,6 +114,24 @@ export function create_environment_catalog({
                     [record.runtime?.path].filter(Boolean),
                   effects: material_effects_or_empty(record.effects),
                   media: media_metadata_or_null(record),
+                  midi: midi_facts_or_null(record),
+                  midi_text: midi_text_or_null(record),
+                  midi_warnings: midi_warnings_or_null(record),
+                  // The imported source file (unchanged) and whether the
+                  // working copy (runtime, what plays) differs from it.
+                  midi_source:
+                    record.model_category === "midi"
+                      ? {
+                          path: record.sources?.[0]?.path ?? null,
+                          modified: record.midi_working?.modified === true,
+                          working_sha256: record.midi_working?.sha256 ?? null,
+                        }
+                      : null,
+                  midi_file_name:
+                    record.model_category === "midi"
+                      ? (record.sources?.[0]?.original_name ??
+                        path.basename(record.runtime?.path ?? ""))
+                      : null,
                 };
               }),
             )),
@@ -215,6 +238,11 @@ export function create_environment_catalog({
             resources: entry?.resources || [],
             effects: entry?.effects || [],
             media: entry?.media ?? null,
+            midi: entry?.midi ?? null,
+            midi_text: entry?.midi_text ?? null,
+            midi_warnings: entry?.midi_warnings ?? null,
+            midi_file_name: entry?.midi_file_name ?? null,
+            midi_source: entry?.midi_source ?? null,
           };
         }),
       };
@@ -234,10 +262,7 @@ export function create_environment_catalog({
     },
     async update(id, body, { sync_read = true } = {}) {
       const changes = validate_catalog_edit(body);
-      const previous = queues.get(id) || Promise.resolve();
-      const task = previous
-        .catch(() => {})
-        .then(async () => {
+      return queued(id, async () => {
           const original = await read(id, sync_read);
           if (revision_of(original.raw) !== body.revision)
             fail("file_conflict", 409);
@@ -328,40 +353,84 @@ export function create_environment_catalog({
               action: "catalog-note",
               description: changes.note,
             });
-          const raw = JSON.stringify(record, null, 2) + "\n";
-          const temporary = path.join(
-            path.dirname(original.file),
-            `.asset-${randomUUID()}.tmp`,
-          );
-          try {
-            await writeFile(temporary, raw, { flag: "wx", mode: 0o600 });
-            // Keep external edits made while the update was prepared.
-            if (
-              revision_of(await readFile(original.file, "utf8")) !==
-              body.revision
-            )
-              fail("file_conflict", 409);
-            await rename(temporary, original.file);
-          } finally {
+          return save(original, record, body.revision);
+      });
+    },
+    /**
+     * Changes a record together with files in its folder, for any category:
+     * `mutate(record, folder)` returns the new record and any files to write
+     * (`[{ relative, bytes }]`, inside the folder). Serialized per record and
+     * refused with file_conflict unless `revision` is still current. Files are
+     * staged first and moved into place after the record is saved.
+     */
+    async edit(id, revision, mutate) {
+      if (typeof revision !== "string" || !/^[a-f0-9]{64}$/.test(revision))
+        fail("invalid_record");
+      return queued(id, async () => {
+        const original = await read(id, false);
+        if (revision_of(original.raw) !== revision) fail("file_conflict", 409);
+        const folder = path.dirname(original.file);
+        const { record, files = [] } = await mutate(
+          structuredClone(original.record),
+          folder,
+        );
+        if (record.id !== id) fail("invalid_record");
+        const staged = [];
+        try {
+          for (const file of files) {
+            const target = inside(folder, path.resolve(folder, file.relative));
+            const temporary = path.join(
+              path.dirname(target),
+              `.edit-${randomUUID()}.tmp`,
+            );
+            await writeFile(temporary, file.bytes, { flag: "wx" });
+            staged.push({ temporary, target });
+          }
+          const saved = await save(original, record, revision);
+          for (const { temporary, target } of staged)
+            await rename(temporary, target);
+          return saved;
+        } finally {
+          for (const { temporary } of staged)
             await unlink(temporary).catch(() => {});
-          }
-          if (registry) {
-            try {
-              await registry.sync(record, revision_of(raw));
-            } catch (error) {
-              error.published = result({ record, raw });
-              throw error;
-            }
-          }
-          return result({ record, raw });
-        });
-      queues.set(id, task);
-      try {
-        return await task;
-      } finally {
-        if (queues.get(id) === task) queues.delete(id);
-      }
+        }
+      });
     },
   };
+  // One change at a time per record.
+  function queued(id, operation) {
+    const previous = queues.get(id) || Promise.resolve();
+    const task = previous.catch(() => {}).then(operation);
+    queues.set(id, task);
+    return task.finally(() => {
+      if (queues.get(id) === task) queues.delete(id);
+    });
+  }
+  // Writes a record atomically, refusing if the file changed since it was read.
+  async function save(original, record, revision) {
+    const raw = JSON.stringify(record, null, 2) + "\n";
+    const temporary = path.join(
+      path.dirname(original.file),
+      `.asset-${randomUUID()}.tmp`,
+    );
+    try {
+      await writeFile(temporary, raw, { flag: "wx", mode: 0o600 });
+      // Keep external edits made while the update was prepared.
+      if (revision_of(await readFile(original.file, "utf8")) !== revision)
+        fail("file_conflict", 409);
+      await rename(temporary, original.file);
+    } finally {
+      await unlink(temporary).catch(() => {});
+    }
+    if (registry) {
+      try {
+        await registry.sync(record, revision_of(raw));
+      } catch (error) {
+        error.published = result({ record, raw });
+        throw error;
+      }
+    }
+    return result({ record, raw });
+  }
   return store;
 }

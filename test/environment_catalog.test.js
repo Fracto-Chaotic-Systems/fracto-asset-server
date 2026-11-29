@@ -17,6 +17,7 @@ import {
   environment_catalog_directory,
 } from "../environment/catalog.js";
 import { create_environment_catalog_router } from "../environment/routes.js";
+import { MODEL_CATEGORY_DIRECTORIES } from "@fracto/sdk/FractoEnvironmentCatalog.js";
 
 test("the default models library is readable and an external library override is honored", async (t) => {
   const previous = process.env.FRACTO_ENVIRONMENT_CATALOG_DIR;
@@ -36,8 +37,12 @@ test("the default models library is readable and an external library override is
   const tiers = ["ingredients", "composites", "environments"];
   const entries = await readdir(expected);
   assert.ok(tiers.every((tier) => entries.includes(tier)));
+  // Every record lives in one of the shared catalog's category directories.
+  const directories = Object.values(MODEL_CATEGORY_DIRECTORIES);
   assert.ok(
-    index.assets.every((asset) => tiers.includes(asset.record.split("/")[0])),
+    index.assets.every((asset) =>
+      directories.includes(asset.record.split("/")[0]),
+    ),
   );
   assert.deepEqual(
     assets.map((asset) => asset.id),

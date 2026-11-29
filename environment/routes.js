@@ -6,6 +6,12 @@ import {
   environment_catalog_directory,
 } from "./catalog.js";
 import { import_environment_asset } from "./import.js";
+import { import_midi_asset } from "./midi_import.js";
+import {
+  set_midi_programs,
+  replace_midi_working_copy,
+} from "./midi_edit.js";
+import { MAX_MIDI_BYTES } from "@fracto/sdk/music/MidiValidation.js";
 import { require_enabled_user_if_configured } from "@fracto/sdk/utils/ServiceAuthorization.js";
 import { trusted_mutation_origin } from "@fracto/sdk/utils/AuthRequestOrigin.js";
 import { create_environment_asset_registry } from "./registry_client.js";
@@ -18,6 +24,8 @@ export function create_environment_catalog_router({
   inspector = inspect_environment_import,
   importer = (body) =>
     import_environment_asset(environment_catalog_directory(), body),
+  midi_importer = (upload) =>
+    import_midi_asset(environment_catalog_directory(), upload),
 } = {}) {
   const router = express.Router();
   const manage = create_model_management(store);
@@ -57,6 +65,10 @@ export function create_environment_catalog_router({
         "blender_missing_textures",
         "blender_no_mesh",
         "blender_conversion_failed",
+        "invalid_midi",
+        "invalid_midi_name",
+        "invalid_midi_edit",
+        "invalid_midi_record",
       ];
       res
         .status(known.includes(error.message) ? error.status || 400 : 503)
@@ -110,6 +122,49 @@ export function create_environment_catalog_router({
       return result;
     }),
   );
+  // One MIDI file per request, raw bytes; the file name and target folder are
+  // query parameters. Shares the library publishing step with 3D imports.
+  router.post(
+    "/midi/import",
+    express.raw({ type: () => true, limit: MAX_MIDI_BYTES }),
+    respond(async (req) => {
+      const { file_name, folder_path = "" } = req.query;
+      if (
+        !Buffer.isBuffer(req.body) ||
+        typeof file_name !== "string" ||
+        typeof folder_path !== "string" ||
+        Object.keys(req.query).some(
+          (key) => !["file_name", "folder_path"].includes(key),
+        )
+      )
+        throw Object.assign(new Error("invalid_midi"), { status: 400 });
+      const result = await midi_importer({
+        file_name,
+        folder_path,
+        bytes: req.body,
+      });
+      await store.get(result.id);
+      return result;
+    }),
+  );
+  // Undo/redo of a MIDI edit: raw bytes of the working copy's earlier
+  // content, with the record revision and the reason in the query.
+  router.post(
+    "/:id/midi/working",
+    express.raw({ type: () => true, limit: MAX_MIDI_BYTES }),
+    respond((req) => {
+      const { revision, reason } = req.query;
+      if (
+        Object.keys(req.query).some((key) => !["revision", "reason"].includes(key))
+      )
+        throw Object.assign(new Error("invalid_midi_edit"), { status: 400 });
+      return replace_midi_working_copy(store, req.params.id, {
+        revision,
+        reason,
+        bytes: req.body,
+      });
+    }),
+  );
   router.get("/:id/files/*file", async (req, res) => {
     try {
       res.set("Content-Security-Policy", "sandbox; default-src 'none'");
@@ -120,6 +175,16 @@ export function create_environment_catalog_router({
     }
   });
   router.use(express.json({ limit: "128kb", strict: true }));
+  // Edits to a MIDI record's working copy (the imported file never changes).
+  router.post(
+    "/:id/midi/programs",
+    respond((req) =>
+      set_midi_programs(store, req.params.id, {
+        revision: req.body?.revision,
+        programs: req.body?.programs,
+      }),
+    ),
+  );
   router.patch(
     "/:id/construction",
     respond((req) => store.update_construction(req.params.id, req.body)),

@@ -226,3 +226,21 @@ Listings and the material construction runtime include the normalized list as
 with `no-cache`, and `/feeds/<feed>/files/<id>/<sha256>.<ext>` serves a current item's file
 with immutable caching after verifying its checksum. It reads catalog files only, with no
 registry or database, so feeds work like published runtime content.
+
+`library_publish.js` adds one record to the library for every category's import: under
+the library lock it reports an active record of the same category with the same
+fingerprint as a duplicate, chooses a unique id from the name, stages the files and
+`asset.json`, moves them into the category directory and appends `catalog.json`
+atomically. The 3D folder import (`import.js`) and the MIDI import use it.
+
+`midi_import.js` imports one MIDI file (`POST /environment-catalog/midi/import`, raw
+bytes up to 8 MiB, `file_name` and optional `folder_path` query parameters): the file is
+kept unchanged as `files/<id>.mid`, measured with the SDK parser (loaded only when
+importing) and registered like any record. Non-MIDI names and unreadable bytes are
+refused before anything is written; the 3D import refuses the `midi` category.
+
+`midi_edit.js` edits MIDI working copies through the catalog store's shared `edit(id,
+revision, mutate)` (serialized per record, refused on a stale revision; files are staged,
+the record saved, then the files moved into place): set channel programs, or write back
+earlier working-copy bytes for undo/redo. Routes: `POST /:id/midi/programs` (JSON) and
+`POST /:id/midi/working` (raw MIDI, `revision` and `reason` query).
