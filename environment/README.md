@@ -242,5 +242,10 @@ refused before anything is written; the 3D import refuses the `midi` category.
 `midi_edit.js` edits MIDI working copies through the catalog store's shared `edit(id,
 revision, mutate)` (serialized per record, refused on a stale revision; files are staged,
 the record saved, then the files moved into place): set channel programs, or write back
-earlier working-copy bytes for undo/redo. Routes: `POST /:id/midi/programs` (JSON) and
-`POST /:id/midi/working` (raw MIDI, `revision` and `reason` query).
+earlier working-copy bytes for undo/redo, or bytes edited elsewhere (`reason` "edit" with a
+`description` for the history, up to 2,000 characters; for example an arrangement's mix
+written into the file by its render scripts). `set_midi_channels` writes instruments and
+mixer volume/pan (`{ revision, programs, mix }`, see the SDK's `MidiMixEdit.js`) as one
+edit with one history entry; `set_midi_programs` is its instruments-only form. Routes:
+`POST /:id/midi/channels` (JSON), `POST /:id/midi/programs` (JSON) and
+`POST /:id/midi/working` (raw MIDI; `revision`, `reason` and, for "edit", `description` query).

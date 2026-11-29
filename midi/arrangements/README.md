@@ -13,5 +13,8 @@ Layout of a project folder: `README.md` (index), `source/` (original MIDI, uncha
 `<Name>.arranged.mid`, `arrangement.json` (schema_version 1), `render/` (offline scripts),
 and `variants/` reserved for alternative versions.
 
-These records are not yet read by any service. The intended next step is to surface
-arrangements on the All Music page.
+These folders are not read by any service. An arrangement's arranged MIDI is imported into
+the asset catalog's MIDI category (the MIDI page) to be played and catalogued; the folder
+stays the record of how it was made. Twelve Note Fugue v8 is catalogued as
+`models/midi/twelvenotefugue-arranged/` ("Twelve Note Fugue"). After re-exporting the arranged
+MIDI, import it again (a new record) or replace the record's working copy.

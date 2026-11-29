@@ -9,6 +9,7 @@ import { import_environment_asset } from "./import.js";
 import { import_midi_asset } from "./midi_import.js";
 import {
   set_midi_programs,
+  set_midi_channels,
   replace_midi_working_copy,
 } from "./midi_edit.js";
 import { MAX_MIDI_BYTES } from "@fracto/sdk/music/MidiValidation.js";
@@ -153,14 +154,17 @@ export function create_environment_catalog_router({
     "/:id/midi/working",
     express.raw({ type: () => true, limit: MAX_MIDI_BYTES }),
     respond((req) => {
-      const { revision, reason } = req.query;
+      const { revision, reason, description } = req.query;
       if (
-        Object.keys(req.query).some((key) => !["revision", "reason"].includes(key))
+        Object.keys(req.query).some(
+          (key) => !["revision", "reason", "description"].includes(key),
+        )
       )
         throw Object.assign(new Error("invalid_midi_edit"), { status: 400 });
       return replace_midi_working_copy(store, req.params.id, {
         revision,
         reason,
+        description,
         bytes: req.body,
       });
     }),
@@ -184,6 +188,24 @@ export function create_environment_catalog_router({
         programs: req.body?.programs,
       }),
     ),
+  );
+  // Instruments and mixer settings together, as one edit.
+  router.post(
+    "/:id/midi/channels",
+    respond((req) => {
+      if (
+        !req.body ||
+        Object.keys(req.body).some(
+          (key) => !["revision", "programs", "mix"].includes(key),
+        )
+      )
+        throw Object.assign(new Error("invalid_midi_edit"), { status: 400 });
+      return set_midi_channels(store, req.params.id, {
+        revision: req.body.revision,
+        programs: req.body.programs,
+        mix: req.body.mix,
+      });
+    }),
   );
   router.patch(
     "/:id/construction",

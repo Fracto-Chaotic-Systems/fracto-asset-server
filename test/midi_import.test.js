@@ -118,6 +118,17 @@ test("the import route takes raw bytes with the file name and folder in the quer
     (await fetch(`${url}?file_name=song.mid&extra=1`, { method: "POST", headers: origin, body: robot })).status,
     400,
   );
+  // The channels route takes revision, programs and mix only.
+  const channels = url.replace("midi/import", "song/midi/channels");
+  for (const body of [{ revision: "x", mix: { 0: { volume: 1 } }, extra: 1 }, { revision: "x" }]) {
+    const refused = await fetch(channels, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...origin },
+      body: JSON.stringify(body),
+    });
+    assert.equal(refused.status, 400);
+    assert.deepEqual(await refused.json(), { error: "invalid_midi_edit" });
+  }
 });
 
 test("edits change only the working copy; undo writes back its exact earlier content", async (t) => {
@@ -183,4 +194,79 @@ test("edits change only the working copy; undo writes back its exact earlier con
     /invalid_midi_edit/,
   );
   assert.deepEqual(await readFile(path.join(folder, `working/${id}.mid`)), robot);
+});
+
+test("an edit made elsewhere replaces the working copy with its description in the history", async (t) => {
+  const { replace_midi_working_copy } = await import("../environment/midi_edit.js");
+  const { set_channel_programs } = await import("@fracto/sdk/music/MidiProgramEdit.js");
+  const directory = await library(t);
+  const { id } = await import_midi_asset(directory, { file_name: "theRobotSong.mid", bytes: robot });
+  const folder = path.join(directory, "midi", id);
+  const store = create_environment_catalog({ directory });
+  let view = await store.get(id);
+  const edited = Buffer.from(set_channel_programs(new Uint8Array(robot), { 0: 18 }).bytes);
+  for (const description of [undefined, "", " ", "x".repeat(2001), "line\u0001break"])
+    await assert.rejects(
+      async () =>
+        replace_midi_working_copy(store, id, { revision: view.revision, bytes: edited, reason: "edit", description }),
+      /invalid_midi_edit/,
+    );
+  await assert.rejects(
+    async () =>
+      replace_midi_working_copy(store, id, { revision: view.revision, bytes: robot, reason: "undo", description: "x" }),
+    /invalid_midi_edit/,
+  );
+  view = await replace_midi_working_copy(store, id, {
+    revision: view.revision,
+    bytes: edited,
+    reason: "edit",
+    description: "Applied the arrangement's mix.",
+  });
+  const record = JSON.parse(await readFile(path.join(folder, "asset.json"), "utf8"));
+  assert.equal(record.midi_working.modified, true);
+  assert.deepEqual(record.midi.programs, [18]);
+  assert.deepEqual(record.history.at(-1), {
+    date: record.history.at(-1).date,
+    action: "edit-working-copy",
+    description: "Applied the arrangement's mix. The imported file is unchanged.",
+  });
+  assert.deepEqual(await readFile(path.join(folder, `working/${id}.mid`)), edited);
+  assert.deepEqual(await readFile(path.join(folder, `files/${id}.mid`)), robot, "source unchanged");
+});
+
+test("instruments and mixer settings are written to the working copy as one edit", async (t) => {
+  const { set_midi_channels } = await import("../environment/midi_edit.js");
+  const { events_from_midi } = await import("@fracto/sdk/music/MidiEvents.js");
+  const directory = await library(t);
+  const { id } = await import_midi_asset(directory, { file_name: "theRobotSong.mid", bytes: robot });
+  const folder = path.join(directory, "midi", id);
+  const store = create_environment_catalog({ directory });
+  let view = await store.get(id);
+  for (const body of [{}, { programs: {} }, { mix: [] }, { mix: { 0: { volume: 2 } } }, { mix: { 0: { mute: true } } }])
+    await assert.rejects(
+      async () => set_midi_channels(store, id, { revision: view.revision, ...body }),
+      /invalid_midi_edit/,
+    );
+  view = await set_midi_channels(store, id, {
+    revision: view.revision,
+    programs: { 0: 6 },
+    mix: { 0: { volume: 0.5, pan: -0.25 } },
+  });
+  const record = JSON.parse(await readFile(path.join(folder, "asset.json"), "utf8"));
+  assert.equal(record.history.filter((entry) => entry.action === "edit-working-copy").length, 1);
+  assert.equal(
+    record.history.at(-1).description,
+    "Set instruments and mix in the working copy: channel 1 → GM 7, channel 1 volume -6.0 dB pan 0.25 left. The imported file is unchanged.",
+  );
+  const before = events_from_midi(new Uint8Array(robot));
+  const after = events_from_midi(new Uint8Array(await readFile(path.join(folder, `working/${id}.mid`))));
+  assert.deepEqual([...new Set(after.notes.map((n) => n.program))], [6]);
+  after.notes.forEach((note, index) => {
+    assert.ok(Math.abs(note.channel_gain / before.notes[index].channel_gain - 0.5) < 0.03);
+    assert.ok(Math.abs(note.channel_pan - (before.notes[index].channel_pan - 0.25)) < 0.02);
+  });
+  assert.deepEqual(await readFile(path.join(folder, `files/${id}.mid`)), robot, "source unchanged");
+  view = await set_midi_channels(store, id, { revision: view.revision, mix: { 0: { pan: 0.25 } } });
+  const mixed = JSON.parse(await readFile(path.join(folder, "asset.json"), "utf8"));
+  assert.match(mixed.history.at(-1).description, /^Set mix in the working copy: channel 1 pan 0.25 right\./);
 });

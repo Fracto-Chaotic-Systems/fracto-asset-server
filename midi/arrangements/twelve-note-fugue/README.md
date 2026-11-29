@@ -17,6 +17,16 @@ the composer's MIDI, why, and everything needed to render the audio again.
   the piano/organ dialogue swells, reverb and mastering. The melodic tracks are deliberately
   left exactly as composed.
 
+## In the catalog
+
+The arranged MIDI (v8) is catalogued as the MIDI record `twelvenotefugue-arranged`, named
+"Twelve Note Fugue" (`models/midi/twelvenotefugue-arranged/`), where the MIDI page plays it.
+The catalog record keeps the file unchanged; its working copy takes any edits made there.
+Its working copy has the v8 mix written in by `render/bake_mix.py` (section dynamics,
+dialogue swells, organ behind the piano, hi-hat level and pan, as velocities, CC7, CC11
+and CC10), so the MIDI page plays the arrangement's balance; refine the mix there.
+After changing the arrangement, re-run `bake_mix.py` on the new arranged MIDI.
+
 ## Audio
 
 Rendered audio is not stored in git. Regenerate it with `render/`; the piano and percussion

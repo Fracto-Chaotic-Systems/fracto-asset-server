@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "id": "twelvenotefugue-arranged",
+  "version": "1.0.0",
+  "name": "Twelve Note Fugue",
+  "description": "Imported MIDI file.",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-29",
+  "import_fingerprint": "9fd2049627919c88f30959e0e683a1c9af4c49bef87988b3ebcaa850f8f5d46a",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Arranged MIDI of Twelve Note Fugue (arrangement v8, 2026-11-25): the composer's tracks byte-identical plus an added percussion track on channel 10. The composer's file, arrangement notes and render scripts are in the asset server's midi/arrangements/twelve-note-fugue/. Composer and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/twelvenotefugue-arranged.mid",
+      "format": "mid",
+      "sha256": "9fd2049627919c88f30959e0e683a1c9af4c49bef87988b3ebcaa850f8f5d46a",
+      "bytes": 36193,
+      "original_name": "TwelveNoteFugue.arranged.mid"
+    }
+  ],
+  "working_files": [
+    "working/twelvenotefugue-arranged.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/twelvenotefugue-arranged.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/twelvenotefugue-arranged.mid",
+      "files/twelvenotefugue-arranged.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 1,
+    "ppq": 1024,
+    "tracks": 5,
+    "notes": 4061,
+    "duration_s": 128.6,
+    "tempo_bpm": 120,
+    "time_signature": "12/8",
+    "channels": [
+      0,
+      1,
+      2,
+      9
+    ],
+    "programs": [
+      0,
+      18,
+      32
+    ],
+    "percussion": true,
+    "track_names": [
+      "Organ",
+      "Bass Guitar",
+      "Percussion"
+    ],
+    "title": null
+  },
+  "midi_text": [
+    {
+      "kind": "track_name",
+      "track": 1,
+      "seconds": 0,
+      "text": "Organ"
+    },
+    {
+      "kind": "track_name",
+      "track": 3,
+      "seconds": 0,
+      "text": "Bass Guitar"
+    },
+    {
+      "kind": "track_name",
+      "track": 4,
+      "seconds": 0,
+      "text": "Percussion"
+    }
+  ],
+  "midi_warnings": [
+    {
+      "code": "percussion_channel",
+      "count": 1570
+    }
+  ],
+  "midi_working": {
+    "sha256": "dee71c96a387f25094b862f107e2179e021a8f400244b3e0b584bd5582cf5b56",
+    "bytes": 41477,
+    "modified": true
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-29",
+      "action": "import",
+      "description": "Imported TwelveNoteFugue.arranged.mid unchanged and measured it with the MIDI parser; made a working copy for edits."
+    },
+    {
+      "date": "2026-11-29",
+      "action": "rename-model",
+      "description": "Updated the model display name."
+    },
+    {
+      "date": "2026-11-29",
+      "action": "update-attribution",
+      "description": "Updated catalog attribution details."
+    },
+    {
+      "date": "2026-11-29",
+      "action": "catalog-note",
+      "description": "Imported from the twelve-note-fugue arrangement (arranged MIDI, v8)."
+    },
+    {
+      "date": "2026-11-29",
+      "action": "edit-working-copy",
+      "description": "Applied the arrangement's v8 mix from its render scripts (render/bake_mix.py): section dynamics, piano/organ dialogue swells, the organ behind the piano (doubled notes softer, a dip while the piano sounds), hi-hat level and piano/organ pan, as velocities, channel volume, expression and pan. The imported file is unchanged."
+    },
+    {
+      "date": "2026-11-29",
+      "action": "edit-working-copy",
+      "description": "Set mix in the working copy: channel 1 volume -14.9 dB. The imported file is unchanged."
+    }
+  ],
+  "folder_path": ""
+}

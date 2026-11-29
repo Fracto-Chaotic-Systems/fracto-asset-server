@@ -121,7 +121,7 @@
         "db": 0.0
       }
     ],
-    "applied_as": "Piano velocity offset = 14 + 5*dB (so loud sections reach the mf layer); bass velocity offset = 4*dB; organ swell before its drive stage; half of the dB again on the whole mix. Not baked into the arranged MIDI."
+    "applied_as": "Piano velocity offset = 14 + 5*dB (so loud sections reach the mf layer); bass velocity offset = 4*dB; organ swell before its drive stage; half of the dB again on the whole mix. Not baked into the arranged MIDI; render/bake_mix.py writes it (with the balance and dialogue) into the catalog record's working copy."
   },
   "balance": {
     "stem_levels_lufs": {
@@ -245,8 +245,13 @@
   ],
   "open_ideas": [
     "Brush snare: on-the-head circular stir with long-short motion.",
-    "Bake section dynamics and dialogue swells into the MIDI (velocities / CC11) so the All Music player reproduces them.",
-    "Check how the All Music engine balances channel-10 notes against the melodic channels; adjust percussion velocities if the hats are too loud there.",
+    "Check by ear how the MIDI page's player balances channel-10 notes against the melodic channels; adjust percussion velocities if the hats are too loud there.",
     "No-drums variant: re-render from v8 if wanted (last no-drums render was v3)."
-  ]
+  ],
+  "catalog": {
+    "record": "twelvenotefugue-arranged",
+    "name": "Twelve Note Fugue",
+    "imported": "2026-11-28",
+    "working_copy": "arranged MIDI v8 with the mix written in by render/bake_mix.py"
+  }
 }

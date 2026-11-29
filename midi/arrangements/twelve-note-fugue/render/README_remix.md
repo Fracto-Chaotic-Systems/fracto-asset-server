@@ -18,6 +18,13 @@ write large intermediate `.npy`/`.npz`/`.wav` files into the current directory.
    `python3 <render>/mix.py piano OUT --nodrums`  - no percussion
    `python3 <render>/mix.py piano OUT`            - with the v2 drum kit
 
+## Mix for MIDI players
+`python3 <render>/bake_mix.py ../TwelveNoteFugue.arranged.mid OUT.mid --report` writes the v8 mix
+(section dynamics, dialogue swells, organ/piano balance, hi-hat level, pan) into the MIDI as
+velocities, channel volume (CC7), expression (CC11) and pan (CC10), for the MIDI page's
+player. The catalog record `twelvenotefugue-arranged` has it in its working copy. EQ,
+compression, organ drive/rotary, rooms and mastering stay audio-only.
+
 ## Where things are
 - `score.py`   MIDI timing, bars and eighth-note slots
 - `dyn.py`     section dynamics (the MIDI velocities are nearly flat)
@@ -26,6 +33,7 @@ write large intermediate `.npy`/`.npz`/`.wav` files into the current directory.
 - `drums.py`   v2 drum-kit part (Purdie/Peart style) - not used in v8
 - `perc.py`    bongos + timbales, double-time hi-hat; brush stir (`render_stir`, removed from the mix in v7)
 - `export_midi.py` writes the arranged MIDI (source tracks + channel-10 percussion)
+- `bake_mix.py` the mix as MIDI data (velocities, CC7, CC11, CC10) for the catalog's player
 - `mix.py`     EQ, levels (`LV`), organ/piano balance, dialogue swells (`roles`, `GP`, `GO`), reverb, master
 
 ## Version history

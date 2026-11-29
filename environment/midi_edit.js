@@ -41,69 +41,107 @@ const midi_paths = (record) => {
   return { working, source: record.sources[0].path };
 };
 
+const db = (volume) =>
+  volume === 0 ? "silent" : `${(20 * Math.log10(volume)).toFixed(1)} dB`;
+const side = (pan) =>
+  Math.abs(pan) < 0.005
+    ? "centre"
+    : `${Math.abs(pan).toFixed(2)} ${pan < 0 ? "left" : "right"}`;
+
 /**
- * Sets channel instruments (GM programs) in a MIDI record's working copy. The
- * imported source file is never changed. `programs` maps channel index (0–15,
- * not 9) to program (0–127).
+ * Sets channel instruments and mix in a MIDI record's working copy, as one
+ * edit (one history entry, one undo step). The imported source file is never
+ * changed. `programs` maps channel index (0–15, not 9) to a GM program
+ * (0–127); `mix` maps channel index (0–15) to `{ volume, pan }` from the
+ * player's mixer (volume 0–1 scales the channel volume events, pan -1–1 moves
+ * the pan events; see the SDK's MidiMixEdit.js). Either may be left out, not
+ * both.
  */
-export function set_midi_programs(
+export function set_midi_channels(
   store,
   id,
-  { revision, programs },
+  { revision, programs, mix },
   { parse = parse_midi, now = () => new Date() } = {},
 ) {
-  if (
-    !programs ||
-    typeof programs !== "object" ||
-    Array.isArray(programs) ||
-    !Object.keys(programs).length ||
-    Object.keys(programs).length > 16
-  )
+  const map = (value) =>
+    value === undefined ||
+    (value &&
+      typeof value === "object" &&
+      !Array.isArray(value) &&
+      Object.keys(value).length > 0 &&
+      Object.keys(value).length <= 16);
+  if (!map(programs) || !map(mix) || (!programs && !mix))
     fail("invalid_midi_edit");
   return store.edit(id, revision, async (record, folder) => {
     const { working } = midi_paths(record);
-    const { set_channel_programs } = await import(
-      "@fracto/sdk/music/MidiProgramEdit.js"
-    );
-    let result;
+    const [{ set_channel_programs }, { set_channel_mix }] = await Promise.all([
+      import("@fracto/sdk/music/MidiProgramEdit.js"),
+      import("@fracto/sdk/music/MidiMixEdit.js"),
+    ]);
+    let edited = new Uint8Array(await readFile(path.join(folder, working)));
     try {
-      result = set_channel_programs(
-        new Uint8Array(await readFile(path.join(folder, working))),
-        programs,
-      );
+      if (programs) edited = set_channel_programs(edited, programs).bytes;
+      if (mix) edited = set_channel_mix(edited, mix).bytes;
     } catch {
       fail("invalid_midi_edit");
     }
-    const bytes = Buffer.from(result.bytes);
+    const bytes = Buffer.from(edited);
     const next = await with_working_copy(record, bytes, parse);
-    const changes = Object.entries(programs)
-      .map(([channel, program]) => `channel ${Number(channel) + 1} → GM ${program + 1}`)
-      .join(", ");
+    const changes = [
+      ...Object.entries(programs ?? {}).map(
+        ([channel, program]) =>
+          `channel ${Number(channel) + 1} → GM ${program + 1}`,
+      ),
+      ...Object.entries(mix ?? {}).map(([channel, { volume, pan }]) =>
+        [
+          `channel ${Number(channel) + 1}`,
+          volume !== undefined && `volume ${db(volume)}`,
+          pan !== undefined && `pan ${side(pan)}`,
+        ]
+          .filter(Boolean)
+          .join(" "),
+      ),
+    ].join(", ");
+    const what =
+      programs && mix ? "instruments and mix" : programs ? "instruments" : "mix";
     next.history = [
       ...next.history,
       {
         date: day(now),
         action: "edit-working-copy",
-        description: `Set instruments in the working copy: ${changes}. The imported file is unchanged.`,
+        description: `Set ${what} in the working copy: ${changes}. The imported file is unchanged.`,
       },
     ];
     return { record: next, files: [{ relative: working, bytes }] };
   });
 }
 
+/** Sets channel instruments only (the earlier route's edit). */
+export const set_midi_programs = (store, id, { revision, programs }, options) =>
+  set_midi_channels(store, id, { revision, programs: programs ?? null }, options);
+
 /**
- * Replaces a MIDI record's working copy with given MIDI bytes: used to undo or
- * redo an edit (the editor sends the exact earlier content). The bytes must be
- * a readable MIDI file; the imported source never changes.
+ * Replaces a MIDI record's working copy with given MIDI bytes. `reason` is
+ * "undo" or "redo" (the editor sends the exact earlier content) or "edit" for
+ * content edited elsewhere (for example an arrangement's mix written into the
+ * file), with a `description` of the change for the record's history. The
+ * bytes must be a readable MIDI file; the imported source never changes.
  */
 export function replace_midi_working_copy(
   store,
   id,
-  { revision, bytes, reason },
+  { revision, bytes, reason, description },
   { parse = parse_midi, now = () => new Date() } = {},
 ) {
   if (!Buffer.isBuffer(bytes) || !bytes.length) fail("invalid_midi_edit");
-  if (!["undo", "redo"].includes(reason)) fail("invalid_midi_edit");
+  if (!["undo", "redo", "edit"].includes(reason)) fail("invalid_midi_edit");
+  const described =
+    typeof description === "string" &&
+    description.trim().length > 0 &&
+    description.length <= 2000 &&
+    !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(description);
+  if (reason === "edit" ? !described : description !== undefined)
+    fail("invalid_midi_edit");
   return store.edit(id, revision, async (record) => {
     const { working } = midi_paths(record);
     let next;
@@ -120,7 +158,9 @@ export function replace_midi_working_copy(
         description:
           reason === "undo"
             ? "Undid an edit: the working copy has its previous content again."
-            : "Redid an edit in the working copy.",
+            : reason === "redo"
+              ? "Redid an edit in the working copy."
+              : `${description.trim()} The imported file is unchanged.`,
       },
     ];
     return { record: next, files: [{ relative: working, bytes }] };
