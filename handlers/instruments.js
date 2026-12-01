@@ -1,6 +1,10 @@
 import express from "express";
 import { fileURLToPath } from "node:url";
 import {
+  create_grandb_store,
+  valid_grandb_sample,
+} from "../instruments/grandb_samples.js";
+import {
   create_instrument_library,
   public_catalog,
   content_hash,
@@ -12,9 +16,11 @@ export function create_instrument_router({
     fileURLToPath(new URL("../instruments/", import.meta.url)),
   public_url = process.env.FRACTO_ASSET_PUBLIC_URL || "",
   logger = console,
+  fetch_sample,
 } = {}) {
   const router = express.Router(),
     library = create_instrument_library(directory);
+  const grandb = create_grandb_store(directory, { fetch_sample, logger });
   let prefix = "";
   if (public_url) {
     const url = new URL(public_url);
@@ -43,6 +49,33 @@ export function create_instrument_router({
       .set("Cache-Control", "no-store")
       .json({ error: message });
   };
+  router.get("/grandb/samples/:layer/:filename", async (req, res) => {
+    const { layer, filename } = req.params;
+    if (!valid_grandb_sample(layer, filename))
+      return error_response(res, 404, "Instrument sample is not registered");
+    try {
+      const location = await grandb.ensure(layer, filename);
+      res.set("Cache-Control", "private, max-age=86400");
+      res.set("X-Content-Type-Options", "nosniff");
+      res
+        .type("audio/mpeg")
+        .sendFile(location, { cacheControl: false }, (error) => {
+          if (!error || error.code === "ECONNABORTED") return;
+          if (res.headersSent) return res.destroy();
+          if (error.status === 416)
+            return res.status(416).set("Cache-Control", "no-store").end();
+          error_response(res, 503, "Instrument sample is unavailable");
+        });
+    } catch (error) {
+      logger.error(
+        "[instruments] GrandB sample unavailable:",
+        error.code || error.message,
+      );
+      if (!res.headersSent)
+        error_response(res, 503, "Instrument sample is unavailable");
+      else res.destroy();
+    }
+  });
   router.get("/", async (req, res) => {
     try {
       const snapshot = await library.load();

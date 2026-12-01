@@ -19,6 +19,17 @@ validates and publishes complete libraries, invalidating this API's cached snaps
 even for an unchanged catalog. These public endpoints remain read-only and cannot
 read staging, journals or backups.
 
+## GET or HEAD /instruments/grandb/samples/:layer/:filename
+
+Serves a GrandB note MP3 from persistent instrument storage. On a cache miss,
+the asset service imports the allowlisted note from S3 before serving it;
+subsequent requests, including after restart, use the stored file. Supports
+byte ranges and conditional requests with `Cache-Control: private, max-age=86400`.
+Uses the same service authorization as the catalog and registered audio routes.
+Invalid layers, filenames or pitches return 404 without importing. Failed,
+oversized or incomplete imports return 503 with `no-store`, never a redirect to
+S3. See [storage/import details](README.md#persistent-grandb-note-samples).
+
 ## GET /instruments
 
 Returns `schema_version`, `library_version`, `revision`, `default_library_id`,
