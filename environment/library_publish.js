@@ -81,9 +81,7 @@ export async function publish_library_record(
     const base = library_id_from_name(name);
     let id = base,
       suffix = 2;
-    const category_directory = await model_directory(root, category, {
-      create: true,
-    });
+    const category_directory = await model_directory(root, category);
     const exists = async (name) => {
       try {
         await access(path.join(category_directory, name));
@@ -106,6 +104,10 @@ export async function publish_library_record(
     );
     if ((await readFile(index_path, "utf8")) !== raw_index)
       fail("file_conflict", 409);
+    const publication_directory = await model_directory(root, category, {
+      create: true,
+    });
+    if (publication_directory !== category_directory) fail("file_conflict", 409);
     destination = path.join(category_directory, id);
     await rename(stage, destination);
     published = true;

@@ -15,6 +15,8 @@ and sanitized errors. `catalog.js` owns revision checks, allowlisted attribution
 edits, atomic JSON publication, per-asset edit queues and resource containment.
 `import.js` preserves originals/checksums, validates ZIP expansion using the SDK,
 serializes imports and publishes staged folders under the selected model tier.
+Category directories are created after staged conversion succeeds, so a failed
+conversion leaves the library's directories and catalog unchanged.
 `library_paths.js` keeps that publication directory within the canonical library,
 including when local symlinks/junctions are present. `blender_conversion.js` runs
 Blender with auto-execution disabled and bounded time/output, producing a separate
