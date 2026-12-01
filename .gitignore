@@ -154,6 +154,9 @@ __pycache__/
 # Generated bounded instrument playback assets (rebuild from verified indexes)
 /instruments/playback/
 
+# Imported GrandB samples belong to persistent resource storage.
+/instruments/grandb/samples/
+
 # Private peer-transfer cache, journals, candidates and previous catalogs.
 /instruments/.instrument-transfer/
 
