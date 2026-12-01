@@ -1,5 +1,25 @@
 # Instrument library seed
 
+## Persistent GrandB note samples
+
+`grandb_samples.js` serves the legacy per-note GrandB MP3s from
+`FRACTO_INSTRUMENT_DIR/grandb/samples/<layer>/<filename>`. A missing note is
+imported from the fixed `mikehallstudio/tone-gallery/instruments/GrandB/` S3
+prefix on its first request, then reused from disk across playback and service
+restarts. Only playback layers p/mp/mf/f and pitches 21–108 are accepted.
+Imports are limited to four concurrent downloads, 4 MiB each and 60 seconds;
+same-note requests share one import and failed imports have a ten-second retry
+backoff. MP3 headers and declared sizes are checked before complete files are
+published atomically. This cache is separate from catalog-owned WAV chunks and
+is not included in peer-transfer packages. Browsers never fall back to S3.
+
+Production uses `fracto-instruments` at `/var/lib/fracto/instruments`.
+Development retains its existing persistent bind mount for catalog/WAV data and
+mounts `fracto-dev-instruments` directly at the library's `grandb/samples`
+directory. No full-library copy is needed for development. Production's existing
+first-start catalog bootstrap is unchanged; imported GrandB note MP3s are stored
+separately from those catalog-owned files.
+
 ## Peer inventory, transfer and publication
 
 The [instrument transfer contract](../../fracto-admin-server/INSTRUMENT_TRANSFER.md)
