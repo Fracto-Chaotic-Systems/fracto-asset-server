@@ -27,7 +27,6 @@ export function create_instrument_transfer_router({
       process.env.FRACTO_INSTRUMENT_TRANSFER_PERSISTENT === "true",
   }),
   authorize = require_internal_service,
-  allow_empty_files = false,
 } = {}) {
   const router = express.Router();
   router.use(authorize, async (req, res, next) => {
@@ -204,9 +203,7 @@ export function create_instrument_transfer_router({
         req.params.id,
         req.transfer_owner,
       );
-      const length = binary_length(req.headers, {
-        allow_empty: allow_empty_files,
-      });
+      const length = binary_length(req.headers);
       res.json(await store.receive(entry, req.params.file_id, req, length));
     }),
   );

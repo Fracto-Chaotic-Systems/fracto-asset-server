@@ -1,4 +1,5 @@
 import { InstrumentPreviewStore } from "./transfer_preview.js";
+import { build_transfer_package } from "./transfer_package.js";
 import { InstrumentPublication } from "./transfer_publication.js";
 import {
   observe_staged,
@@ -173,7 +174,7 @@ export class InstrumentTransferStore extends InstrumentPreviewStore {
     return this.run(entry, async () => {
       let packet;
       try {
-        packet = await this.build_package(this.directory, {
+        packet = await build_transfer_package(this.directory, {
           signal: entry.signal,
           on_progress: () => this.touch(entry),
         });

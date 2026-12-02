@@ -13,6 +13,7 @@ import {
   backup_observation,
   install_replacement,
 } from "./transfer_replacement.js";
+import { validate_package } from "./transfer_package.js";
 import { validate_instrument_directory } from "./transfer_validation.js";
 import {
   create_instrument_library,
@@ -32,29 +33,12 @@ const journal_path = (id) => `.instrument-transfer/sessions/${id}.json`;
 export class InstrumentPublication {
   constructor(
     store,
-    {
-      validate = validate_instrument_directory,
-      hook = async () => {},
-      invalidate = invalidate_instrument_library,
-      verify_library = async (root, entry) => {
-        const library = create_instrument_library(root),
-          snapshot = await library.load();
-        if (snapshot.revision !== entry.package.manifest.catalog_sha256)
-          throw transfer_error("verification_failed", 503);
-        for (const asset of snapshot.assets.values())
-          if (!(await library.locate(asset)))
-            throw transfer_error("verification_failed", 503);
-      },
-      publication_order = (files) => files,
-    } = {},
+    { validate = validate_instrument_directory, hook = async () => {} } = {},
   ) {
     this.store = store;
     this.root = store.directory;
     this.validate = validate;
     this.hook = hook;
-    this.invalidate = invalidate;
-    this.verify_library = verify_library;
-    this.publication_order = publication_order;
     this.journals = new Map();
   }
   initialize() {
@@ -202,7 +186,7 @@ export class InstrumentPublication {
         await this.interrupt(record);
     }
     if (latest) {
-      const manifest = this.store.validate_manifest(
+      const manifest = validate_package(
         latest.package?.manifest,
         latest.package?.catalog_text,
       );
@@ -342,8 +326,8 @@ export class InstrumentPublication {
           entry.signal,
         );
     await this.save(entry, "installing");
-    for (const file of this.publication_order(
-      entry.package.manifest.files.filter((file) => file.kind !== "catalog"),
+    for (const file of entry.package.manifest.files.filter(
+      (file) => file.kind !== "catalog",
     )) {
       entry.signal.throwIfAborted();
       await this.install(
@@ -412,7 +396,7 @@ export class InstrumentPublication {
     // Settle candidate cleanup before final hashing/cache reload and the receipt.
     await remove_candidate(this.root, candidate);
     entry.candidate_relative = null;
-    this.invalidate(this.root);
+    invalidate_instrument_library(this.root);
     await this.hook("catalog_committed", entry);
     entry.state = "verifying";
     await this.save(entry, "verifying");
@@ -451,8 +435,14 @@ export class InstrumentPublication {
       this.store.touch(entry);
     }
     await this.validate(path.resolve(this.root), { signal: entry.signal });
-    this.invalidate(this.root);
-    await this.verify_library(this.root, entry);
+    invalidate_instrument_library(this.root);
+    const library = create_instrument_library(this.root),
+      snapshot = await library.load();
+    if (snapshot.revision !== entry.package.manifest.catalog_sha256)
+      throw transfer_error("verification_failed", 503);
+    for (const asset of snapshot.assets.values())
+      if (!(await library.locate(asset)))
+        throw transfer_error("verification_failed", 503);
   }
   async complete(entry) {
     const receipt = {

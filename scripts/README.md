@@ -1,5 +1,16 @@
 # Asset-service maintenance scripts
 
+`npm run models:verify-checkout` verifies every regular file under `models/`
+tracked by the current release commit, including binary models, textures, media,
+original archives and catalog metadata. It checks presence and Git blob hashes
+with checkout attributes, catching missing sparse/skip-worktree files and modified
+assume-unchanged files that a normal clean-tree check can miss. It is read-only;
+restore a complete checkout or commit authored changes when verification fails.
+The EC2 workflow invokes this after fast-forwarding all repositories to `main`
+and before building or stopping services. Model files ship through Git releases;
+there is no separate asset-file synchronization API or UI. SQL table bundles,
+instrument export and mesh synchronization remain independent tools.
+
 `publish_component.js` captures an explicitly selected accepted component through
 authoring APIs into a validated immutable runtime release. It includes all pinned
 model/texture dependencies and notices. See `../components/README.md`; publication

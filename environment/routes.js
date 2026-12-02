@@ -22,7 +22,6 @@ export function create_environment_catalog_router({
     registry: create_environment_asset_registry(),
   }),
   authorize = require_enabled_user_if_configured,
-  write_allowed = () => true,
   inspector = inspect_environment_import,
   importer = (body) =>
     import_environment_asset(environment_catalog_directory(), body),
@@ -35,11 +34,6 @@ export function create_environment_catalog_router({
     res.set("Cache-Control", "no-store");
     if (!trusted_mutation_origin(req, res)) return;
     authorize(req, res, next);
-  });
-  router.use((req, res, next) => {
-    if (!["GET", "HEAD", "OPTIONS"].includes(req.method) && !write_allowed())
-      return res.status(409).json({ error: "asset_transfer_busy" });
-    next();
   });
   const respond = (operation) => async (req, res) => {
     try {

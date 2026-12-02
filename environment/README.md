@@ -1,9 +1,5 @@
 # Environment asset ownership
 
-Asset library file synchronization, package scope, persistent storage and the
-internal HTTP contract are documented in [FILE_TRANSFER.md](FILE_TRANSFER.md).
-It accompanies SQL table import and the existing mesh/instrument transfer tools.
-
 Material search and manually curated placement facts are described in
 [MATERIAL_SEARCH.md](MATERIAL_SEARCH.md). `material_search.js` owns bounded
 snapshot loading; SDK contracts validate metadata/queries and rank results.

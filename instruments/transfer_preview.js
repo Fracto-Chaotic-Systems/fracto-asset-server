@@ -21,15 +21,11 @@ export class InstrumentPreviewStore {
     persistent = false,
     now = Date.now,
     storage = transfer_storage,
-    build_package = build_transfer_package,
-    validate_manifest = validate_package,
   } = {}) {
     this.directory = directory;
     this.persistent = persistent;
     this.now = now;
     this.storage = storage;
-    this.build_package = build_package;
-    this.validate_manifest = validate_manifest;
     this.exports = new Map();
     this.sessions = new Map();
   }
@@ -98,7 +94,7 @@ export class InstrumentPreviewStore {
   }
   start_export(owner) {
     const entry = this.create(this.exports, owner, "scanning");
-    entry.work = this.build_package(this.directory, {
+    entry.work = build_transfer_package(this.directory, {
       signal: entry.signal,
       on_progress: (count) => {
         entry.files_checked = count;
@@ -119,7 +115,7 @@ export class InstrumentPreviewStore {
     catalog_text,
     replacement_policy = "preserve",
   ) {
-    const canonical = this.validate_manifest(manifest, catalog_text);
+    const canonical = validate_package(manifest, catalog_text);
     const entry = this.create(this.sessions, owner, "scanning");
     entry.replacement_policy = replacement_policy;
     entry.files_total = canonical.files.length;
