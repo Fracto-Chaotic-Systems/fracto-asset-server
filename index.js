@@ -31,9 +31,13 @@ import { create_media_runtime_router } from "./environment/media_feed.js";
 import { create_instrument_router } from "./handlers/instruments.js";
 import { create_instrument_transfer_router } from "./handlers/instrument_transfer.js";
 import { initialize_instrument_storage } from "./instruments/transfer_storage_init.js";
+import { AssetFileTransferStore } from "./environment/file_transfer_store.js";
+import { create_asset_file_transfer_router } from "./handlers/asset_file_transfer.js";
 
 await initialize_instrument_storage();
 const app = express();
+const asset_file_store = new AssetFileTransferStore();
+await asset_file_store.initialize();
 
 app.use(asset_cors);
 app.use('/component-runtime', create_component_runtime_router());
@@ -42,10 +46,11 @@ app.use('/component-publications', create_component_publication_router());
 // Public, read-only media feeds (the Game Play TV's screens) over the media catalog.
 app.use('/media-runtime', create_media_runtime_router());
 // Owns folder imports, Blender conversion, catalog files and preview resources.
-app.use('/environment-catalog', create_environment_catalog_router());
+app.use('/environment-catalog', create_environment_catalog_router({write_allowed:()=>!asset_file_store.reservation}));
 
 // Private inventory/preview authenticates before its bounded body parser.
 app.use('/internal/instrument-transfer', create_instrument_transfer_router());
+app.use('/internal/asset-file-transfer', create_asset_file_transfer_router({store:asset_file_store}));
 
 app.use(express.json());
 

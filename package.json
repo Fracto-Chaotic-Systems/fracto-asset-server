@@ -15,6 +15,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "asset-files:preview": "node scripts/preview_asset_file_transfer.js",
+    "test:asset-files": "node --test test/asset_file_transfer.test.js",
     "start": "nodemon --exec \"node --max-old-space-size=16384 index.js\"",
     "test": "echo \"Error: no test specified\" && exit 1",
     "instruments:seed": "node scripts/instruments.js seed",
