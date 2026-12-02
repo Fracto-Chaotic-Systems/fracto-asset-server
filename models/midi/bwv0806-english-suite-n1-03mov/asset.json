@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "bwv0806-english-suite-n1-03mov",
+  "version": "1.0.0",
+  "name": "Bwv0806 English Suite n1 03mov",
+  "description": "Imported MIDI file.",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-30",
+  "import_fingerprint": "15df3a3b48eccfb04a8cd2c52a05a52f86f12086164635493e82cd1348a12376",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bwv0806-english-suite-n1-03mov.mid",
+      "format": "mid",
+      "sha256": "15df3a3b48eccfb04a8cd2c52a05a52f86f12086164635493e82cd1348a12376",
+      "bytes": 5645,
+      "original_name": "Bwv0806 English Suite n1 03mov .mid"
+    }
+  ],
+  "working_files": [
+    "working/bwv0806-english-suite-n1-03mov.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bwv0806-english-suite-n1-03mov.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bwv0806-english-suite-n1-03mov.mid",
+      "files/bwv0806-english-suite-n1-03mov.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 1,
+    "ppq": 240,
+    "tracks": 4,
+    "notes": 858,
+    "duration_s": 100.292,
+    "tempo_bpm": 144,
+    "time_signature": "1/8",
+    "channels": [
+      0,
+      1
+    ],
+    "programs": [
+      0
+    ],
+    "percussion": false,
+    "track_names": [
+      "untitled",
+      "English Suite 1, 3. Courante 1",
+      "J.S. Bach, Edition Wood",
+      "Arr. Gary Bricault, (c) 1997"
+    ],
+    "title": null
+  },
+  "midi_text": [
+    {
+      "kind": "track_name",
+      "track": 0,
+      "seconds": 0,
+      "text": "untitled"
+    },
+    {
+      "kind": "track_name",
+      "track": 1,
+      "seconds": 0,
+      "text": "English Suite 1, 3. Courante 1"
+    },
+    {
+      "kind": "track_name",
+      "track": 2,
+      "seconds": 0,
+      "text": "J.S. Bach, Edition Wood"
+    },
+    {
+      "kind": "track_name",
+      "track": 3,
+      "seconds": 0,
+      "text": "Arr. Gary Bricault, (c) 1997"
+    }
+  ],
+  "midi_warnings": [],
+  "midi_working": {
+    "sha256": "15df3a3b48eccfb04a8cd2c52a05a52f86f12086164635493e82cd1348a12376",
+    "bytes": 5645,
+    "modified": false
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "import",
+      "description": "Imported Bwv0806 English Suite n1 03mov .mid unchanged and measured it with the MIDI parser; made a working copy for edits."
+    }
+  ],
+  "folder_path": "classical/bach/English suites/BWV806"
+}

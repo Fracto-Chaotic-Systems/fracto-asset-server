@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "bach-violin-sonata-no3-bwv1005-adagio",
+  "version": "1.0.0",
+  "name": "Bach_Violin_Sonata_No3_BWV1005_Adagio",
+  "description": "Imported MIDI file.",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-30",
+  "import_fingerprint": "2f961143807b1b834ec80d51d3b74b04fca0f2a8afb6afba5327a45bdb04ccf5",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bach-violin-sonata-no3-bwv1005-adagio.mid",
+      "format": "mid",
+      "sha256": "2f961143807b1b834ec80d51d3b74b04fca0f2a8afb6afba5327a45bdb04ccf5",
+      "bytes": 5654,
+      "original_name": "Bach_Violin_Sonata_No3_BWV1005_Adagio.mid"
+    }
+  ],
+  "working_files": [
+    "working/bach-violin-sonata-no3-bwv1005-adagio.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bach-violin-sonata-no3-bwv1005-adagio.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bach-violin-sonata-no3-bwv1005-adagio.mid",
+      "files/bach-violin-sonata-no3-bwv1005-adagio.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 1,
+    "ppq": 1024,
+    "tracks": 2,
+    "notes": 587,
+    "duration_s": 283.436,
+    "tempo_bpm": 100,
+    "time_signature": "3/4",
+    "channels": [
+      1
+    ],
+    "programs": [
+      40
+    ],
+    "percussion": false,
+    "track_names": [
+      "Guitar"
+    ],
+    "title": null
+  },
+  "midi_text": [
+    {
+      "kind": "track_name",
+      "track": 1,
+      "seconds": 0,
+      "text": "Guitar"
+    }
+  ],
+  "midi_warnings": [],
+  "midi_working": {
+    "sha256": "ccd006bd2e8c64a281026ed42daf82686ac3522e34f64faf359c5c98821462db",
+    "bytes": 5654,
+    "modified": true
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "import",
+      "description": "Imported Bach_Violin_Sonata_No3_BWV1005_Adagio.mid unchanged and measured it with the MIDI parser; made a working copy for edits."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "edit-working-copy",
+      "description": "Set instruments in the working copy: channel 2 → GM 41. The imported file is unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "delete-model",
+      "description": "Removed the model from the inventory; files and provenance retained."
+    }
+  ],
+  "folder_path": "classical/bach/toccatas",
+  "archived": true
+}

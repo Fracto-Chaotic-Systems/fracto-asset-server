@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "bwv0913-toccata",
+  "version": "1.0.0",
+  "name": "Bwv0913 Toccata",
+  "description": "harpsichord: John Sankey",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-30",
+  "import_fingerprint": "ca9f797dd1b1c90f62bfb51c72d9f42bcceb625d9928932945d245f809051991",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bwv0913-toccata.mid",
+      "format": "mid",
+      "sha256": "ca9f797dd1b1c90f62bfb51c72d9f42bcceb625d9928932945d245f809051991",
+      "bytes": 30188,
+      "original_name": "Bwv0913 Toccata.MID"
+    }
+  ],
+  "working_files": [
+    "working/bwv0913-toccata.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bwv0913-toccata.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bwv0913-toccata.mid",
+      "files/bwv0913-toccata.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 1,
+    "ppq": 384,
+    "tracks": 3,
+    "notes": 4820,
+    "duration_s": 778.258,
+    "tempo_bpm": 76,
+    "time_signature": "4/4",
+    "channels": [
+      0
+    ],
+    "programs": [
+      0
+    ],
+    "percussion": false,
+    "track_names": [
+      "untitled",
+      "Bach J.S.",
+      "Toccata Bwv.913"
+    ],
+    "title": "harpsichord: John Sankey"
+  },
+  "midi_text": [
+    {
+      "kind": "text",
+      "track": 0,
+      "seconds": 0,
+      "text": "harpsichord: John Sankey"
+    },
+    {
+      "kind": "track_name",
+      "track": 0,
+      "seconds": 0,
+      "text": "untitled"
+    },
+    {
+      "kind": "track_name",
+      "track": 1,
+      "seconds": 0,
+      "text": "Bach J.S."
+    },
+    {
+      "kind": "track_name",
+      "track": 2,
+      "seconds": 0,
+      "text": "Toccata Bwv.913"
+    }
+  ],
+  "midi_warnings": [],
+  "midi_working": {
+    "sha256": "ca9f797dd1b1c90f62bfb51c72d9f42bcceb625d9928932945d245f809051991",
+    "bytes": 30188,
+    "modified": false
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "import",
+      "description": "Imported Bwv0913 Toccata.MID unchanged and measured it with the MIDI parser; made a working copy for edits."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    }
+  ],
+  "folder_path": "classical/bach/toccatas"
+}

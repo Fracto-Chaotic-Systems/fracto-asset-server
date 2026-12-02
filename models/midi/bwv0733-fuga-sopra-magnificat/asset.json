@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "bwv0733-fuga-sopra-magnificat",
+  "version": "1.0.0",
+  "name": "Bwv0733 Fuga Sopra Magnificat",
+  "description": "Imported MIDI file.",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-30",
+  "import_fingerprint": "a97181c4f9ff55088e1001c2ff61ddc0de7b1e6623328c7d5ee8c5c842480b8c",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bwv0733-fuga-sopra-magnificat.mid",
+      "format": "mid",
+      "sha256": "a97181c4f9ff55088e1001c2ff61ddc0de7b1e6623328c7d5ee8c5c842480b8c",
+      "bytes": 13758,
+      "original_name": "Bwv0733 Fuga Sopra Magnificat.mid"
+    }
+  ],
+  "working_files": [
+    "working/bwv0733-fuga-sopra-magnificat.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bwv0733-fuga-sopra-magnificat.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bwv0733-fuga-sopra-magnificat.mid",
+      "files/bwv0733-fuga-sopra-magnificat.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 1,
+    "ppq": 240,
+    "tracks": 4,
+    "notes": 1646,
+    "duration_s": 214.833,
+    "tempo_bpm": 152,
+    "time_signature": "4/4",
+    "channels": [
+      0
+    ],
+    "programs": [
+      0
+    ],
+    "percussion": false,
+    "track_names": [
+      "Fuga sopra: Magnificat",
+      "J.S. Bach - BWV 733",
+      "Midi by Gary Bricault, 2000"
+    ],
+    "title": null
+  },
+  "midi_text": [
+    {
+      "kind": "track_name",
+      "track": 1,
+      "seconds": 0,
+      "text": "Fuga sopra: Magnificat"
+    },
+    {
+      "kind": "track_name",
+      "track": 2,
+      "seconds": 0,
+      "text": "J.S. Bach - BWV 733"
+    },
+    {
+      "kind": "track_name",
+      "track": 3,
+      "seconds": 0,
+      "text": "Midi by Gary Bricault, 2000"
+    }
+  ],
+  "midi_warnings": [
+    {
+      "code": "unmatched_note_off",
+      "count": 1
+    }
+  ],
+  "midi_working": {
+    "sha256": "a97181c4f9ff55088e1001c2ff61ddc0de7b1e6623328c7d5ee8c5c842480b8c",
+    "bytes": 13758,
+    "modified": false
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "import",
+      "description": "Imported Bwv0733 Fuga Sopra Magnificat.mid unchanged and measured it with the MIDI parser; made a working copy for edits."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    }
+  ],
+  "folder_path": "classical/bach/fugues"
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "bwv0806-english-suite-n1-07mov",
+  "version": "1.0.0",
+  "name": "Bwv0806 English Suite n1 07mov",
+  "description": "Imported MIDI file.",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-30",
+  "import_fingerprint": "5fe1e69946a0c34b658b936c78af8d2354f6d1c09b2164378e8b947435d314fa",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bwv0806-english-suite-n1-07mov.mid",
+      "format": "mid",
+      "sha256": "5fe1e69946a0c34b658b936c78af8d2354f6d1c09b2164378e8b947435d314fa",
+      "bytes": 6214,
+      "original_name": "Bwv0806 English Suite n1 07mov .mid"
+    }
+  ],
+  "working_files": [
+    "working/bwv0806-english-suite-n1-07mov.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bwv0806-english-suite-n1-07mov.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bwv0806-english-suite-n1-07mov.mid",
+      "files/bwv0806-english-suite-n1-07mov.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 1,
+    "ppq": 240,
+    "tracks": 4,
+    "notes": 966,
+    "duration_s": 191.875,
+    "tempo_bpm": 60,
+    "time_signature": "3/4",
+    "channels": [
+      0,
+      1
+    ],
+    "programs": [
+      0
+    ],
+    "percussion": false,
+    "track_names": [
+      "untitled",
+      "English Suite 1, 7. Sarabande",
+      "J.S. Bach, Edition Wood",
+      "Arr. Gary Bricault, (c) 1997"
+    ],
+    "title": null
+  },
+  "midi_text": [
+    {
+      "kind": "track_name",
+      "track": 0,
+      "seconds": 0,
+      "text": "untitled"
+    },
+    {
+      "kind": "track_name",
+      "track": 1,
+      "seconds": 0,
+      "text": "English Suite 1, 7. Sarabande"
+    },
+    {
+      "kind": "track_name",
+      "track": 2,
+      "seconds": 0,
+      "text": "J.S. Bach, Edition Wood"
+    },
+    {
+      "kind": "track_name",
+      "track": 3,
+      "seconds": 0,
+      "text": "Arr. Gary Bricault, (c) 1997"
+    }
+  ],
+  "midi_warnings": [],
+  "midi_working": {
+    "sha256": "5fe1e69946a0c34b658b936c78af8d2354f6d1c09b2164378e8b947435d314fa",
+    "bytes": 6214,
+    "modified": false
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "import",
+      "description": "Imported Bwv0806 English Suite n1 07mov .mid unchanged and measured it with the MIDI parser; made a working copy for edits."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    }
+  ],
+  "folder_path": "classical/bach/English suites/BWV806"
+}

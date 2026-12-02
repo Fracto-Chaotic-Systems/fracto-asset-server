@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "bach-english-suite-no5-bwv810-gigue",
+  "version": "1.0.0",
+  "name": "Bach_English_Suite_No5_BWV810_Gigue",
+  "description": "J. S. Bach",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-30",
+  "import_fingerprint": "2be1217b3581ee4672024f3a4499b689a57cf689b7cc1d206c6f6b05c620bfbc",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bach-english-suite-no5-bwv810-gigue.mid",
+      "format": "mid",
+      "sha256": "2be1217b3581ee4672024f3a4499b689a57cf689b7cc1d206c6f6b05c620bfbc",
+      "bytes": 22103,
+      "original_name": "Bach_English_Suite_No5_BWV810_Gigue.mid"
+    }
+  ],
+  "working_files": [
+    "working/bach-english-suite-no5-bwv810-gigue.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bach-english-suite-no5-bwv810-gigue.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bach-english-suite-no5-bwv810-gigue.mid",
+      "files/bach-english-suite-no5-bwv810-gigue.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 0,
+    "ppq": 384,
+    "tracks": 1,
+    "notes": 1716,
+    "duration_s": 192.821,
+    "tempo_bpm": 92,
+    "time_signature": "4/4",
+    "channels": [
+      0,
+      1
+    ],
+    "programs": [
+      24
+    ],
+    "percussion": false,
+    "track_names": [
+      "Gigue from the 5th English Suite",
+      "Guitar I",
+      "Guitar II"
+    ],
+    "title": "J. S. Bach"
+  },
+  "midi_text": [
+    {
+      "kind": "text",
+      "track": 0,
+      "seconds": 0,
+      "text": "J. S. Bach"
+    },
+    {
+      "kind": "track_name",
+      "track": 0,
+      "seconds": 0,
+      "text": "Gigue from the 5th English Suite"
+    },
+    {
+      "kind": "track_name",
+      "track": 0,
+      "seconds": 0,
+      "text": "Guitar I"
+    },
+    {
+      "kind": "track_name",
+      "track": 0,
+      "seconds": 2.609,
+      "text": "Guitar II"
+    }
+  ],
+  "midi_warnings": [],
+  "midi_working": {
+    "sha256": "2be1217b3581ee4672024f3a4499b689a57cf689b7cc1d206c6f6b05c620bfbc",
+    "bytes": 22103,
+    "modified": false
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "import",
+      "description": "Imported Bach_English_Suite_No5_BWV810_Gigue.mid unchanged and measured it with the MIDI parser; made a working copy for edits."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "delete-model",
+      "description": "Removed the model from the inventory; files and provenance retained."
+    }
+  ],
+  "folder_path": "",
+  "archived": true
+}

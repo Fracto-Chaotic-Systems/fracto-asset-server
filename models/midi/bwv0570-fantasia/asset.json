@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "id": "bwv0570-fantasia",
+  "version": "1.0.0",
+  "name": "Bwv0570 Fantasia",
+  "description": "MIDI conversion by MIDISCAN, MUSITEK, Ojai, California",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-30",
+  "import_fingerprint": "1c63b35c4a12c3a5183240b75b1aa3f72ba087a87df5167c0446ddc915b673dc",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bwv0570-fantasia.mid",
+      "format": "mid",
+      "sha256": "1c63b35c4a12c3a5183240b75b1aa3f72ba087a87df5167c0446ddc915b673dc",
+      "bytes": 9770,
+      "original_name": "Bwv0570 Fantasia.mid"
+    }
+  ],
+  "working_files": [
+    "working/bwv0570-fantasia.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bwv0570-fantasia.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bwv0570-fantasia.mid",
+      "files/bwv0570-fantasia.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 1,
+    "ppq": 120,
+    "tracks": 8,
+    "notes": 1506,
+    "duration_s": 201.59,
+    "tempo_bpm": 50,
+    "time_signature": "4/4",
+    "channels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "programs": [
+      0,
+      43,
+      48
+    ],
+    "percussion": false,
+    "track_names": [
+      "untitled",
+      "Treble Clef",
+      "Bass Clef"
+    ],
+    "title": "MIDI conversion by MIDISCAN, MUSITEK, Ojai, California"
+  },
+  "midi_text": [
+    {
+      "kind": "marker",
+      "track": 0,
+      "seconds": 0,
+      "text": "MIDI conversion by MIDISCAN, MUSITEK, Ojai, California"
+    },
+    {
+      "kind": "track_name",
+      "track": 0,
+      "seconds": 0,
+      "text": "untitled"
+    },
+    {
+      "kind": "track_name",
+      "track": 1,
+      "seconds": 0,
+      "text": "Treble Clef"
+    },
+    {
+      "kind": "track_name",
+      "track": 3,
+      "seconds": 0,
+      "text": "Bass Clef"
+    }
+  ],
+  "midi_warnings": [
+    {
+      "code": "piano_pitch_out_of_range",
+      "count": 23
+    }
+  ],
+  "midi_working": {
+    "sha256": "28846bf9afe19bf8a4005a347d48cbd54e4804fcde7cdae97b8d2f5593a924c5",
+    "bytes": 9770,
+    "modified": true
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "import",
+      "description": "Imported Bwv0570 Fantasia.mid unchanged and measured it with the MIDI parser; made a working copy for edits."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "edit-working-copy",
+      "description": "Set instruments in the working copy: channel 1 → GM 1. The imported file is unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "edit-working-copy",
+      "description": "Set instruments in the working copy: channel 2 → GM 1. The imported file is unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "edit-working-copy",
+      "description": "Set instruments in the working copy: channel 3 → GM 1. The imported file is unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "delete-model",
+      "description": "Removed the model from the inventory; files and provenance retained."
+    }
+  ],
+  "folder_path": "classical/bach",
+  "archived": true
+}

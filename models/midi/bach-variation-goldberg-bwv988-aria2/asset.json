@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "bach-variation-goldberg-bwv988-aria2",
+  "version": "1.0.0",
+  "name": "Bach_Variation_Goldberg_BWV988_Aria2",
+  "description": "Imported MIDI file.",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-30",
+  "import_fingerprint": "788d020925ca2fb7c3b6ae6dbeff4b478885dfd884cdcb4ec35f7493d982bf95",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bach-variation-goldberg-bwv988-aria2.mid",
+      "format": "mid",
+      "sha256": "788d020925ca2fb7c3b6ae6dbeff4b478885dfd884cdcb4ec35f7493d982bf95",
+      "bytes": 4229,
+      "original_name": "Bach_Variation_Goldberg_BWV988_Aria2.mid"
+    }
+  ],
+  "working_files": [
+    "working/bach-variation-goldberg-bwv988-aria2.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bach-variation-goldberg-bwv988-aria2.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bach-variation-goldberg-bwv988-aria2.mid",
+      "files/bach-variation-goldberg-bwv988-aria2.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 1,
+    "ppq": 240,
+    "tracks": 5,
+    "notes": 489,
+    "duration_s": 163.235,
+    "tempo_bpm": 37,
+    "time_signature": "3/4",
+    "channels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "programs": [
+      24
+    ],
+    "percussion": false,
+    "track_names": [
+      "MIDI"
+    ],
+    "title": null
+  },
+  "midi_text": [
+    {
+      "kind": "track_name",
+      "track": 1,
+      "seconds": 0,
+      "text": "MIDI"
+    }
+  ],
+  "midi_warnings": [],
+  "midi_working": {
+    "sha256": "788d020925ca2fb7c3b6ae6dbeff4b478885dfd884cdcb4ec35f7493d982bf95",
+    "bytes": 4229,
+    "modified": false
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "import",
+      "description": "Imported Bach_Variation_Goldberg_BWV988_Aria2.mid unchanged and measured it with the MIDI parser; made a working copy for edits."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "delete-model",
+      "description": "Removed the model from the inventory; files and provenance retained."
+    }
+  ],
+  "folder_path": "classical/bach",
+  "archived": true
+}

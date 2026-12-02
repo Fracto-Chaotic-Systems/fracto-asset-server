@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "id": "landmark",
+  "version": "1.0.0",
+  "name": "LANDMARK",
+  "description": "Imported environment asset.",
+  "category": "environment",
+  "model_category": "material",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-29",
+  "import_fingerprint": "8b0382d24710ffcba19e6627483a4f2fa8e15650a061f2061ce53f8eabddd608",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported from a selected local folder. Creator and license details need review."
+  },
+  "sources": [
+    {
+      "path": "source/files/LARCOF1M.3DS",
+      "format": "3ds",
+      "sha256": "7ae6c50c118d51d60ab8ec52eaca1b9a9ad731e3e036bf1760b46a31f6ce1749",
+      "bytes": 197576
+    },
+    {
+      "path": "source/files/LBIGBE1M.3DS",
+      "format": "3ds",
+      "sha256": "621613e740cf2bfcd03080a7d750db9bb57b8097dea8aaf78f89e4c0b22d9f5b",
+      "bytes": 180232
+    },
+    {
+      "path": "source/files/LCASTL1M.3DS",
+      "format": "3ds",
+      "sha256": "0aedd206bcd79c8bfbc50aa02408c23379cdd1d004f33c1d000752ee010866b6",
+      "bytes": 217032
+    },
+    {
+      "path": "source/files/LEASTE1M.3DS",
+      "format": "3ds",
+      "sha256": "1a9a417818401eac9befd0a889204bf7f1dfc8ededc17bd43aee24fdb07493ba",
+      "bytes": 88600
+    },
+    {
+      "path": "source/files/LEASTE2M.3DS",
+      "format": "3ds",
+      "sha256": "fd741d45ebf08882232c9c96105a0a3bd2eca8ab820cea9a9c31bf3fda412ee7",
+      "bytes": 76536
+    },
+    {
+      "path": "source/files/LEIFFE1H.3DS",
+      "format": "3ds",
+      "sha256": "073b5d04483d8dd250d3d5bd67f74c08aab891c444369cce44191b2f28c75b8a",
+      "bytes": 358504
+    },
+    {
+      "path": "source/files/LLIBER1H.3DS",
+      "format": "3ds",
+      "sha256": "dc623b029de0ab7c079033a938c001bf669e8dbe23740f0212a18a0973e4a2c9",
+      "bytes": 569160
+    },
+    {
+      "path": "source/files/LSIDNE1M.3DS",
+      "format": "3ds",
+      "sha256": "1e033cf6f7b911c73aefce227f8201b23633a67623a110e224386f57ab722368",
+      "bytes": 110792
+    },
+    {
+      "path": "source/files/LSPHIN1H.3DS",
+      "format": "3ds",
+      "sha256": "30a4c4269358591d72c2d41d863ab3af2d63723dbfbf8c1ffa57278caca79a33",
+      "bytes": 131496
+    },
+    {
+      "path": "source/files/LSPHIN1L.3DS",
+      "format": "3ds",
+      "sha256": "0836c49b243288c1fd4272980e48454680b6ef9af8098bf8c9593e4e4d298ffa",
+      "bytes": 32768
+    },
+    {
+      "path": "source/files/SHIGHT1H.3DS",
+      "format": "3ds",
+      "sha256": "8ddb099775d075ddc60e4bd8a0a019ec61aeace2c56052cd0b5dbd5ef6e45022",
+      "bytes": 364352
+    },
+    {
+      "path": "source/files/SHIGHT2H.3DS",
+      "format": "3ds",
+      "sha256": "71a32bdc7458b6b4e9afe1a77f63b4356d826c5163f403d9721047d906f3e8e4",
+      "bytes": 140496
+    },
+    {
+      "path": "source/files/SHIGHT3M.3DS",
+      "format": "3ds",
+      "sha256": "c550921ad7fb30c67dba708f4c00524f4cc78406addd95ed287918dcd59e9843",
+      "bytes": 68720
+    }
+  ],
+  "working_files": [
+    "source/files/LARCOF1M.3DS"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "source/files/LARCOF1M.3DS",
+    "format": "3ds",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/LARCOF1M.3DS",
+      "source/files/LBIGBE1M.3DS",
+      "source/files/LCASTL1M.3DS",
+      "source/files/LEASTE1M.3DS",
+      "source/files/LEASTE2M.3DS",
+      "source/files/LEIFFE1H.3DS",
+      "source/files/LLIBER1H.3DS",
+      "source/files/LSIDNE1M.3DS",
+      "source/files/LSPHIN1H.3DS",
+      "source/files/LSPHIN1L.3DS",
+      "source/files/SHIGHT1H.3DS",
+      "source/files/SHIGHT2H.3DS",
+      "source/files/SHIGHT3M.3DS"
+    ],
+    "units": "unverified",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-11-29",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-11-29",
+      "action": "delete-model",
+      "description": "Removed the model from the inventory; files and provenance retained."
+    }
+  ],
+  "archived": true
+}

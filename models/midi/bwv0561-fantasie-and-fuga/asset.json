@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "bwv0561-fantasie-and-fuga",
+  "version": "1.0.0",
+  "name": "Bwv0561 Fantasie and Fuga",
+  "description": "Imported MIDI file.",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-30",
+  "import_fingerprint": "7b22374ce3754a5cda85efccf02fbb65a15fff026aea3e44ec43497bba70dc59",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bwv0561-fantasie-and-fuga.mid",
+      "format": "mid",
+      "sha256": "7b22374ce3754a5cda85efccf02fbb65a15fff026aea3e44ec43497bba70dc59",
+      "bytes": 28628,
+      "original_name": "Bwv0561 Fantasie and Fuga.mid"
+    }
+  ],
+  "working_files": [
+    "working/bwv0561-fantasie-and-fuga.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bwv0561-fantasie-and-fuga.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bwv0561-fantasie-and-fuga.mid",
+      "files/bwv0561-fantasie-and-fuga.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 1,
+    "ppq": 384,
+    "tracks": 4,
+    "notes": 3456,
+    "duration_s": 559.446,
+    "tempo_bpm": 62,
+    "time_signature": "4/4",
+    "channels": [
+      0
+    ],
+    "programs": [
+      0
+    ],
+    "percussion": false,
+    "track_names": [
+      "Track 1",
+      "Track 2",
+      "Track 3"
+    ],
+    "title": null
+  },
+  "midi_text": [
+    {
+      "kind": "track_name",
+      "track": 1,
+      "seconds": 0,
+      "text": "Track 1"
+    },
+    {
+      "kind": "track_name",
+      "track": 2,
+      "seconds": 0,
+      "text": "Track 2"
+    },
+    {
+      "kind": "track_name",
+      "track": 3,
+      "seconds": 0,
+      "text": "Track 3"
+    }
+  ],
+  "midi_warnings": [],
+  "midi_working": {
+    "sha256": "a7ffdeebd4691d971a489fbd6786a95c23ed0b8b173ff477b0981ccb0e40e437",
+    "bytes": 28628,
+    "modified": true
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "import",
+      "description": "Imported Bwv0561 Fantasie and Fuga.mid unchanged and measured it with the MIDI parser; made a working copy for edits."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "edit-working-copy",
+      "description": "Set instruments in the working copy: channel 1 → GM 1. The imported file is unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    }
+  ],
+  "folder_path": "classical/bach/fantasies"
+}

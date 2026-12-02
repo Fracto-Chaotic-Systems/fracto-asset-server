@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "bach-johann-sebastian-bwv-0903-chromatic-fantasy",
+  "version": "1.0.0",
+  "name": "Bach, Johann Sebastian BWV.0903 Chromatic Fantasy and Fugue (John Sankey - S. D. Rodrian)",
+  "description": "JSBach's 'Chromatic' Fantasy & Fugue  bwv903",
+  "category": "music",
+  "model_category": "midi",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-11-30",
+  "import_fingerprint": "a0132b24ecb073aa280425e3f30fb44b72df1f3f46495f66afd4a9ce724770dc",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported on the MIDI page. Composer, arranger and licence need review."
+  },
+  "sources": [
+    {
+      "path": "files/bach-johann-sebastian-bwv-0903-chromatic-fantasy.mid",
+      "format": "mid",
+      "sha256": "a0132b24ecb073aa280425e3f30fb44b72df1f3f46495f66afd4a9ce724770dc",
+      "bytes": 76901,
+      "original_name": "Bach, Johann Sebastian BWV.0903 Chromatic Fantasy and Fugue (John Sankey - S. D. Rodrian).mid"
+    }
+  ],
+  "working_files": [
+    "working/bach-johann-sebastian-bwv-0903-chromatic-fantasy.mid"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "working/bach-johann-sebastian-bwv-0903-chromatic-fantasy.mid",
+    "format": "mid",
+    "status": "catalogued",
+    "files": [
+      "working/bach-johann-sebastian-bwv-0903-chromatic-fantasy.mid",
+      "files/bach-johann-sebastian-bwv-0903-chromatic-fantasy.mid"
+    ]
+  },
+  "midi": {
+    "schema_version": 1,
+    "format": 0,
+    "ppq": 240,
+    "tracks": 1,
+    "notes": 9527,
+    "duration_s": 517.25,
+    "tempo_bpm": 120,
+    "time_signature": "1/4",
+    "channels": [
+      0,
+      1,
+      2
+    ],
+    "programs": [
+      0
+    ],
+    "percussion": false,
+    "track_names": [],
+    "title": "JSBach's 'Chromatic' Fantasy & Fugue  bwv903"
+  },
+  "midi_text": [
+    {
+      "kind": "marker",
+      "track": 0,
+      "seconds": 0.1,
+      "text": "JSBach's 'Chromatic' Fantasy & Fugue  bwv903"
+    },
+    {
+      "kind": "marker",
+      "track": 0,
+      "seconds": 6.15,
+      "text": "interpreted by/Copyright (P) 1997 S.D.Rodrian"
+    },
+    {
+      "kind": "marker",
+      "track": 0,
+      "seconds": 480.7,
+      "text": "Copyright 1997 (P) S.D.Rodrian -  NOT to be reproduced or sold sans permission !"
+    },
+    {
+      "kind": "marker",
+      "track": 0,
+      "seconds": 491.8,
+      "text": "This file may be freely distributed on the WWW, as long as it's not modified. SDR"
+    },
+    {
+      "kind": "marker",
+      "track": 0,
+      "seconds": 505.225,
+      "text": "SDRodrian@aol.com  626 Lalor Trenton NJ 08611 http://members.aol.com/sdrodrian"
+    },
+    {
+      "kind": "marker",
+      "track": 0,
+      "seconds": 517.25,
+      "text": "1121 Deutz Ave Trenton NJ 08611 http://www.geocities.com/Paris/LeftBank/3214"
+    }
+  ],
+  "midi_warnings": [],
+  "midi_working": {
+    "sha256": "a0132b24ecb073aa280425e3f30fb44b72df1f3f46495f66afd4a9ce724770dc",
+    "bytes": 76901,
+    "modified": false
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-11-30",
+      "action": "import",
+      "description": "Imported Bach, Johann Sebastian BWV.0903 Chromatic Fantasy and Fugue (John Sankey - S. D. Rodrian).mid unchanged and measured it with the MIDI parser; made a working copy for edits."
+    },
+    {
+      "date": "2026-11-30",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    }
+  ],
+  "folder_path": "classical/bach/fantasies"
+}
