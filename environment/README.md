@@ -39,7 +39,17 @@ images, video and audio (category `media`, kind "media" in the SDK's
 `CATALOG_CATEGORY_KINDS`). Media records share the layout, registry, folders,
 listing, files route, attribution, history and deployment checklist; they carry a
 `media` section (`FractoMediaMetadata.js`) instead of 3D construction metadata, and
-the 3D import pipeline refuses them. One root `catalog.json` indexes all tiers; record-relative paths and stable IDs preserve preview/save
+the 3D import pipeline refuses them. `models/expressions/` holds facial expressions
+(category `expression`, kind "expression"): recipes of ARKit blendshape weights in an
+`expression` section (`FractoExpressionCatalog.js`), applied by name to any character
+with ARKit morph targets. They are created with `POST /expressions` (JSON: `name`,
+`expression`, optional `folder_path`, `description`, `parent_id` naming the expression
+it is a variant of); equal weights are reported as a duplicate. `PATCH
+/:id/expression` (`revision`, `expression`) changes the weights and `POST
+/:id/expression/thumbnail?revision=` (raw PNG, at most 4 MB) sets the record's only
+file, a thumbnail picture served as its runtime file. Listings include each record's
+`expression` and `parent_id`; errors use `invalid_expression`
+(`expression_catalog.js`). One root `catalog.json` indexes all tiers; record-relative paths and stable IDs preserve preview/save
 URLs when an asset moves between tiers. Existing
 deployments with external storage should keep the override pointing to that store;
 do not initialize a second empty library. Compose mounts the service-owned library.

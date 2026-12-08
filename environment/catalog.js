@@ -20,6 +20,7 @@ import {
   midi_warnings_or_null,
 } from "@fracto/sdk/FractoMidiCatalog.js";
 import { asset_relative_path } from "@fracto/sdk/FractoAssetArchive.js";
+import { expression_or_null } from "@fracto/sdk/FractoExpressionCatalog.js";
 
 import {
   CATALOG_FIELDS,
@@ -115,6 +116,8 @@ export function create_environment_catalog({
                   effects: material_effects_or_empty(record.effects),
                   media: media_metadata_or_null(record),
                   midi: midi_facts_or_null(record),
+                  expression: expression_or_null(record),
+                  parent_id: record.parent_id ?? null,
                   midi_text: midi_text_or_null(record),
                   midi_warnings: midi_warnings_or_null(record),
                   // The imported source file (unchanged) and whether the
@@ -239,6 +242,8 @@ export function create_environment_catalog({
             effects: entry?.effects || [],
             media: entry?.media ?? null,
             midi: entry?.midi ?? null,
+            expression: entry?.expression ?? null,
+            parent_id: entry?.parent_id ?? null,
             midi_text: entry?.midi_text ?? null,
             midi_warnings: entry?.midi_warnings ?? null,
             midi_file_name: entry?.midi_file_name ?? null,
@@ -259,6 +264,12 @@ export function create_environment_catalog({
     },
     async get(id) {
       return result(await read(id));
+    },
+    // An active expression record in full (for variants and edits).
+    async get_expression(id) {
+      const { record, raw } = await read(id);
+      if (record.model_category !== "expression") fail("asset_not_found", 404);
+      return { ...record, revision: revision_of(raw) };
     },
     async update(id, body, { sync_read = true } = {}) {
       const changes = validate_catalog_edit(body);

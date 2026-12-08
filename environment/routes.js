@@ -8,6 +8,12 @@ import {
 import { import_environment_asset } from "./import.js";
 import { import_midi_asset } from "./midi_import.js";
 import {
+  create_expression_asset,
+  update_expression,
+  set_expression_thumbnail,
+  MAX_EXPRESSION_THUMBNAIL_BYTES,
+} from "./expression_catalog.js";
+import {
   set_midi_programs,
   set_midi_channels,
   replace_midi_working_copy,
@@ -27,6 +33,10 @@ export function create_environment_catalog_router({
     import_environment_asset(environment_catalog_directory(), body),
   midi_importer = (upload) =>
     import_midi_asset(environment_catalog_directory(), upload),
+  expression_creator = (body, read_parent) =>
+    create_expression_asset(environment_catalog_directory(), body, {
+      read_parent,
+    }),
 } = {}) {
   const router = express.Router();
   const manage = create_model_management(store);
@@ -70,6 +80,7 @@ export function create_environment_catalog_router({
         "invalid_midi_name",
         "invalid_midi_edit",
         "invalid_midi_record",
+        "invalid_expression",
       ];
       res
         .status(known.includes(error.message) ? error.status || 400 : 503)
@@ -169,6 +180,22 @@ export function create_environment_catalog_router({
       });
     }),
   );
+  // An expression's thumbnail: raw PNG bytes, the record revision in the query.
+  router.post(
+    "/:id/expression/thumbnail",
+    express.raw({ type: () => true, limit: MAX_EXPRESSION_THUMBNAIL_BYTES }),
+    respond((req) => {
+      if (
+        Object.keys(req.query).length !== 1 ||
+        typeof req.query.revision !== "string"
+      )
+        throw Object.assign(new Error("invalid_expression"), { status: 400 });
+      return set_expression_thumbnail(store, req.params.id, {
+        revision: req.query.revision,
+        bytes: req.body,
+      });
+    }),
+  );
   router.get("/:id/files/*file", async (req, res) => {
     try {
       res.set("Content-Security-Policy", "sandbox; default-src 'none'");
@@ -206,6 +233,22 @@ export function create_environment_catalog_router({
         mix: req.body.mix,
       });
     }),
+  );
+  // Facial expressions: a recipe of ARKit blendshape weights, optionally a
+  // variant of another expression (parent_id).
+  router.post(
+    "/expressions",
+    respond(async (req) => {
+      const result = await expression_creator(req.body, (id) =>
+        store.get_expression(id),
+      );
+      await store.get(result.id);
+      return result;
+    }),
+  );
+  router.patch(
+    "/:id/expression",
+    respond((req) => update_expression(store, req.params.id, req.body)),
   );
   router.patch(
     "/:id/construction",
