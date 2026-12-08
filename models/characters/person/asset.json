@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "person",
+  "version": "1.0.0",
+  "name": "person",
+  "description": "Imported environment asset.",
+  "category": "environment",
+  "model_category": "character",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-12-06",
+  "import_fingerprint": "e710ffa3856e4e44508c4dc2a054720c02ce64dc75f662fa7f56e19cbd70ede2",
+  "attribution": {
+    "status": "recorded-unverified",
+    "creator_name": "3130",
+    "creator_profile_url": "https://sketchfab.com/3130",
+    "source_url": "https://sketchfab.com/3d-models/portrait-of-model-20-6832a653f9c647aba01f77b5d774e9ba",
+    "license_name": "CC BY 4.0",
+    "license_file": null,
+    "credit_text": "\"portrait of model 2.0\" by 3130 (https://sketchfab.com/3130), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://sketchfab.com/3d-models/portrait-of-model-20-6832a653f9c647aba01f77b5d774e9ba",
+    "modification_conditions": "CC BY 4.0: indicate if changes were made; retain the credit and license link.",
+    "redistribution_conditions": "CC BY 4.0: keep the credit, a link to the license and any notices; add no terms or technical measures that restrict others' use.",
+    "notes": "Recorded from the GLB's embedded Sketchfab metadata and the model page (published Oct 6, 2019; 3D scan of a female model/actress's head in a studio; the person is not named). The page mentions no model release or consent. CC BY 4.0 does not license the scanned person's likeness (publicity/privacy rights)."
+  },
+  "sources": [
+    {
+      "path": "source/files/portrait_of_model_2.0.glb",
+      "format": "glb",
+      "sha256": "5b5c2b1de0549bdb66c39024d6d2f870d9ae5f8acba2204f453ac217b280af76",
+      "bytes": 46409796
+    }
+  ],
+  "working_files": [
+    "source/files/portrait_of_model_2.0.glb"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "source/files/portrait_of_model_2.0.glb",
+    "format": "glb",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/portrait_of_model_2.0.glb"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-12-06",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-12-06",
+      "action": "update-attribution",
+      "description": "Updated catalog attribution details from the GLB's embedded Sketchfab metadata and the model page."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "delete-model",
+      "description": "Removed the model from the inventory; files and provenance retained."
+    }
+  ],
+  "deployment_todo": [
+    {
+      "id": "likeness-consent",
+      "added": "2026-12-06",
+      "item": "This is a 3D scan of a real, unnamed person; CC BY 4.0 does not cover her likeness. Do not ship her face as the speaking persona without the person's consent or a model release; use as reference/placeholder only."
+    }
+  ],
+  "archived": true
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "smile",
+  "version": "1.0.0",
+  "name": "Smile",
+  "description": "Facial expression recipe (ARKit blendshape weights).",
+  "category": "face",
+  "model_category": "expression",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-12-08",
+  "import_fingerprint": "a2cd8d53a2a37e136c482f2377206c854595cecfb61caed0a0da04d655dae3cb",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Created in Fracto as an original expression recipe."
+  },
+  "sources": [],
+  "working_files": [],
+  "preview": "files/thumbnail-4632421e34dc.png",
+  "runtime": {
+    "path": "files/thumbnail-4632421e34dc.png",
+    "format": "png",
+    "status": "catalogued",
+    "files": [
+      "files/thumbnail-4632421e34dc.png"
+    ]
+  },
+  "expression": {
+    "schema_version": 1,
+    "rig": "arkit52",
+    "family": "smile",
+    "weights": {
+      "cheekSquintLeft": 0.6,
+      "cheekSquintRight": 0.6,
+      "eyeSquintLeft": 0.3,
+      "eyeSquintRight": 0.3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1
+    }
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-12-08",
+      "action": "create-expression",
+      "description": "Created the expression recipe."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    }
+  ],
+  "folder_path": "smiles"
+}

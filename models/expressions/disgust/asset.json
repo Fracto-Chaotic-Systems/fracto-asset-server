@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "disgust",
+  "version": "1.0.0",
+  "name": "Disgust",
+  "description": "Facial expression recipe (ARKit blendshape weights).",
+  "category": "face",
+  "model_category": "expression",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-12-08",
+  "import_fingerprint": "41997c1623d3683ef6cbdf4cdeb7c545728302fce6f7bbbce618fd967c7cccdb",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Created in Fracto as an original expression recipe."
+  },
+  "sources": [],
+  "working_files": [],
+  "preview": "files/thumbnail-937e2be34621.png",
+  "runtime": {
+    "path": "files/thumbnail-937e2be34621.png",
+    "format": "png",
+    "status": "catalogued",
+    "files": [
+      "files/thumbnail-937e2be34621.png"
+    ]
+  },
+  "expression": {
+    "schema_version": 1,
+    "rig": "arkit52",
+    "family": "emotion",
+    "weights": {
+      "browDownLeft": 0.4,
+      "browDownRight": 0.4,
+      "mouthUpperUpLeft": 0.7,
+      "mouthUpperUpRight": 0.7,
+      "noseSneerLeft": 1,
+      "noseSneerRight": 1
+    }
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-12-08",
+      "action": "create-expression",
+      "description": "Created the expression recipe."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    }
+  ],
+  "folder_path": "emotions"
+}

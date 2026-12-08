@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "viseme-ee",
+  "version": "1.0.0",
+  "name": "Viseme EE",
+  "description": "Facial expression recipe (ARKit blendshape weights).",
+  "category": "face",
+  "model_category": "expression",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-12-08",
+  "import_fingerprint": "d895d5f8c1b8caf26e6b379006e92acc2245b3f0b50f2edfa582e036e1690568",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Created in Fracto as an original expression recipe."
+  },
+  "sources": [],
+  "working_files": [],
+  "preview": "files/thumbnail-50302269ae8f.png",
+  "runtime": {
+    "path": "files/thumbnail-50302269ae8f.png",
+    "format": "png",
+    "status": "catalogued",
+    "files": [
+      "files/thumbnail-50302269ae8f.png"
+    ]
+  },
+  "expression": {
+    "schema_version": 1,
+    "rig": "arkit52",
+    "family": "viseme",
+    "weights": {
+      "jawOpen": 0.15,
+      "mouthSmileLeft": 0.3,
+      "mouthSmileRight": 0.3,
+      "mouthStretchLeft": 0.6,
+      "mouthStretchRight": 0.6
+    }
+  },
+  "construction": null,
+  "history": [
+    {
+      "date": "2026-12-08",
+      "action": "create-expression",
+      "description": "Created the expression recipe."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "set-thumbnail",
+      "description": "Set the expression's thumbnail picture."
+    }
+  ],
+  "folder_path": "speech"
+}

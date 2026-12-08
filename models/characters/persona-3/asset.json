@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "persona-3",
+  "version": "1.0.0",
+  "name": "persona",
+  "description": "Imported environment asset.",
+  "category": "environment",
+  "model_category": "character",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-12-08",
+  "import_fingerprint": "24a2948d10b80697655d103a11b9ac7929049b4f34ee31316cb56b049e0b6836",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported from a selected local folder. Creator and license details need review."
+  },
+  "sources": [
+    {
+      "path": "source/files/persona_test.glb",
+      "format": "glb",
+      "sha256": "b4b257c778b01ee690ad590157e2e18ea7dec7c8e27b109aac6a3864a1dc01ff",
+      "bytes": 16002724
+    },
+    {
+      "path": "source/files/persona_test_morphs_on.glb",
+      "format": "glb",
+      "sha256": "41a1efa1280bf50adf89d63a7adecfcb763ff02bd1c14cf2bf38efd49d3c807d",
+      "bytes": 15996120
+    }
+  ],
+  "working_files": [
+    "source/files/persona_test_morphs_on.glb"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "source/files/persona_test_morphs_on.glb",
+    "format": "glb",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/persona_test.glb",
+      "source/files/persona_test_morphs_on.glb"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-12-08",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-12-08",
+      "action": "delete-model",
+      "description": "Removed the model from the inventory; files and provenance retained."
+    }
+  ],
+  "archived": true
+}
