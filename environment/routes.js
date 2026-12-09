@@ -70,6 +70,7 @@ export function create_environment_catalog_router({
         "archive_depth",
         "no_model",
         "invalid_import",
+        "invalid_provenance",
         "invalid_archive",
         "import_busy",
         "blender_unavailable",

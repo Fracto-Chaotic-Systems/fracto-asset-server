@@ -91,6 +91,55 @@ Omitting folder_path preserves it; an explicit empty string moves the asset to
 its category root. Invalid paths fail with 400 invalid_folder. No model resources
 or directories move, and file-serving allowlists are unchanged.
 
+## Asset provenance (root ADR-0012)
+
+`provenance.js` records where an imported 3D asset came from. An import declares
+its origin with a `fracto-provenance.json` file anywhere in the selected folder
+(the shallowest one wins; Fracto's own export pipelines write it) or with the
+import dialog's "Fracto original" option (`fracto_original: true` in the import
+manifest). The file format, schema `fracto-provenance/1`:
+
+```json
+{
+  "schema": "fracto-provenance/1",
+  "origin": "mixed",
+  "creator_name": null,
+  "license_name": null,
+  "notes": "Basic shape from an open-source pack, retextured by Fracto.",
+  "parts": [
+    { "part": "block geometry", "origin": "third-party", "creator_name": "…",
+      "source_url": "https://…", "license_name": "CC0", "credit_text": null, "notes": null },
+    { "part": "marble texture", "origin": "fracto-original" }
+  ]
+}
+```
+
+`origin` is `fracto-original` (made from scratch), `mixed` (a Fracto creation that
+uses at least one third-party part) or `third-party`. Top-level and part fields
+`creator_name`, `creator_profile_url`, `source_url`, `license_name`, `credit_text`
+and `notes` are optional. Unknown keys, non-http(s) URLs or a malformed file
+refuse the import with `invalid_provenance`; missing details never do.
+
+A declared import gets attribution status `original` or `mixed` with creator
+"Fracto" (unless named), licence CC BY 4.0 and a generated credit line in the
+Title, Author, Source, Licence form that names each third-party part
+(`fracto_credit_text`; the repository's `ASSETS-LICENSE.md` states the licence), or `recorded-unverified`/`unresolved` for third-party
+assets, plus a `provenance` section in `asset.json` (`origin`, `declared_by`,
+`declared_on`, `parts`) and a `declare-provenance` history entry. Without a
+declaration an import stays `unresolved` as before. Catalog attribution edits keep
+the status of declared originals (`edited_attribution_status`). The `provenance`
+section stays in `asset.json`: it is not part of the SDK catalog view, so it is
+neither listed nor sent to the data service.
+
+`provenance_gaps(record)` lists what is still missing (creator/licence/source of
+third-party assets and parts; a hand-set `original` without a declaration) and
+licence conflicts: a third-party part under NonCommercial or NoDerivatives terms
+cannot ship in a CC BY 4.0 asset, and a ShareAlike part would make the whole asset
+CC BY-SA (`license_conflict`). `scripts/provenance_report.js` reports them
+and, with `--final`, fails while any remain: the gate before the game's final
+publication. `scripts/apply_provenance.js` declares an asset already in the
+catalog. MIDI imports do not read declarations yet.
+
 ## Persistent logical folders
 
 The data service owns model_folders (migration 022), keyed by model_category and

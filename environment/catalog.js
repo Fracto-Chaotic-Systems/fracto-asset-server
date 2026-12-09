@@ -30,6 +30,7 @@ import {
   model_category_from_path,
   normalize_model_folder,
 } from "@fracto/sdk/FractoEnvironmentCatalog.js";
+import { edited_attribution_status } from "./provenance.js";
 export { CATALOG_FIELDS } from "@fracto/sdk/FractoEnvironmentCatalog.js";
 export const environment_catalog_directory = () =>
   process.env.FRACTO_ENVIRONMENT_CATALOG_DIR ||
@@ -335,14 +336,7 @@ export function create_environment_catalog({
             record.attribution = {
               ...record.attribution,
               ...changes.attribution,
-              status: [
-                "creator_name",
-                "source_url",
-                "license_name",
-                "credit_text",
-              ].every((key) => changes.attribution[key])
-                ? "recorded-unverified"
-                : "unresolved",
+              status: edited_attribution_status(record, changes.attribution),
             };
             record.history.push({
               date: day,

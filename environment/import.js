@@ -5,6 +5,12 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { convert_blend_asset } from "./blender_conversion.js";
 import {
+  PROVENANCE_FILE,
+  find_provenance_entry,
+  parse_provenance_file,
+  provenance_for_import,
+} from "./provenance.js";
+import {
   asset_relative_path,
   asset_format,
 } from "@fracto/sdk/FractoAssetArchive.js";
@@ -39,6 +45,17 @@ export async function import_environment_asset(
     !models.includes(manifest.model)
   )
     fail("invalid_import");
+  if (
+    manifest.fracto_original !== undefined &&
+    typeof manifest.fracto_original !== "boolean"
+  )
+    fail("invalid_import");
+  // Origin declared by a provenance file in the folder (preferred: it can list
+  // third-party parts) or by the import dialog's "Fracto original" option.
+  const provenance_entry = find_provenance_entry(entries);
+  const declaration = provenance_entry
+    ? parse_provenance_file(provenance_entry.data)
+    : null;
   const sources = entries
     .filter((file) => file.original)
     .map((file) => ({
@@ -125,6 +142,23 @@ export async function import_environment_asset(
           },
         ],
       };
+      const declared = provenance_for_import({
+        declaration,
+        fracto_original: manifest.fracto_original === true,
+        declared_by: declaration ? PROVENANCE_FILE : "import-option",
+        day,
+        name: record.name,
+        license_file: record.attribution.license_file,
+      });
+      if (declared) {
+        record.attribution = declared.attribution;
+        record.provenance = declared.provenance;
+        record.history.push({
+          date: day,
+          action: "declare-provenance",
+          description: `Origin ${declared.provenance.origin}, declared by ${declared.provenance.declared_by}. Missing details are listed by scripts/provenance_report.js and must be resolved before the final game publication.`,
+        });
+      }
       if (converted) {
         record.conversion = { source: manifest.model, ...converted };
         record.history.push({
@@ -137,7 +171,7 @@ export async function import_environment_asset(
       }
       await writeFile(
         path.join(stage, "README.md"),
-        `# ${record.name}\n\nOriginal files are preserved in source/files. ZIP/RAR contents are in source/extracted.\nPreview model: ${manifest.model}. Attribution and scale require review.\nworking/ and runtime/ are reserved for editable sources and future derivatives.\n`,
+        `# ${record.name}\n\nOriginal files are preserved in source/files. ZIP/RAR contents are in source/extracted.\nPreview model: ${manifest.model}. ${record.provenance ? `Origin: ${record.provenance.origin} (declared by ${record.provenance.declared_by}). Scale requires review.` : "Attribution and scale require review."}\nworking/ and runtime/ are reserved for editable sources and future derivatives.\n`,
       );
       return record;
     },

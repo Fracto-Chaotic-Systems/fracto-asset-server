@@ -11,16 +11,16 @@
   "imported_on": "2026-12-08",
   "import_fingerprint": "e162187e78c21368324b1fc5c96a0e30736e880b29330ebe5a5cff1d18241b22",
   "attribution": {
-    "status": "unresolved",
-    "creator_name": null,
+    "status": "mixed",
+    "creator_name": "Fracto",
     "creator_profile_url": null,
     "source_url": null,
-    "license_name": null,
+    "license_name": "CC BY 4.0",
     "license_file": null,
-    "credit_text": null,
+    "credit_text": "\"concierge\" by Fracto, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Includes base human mesh, body targets and rig (MakeHuman system assets via MPFB 2) by MakeHuman (licence not recorded); ARKit 52 face shape keys (faceunits01 pack) by MakeHuman (licence not recorded); nose targets (nose01 pack) by an unrecorded creator (CC0); hair littleright_bobcut_hair (hair01 pack) by an unrecorded creator (CC0); eye material green.mhmat (eye materials 01 pack) by an unrecorded creator (CC0); eyebrow008, eyelashes01, teeth_base, tongue01 (MakeHuman assets) by MakeHuman (licence not recorded); modified by Fracto.",
     "modification_conditions": null,
     "redistribution_conditions": null,
-    "notes": "Imported from a selected local folder. Creator and license details need review."
+    "notes": "Fracto creation using 6 third-party part(s); see provenance.parts. Concierge character built in Blender with MPFB 2 (working file Claude outputs/characters/persona.blend). Fracto-made: character design and target settings, suit and pants geometry and shaders, hair/skin/eye shaders and bakes, teeth/tongue/lash/brow shape keys, mouth lining. Third-party MakeHuman/MPFB parts are listed below; fill in missing creators, licences and source URLs before the final game publication."
   },
   "sources": [
     {
@@ -111,6 +111,93 @@
       "date": "2026-12-08",
       "action": "replace-model",
       "description": "Replaced concierge.glb with a new export (concierge.glb): nostril crease and cheek form removed"
+    },
+    {
+      "date": "2026-12-09",
+      "action": "declare-provenance",
+      "description": "Origin mixed, declared with apply_provenance.js: Built in Blender/MPFB by Fracto; parts listed (2026-12-09)."
+    },
+    {
+      "date": "2026-12-09",
+      "action": "declare-provenance",
+      "description": "Origin mixed, declared with apply_provenance.js: Licence CC BY 4.0 for Fracto creations (ADR-0012)."
     }
-  ]
+  ],
+  "provenance": {
+    "origin": "mixed",
+    "declared_by": "apply_provenance.js",
+    "declared_on": "2026-12-09",
+    "parts": [
+      {
+        "part": "base human mesh, body targets and rig (MakeHuman system assets via MPFB 2)",
+        "origin": "third-party",
+        "creator_name": "MakeHuman",
+        "creator_profile_url": null,
+        "source_url": null,
+        "license_name": null,
+        "credit_text": null,
+        "notes": "Licence and source URL not yet recorded."
+      },
+      {
+        "part": "ARKit 52 face shape keys (faceunits01 pack)",
+        "origin": "third-party",
+        "creator_name": "MakeHuman",
+        "creator_profile_url": null,
+        "source_url": null,
+        "license_name": null,
+        "credit_text": null,
+        "notes": "The pack's zip does not state a licence; confirm before shipping."
+      },
+      {
+        "part": "nose targets (nose01 pack)",
+        "origin": "third-party",
+        "creator_name": null,
+        "creator_profile_url": null,
+        "source_url": null,
+        "license_name": "CC0",
+        "credit_text": null,
+        "notes": "Creator and source URL not yet recorded."
+      },
+      {
+        "part": "hair littleright_bobcut_hair (hair01 pack)",
+        "origin": "third-party",
+        "creator_name": null,
+        "creator_profile_url": null,
+        "source_url": null,
+        "license_name": "CC0",
+        "credit_text": null,
+        "notes": "The asset name suggests the creator is 'littleright'; confirm and record the source URL."
+      },
+      {
+        "part": "eye material green.mhmat (eye materials 01 pack)",
+        "origin": "third-party",
+        "creator_name": null,
+        "creator_profile_url": null,
+        "source_url": null,
+        "license_name": "CC0",
+        "credit_text": null,
+        "notes": "Creator and source URL not yet recorded."
+      },
+      {
+        "part": "eyebrow008, eyelashes01, teeth_base, tongue01 (MakeHuman assets)",
+        "origin": "third-party",
+        "creator_name": "MakeHuman",
+        "creator_profile_url": null,
+        "source_url": null,
+        "license_name": null,
+        "credit_text": null,
+        "notes": "Licence and source URL not yet recorded."
+      },
+      {
+        "part": "suit, pants, shaders, bakes, mouth lining and face-part shape keys",
+        "origin": "fracto-original",
+        "creator_name": null,
+        "creator_profile_url": null,
+        "source_url": null,
+        "license_name": null,
+        "credit_text": null,
+        "notes": null
+      }
+    ]
+  }
 }

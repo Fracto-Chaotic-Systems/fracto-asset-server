@@ -81,3 +81,23 @@ audio file unchanged into `models/media/<id>/files/`, measures it (Pillow, ffpro
 its record with provenance notes and an optional `provenance` deployment item, and indexes
 it in `catalog.json`. It refuses to overwrite a record. List a new item in
 `deploy/DEPLOYMENT_CHECKLIST.md`.
+
+## Asset provenance
+
+`node scripts/provenance_report.js` lists every active asset whose provenance is
+incomplete (see `environment/README.md`, "Asset provenance"); it always exits 0.
+`--final` exits 1 while any gap remains and is the check before the game's final
+publication; `--json` prints the report as JSON.
+
+`node scripts/generate_credits.js [file|-]` writes `CREDITS.md` (or the given file,
+or standard output) from the asset records: Fracto creations with their credit
+lines, attributed third-party works, and the ids of assets whose provenance is
+still incomplete. Regenerate it after provenance changes and before a release.
+
+`node scripts/apply_provenance.js <id> <fracto-provenance.json> ["note"]` applies a
+provenance declaration to an asset already in the catalog (for example once its
+origin has been confirmed with the user). For third-party assets, recorded
+attribution details are kept where the declaration leaves them empty; a Fracto
+creation keeps a licence already chosen for it, else gets CC BY 4.0 and a generated
+credit line. The edit is revision-checked and recorded in the history.
+
