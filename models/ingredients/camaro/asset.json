@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "camaro",
+  "version": "1.0.0",
+  "name": "camaro",
+  "description": "Imported environment asset.",
+  "category": "environment",
+  "model_category": "material",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-12-15",
+  "import_fingerprint": "8ed91803f5a8e142f1536804bc12b36a4d5d1b0b1e207df667fe85e88edfc5da",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported from a selected local folder. Creator and license details need review."
+  },
+  "sources": [
+    {
+      "path": "source/files/Meshy_AI_Classic_Red_Muscle_Car_20261215_image-to-3d-texture (1).glb",
+      "format": "glb",
+      "sha256": "a1543e8c75ef92f569499dbccc4d551b63ba22a87762bdab246ae0493fb54b7f",
+      "bytes": 49318504
+    }
+  ],
+  "working_files": [
+    "source/files/Meshy_AI_Classic_Red_Muscle_Car_20261215_image-to-3d-texture (1).glb"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "source/files/Meshy_AI_Classic_Red_Muscle_Car_20261215_image-to-3d-texture (1).glb",
+    "format": "glb",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/Meshy_AI_Classic_Red_Muscle_Car_20261215_image-to-3d-texture (1).glb"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-12-15",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-12-15",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    }
+  ],
+  "folder_path": "cars",
+  "deployment_todo": [
+    {
+      "id": "attribution",
+      "added": "2026-12-15",
+      "item": "Before final game publication, confirm creator, source and license for the imported Camaro model."
+    },
+    {
+      "id": "scale-and-textures",
+      "added": "2026-12-15",
+      "item": "Verify real-world scale and texture roles before production use of the Camaro model."
+    }
+  ]
+}
