@@ -73,6 +73,11 @@
       "date": "2026-11-23",
       "action": "update-construction-metadata",
       "description": "Updated material search and construction metadata."
+    },
+    {
+      "date": "2026-12-16",
+      "action": "delete-model",
+      "description": "Removed the model from the inventory; files and provenance retained."
     }
   ],
   "folder_path": "terrain",
@@ -91,5 +96,6 @@
       1
     ],
     "placement": "floor"
-  }
+  },
+  "archived": true
 }
