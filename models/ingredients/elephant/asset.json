@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "elephant",
+  "version": "1.0.0",
+  "name": "elephant",
+  "description": "Imported environment asset.",
+  "category": "environment",
+  "model_category": "material",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-12-16",
+  "import_fingerprint": "9ad96f4c7a1e70e26f93061f19e5269b5f840eaf405b0e5b4627a5e4fb724ff4",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported from a selected local folder. Creator and license details need review."
+  },
+  "sources": [
+    {
+      "path": "source/files/elephant.zip",
+      "format": "zip",
+      "sha256": "5a58226cd975360b4fd24195e5bbbc76327bf1de7735ef4ae711760c7feca938",
+      "bytes": 5813885
+    },
+    {
+      "path": "source/files/Meshy_AI_Measured_Elephant_20261216_texture.glb",
+      "format": "glb",
+      "sha256": "9b1f66760869a298568cdbb4a67320ea78670a31bfbf5f601317fc8e77e85ca3",
+      "bytes": 25967116
+    },
+    {
+      "path": "source/files/elephant/1000000140.jpg",
+      "format": "jpg",
+      "sha256": "ba6ff58920ed0eb209186723a97169ebda5509e477edce9072deaa253a975d7e",
+      "bytes": 2041151
+    },
+    {
+      "path": "source/files/elephant/1000000141.jpg",
+      "format": "jpg",
+      "sha256": "28bd88667a95388957990a16008e927d71e80615f08ace300e7bad76bc92455b",
+      "bytes": 2249991
+    },
+    {
+      "path": "source/files/elephant/1000000142.jpg",
+      "format": "jpg",
+      "sha256": "9a4876d94a7495aed9076e2f5dd0bdce79ec45bbe0c4585266b1c0538755c22f",
+      "bytes": 2450814
+    }
+  ],
+  "working_files": [
+    "source/files/Meshy_AI_Measured_Elephant_20261216_texture.glb"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "source/files/Meshy_AI_Measured_Elephant_20261216_texture.glb",
+    "format": "glb",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/elephant.zip",
+      "source/extracted/elephant/1000000140.jpg",
+      "source/extracted/elephant/1000000141.jpg",
+      "source/extracted/elephant/1000000142.jpg",
+      "source/files/Meshy_AI_Measured_Elephant_20261216_texture.glb",
+      "source/files/elephant/1000000140.jpg",
+      "source/files/elephant/1000000141.jpg",
+      "source/files/elephant/1000000142.jpg"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-12-16",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-12-16",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    }
+  ],
+  "folder_path": "animals",
+  "deployment_todo": [
+    {
+      "id": "attribution",
+      "added": "2026-12-16",
+      "item": "Before final game publication, confirm creators, source and licensing for the model and its reference images."
+    },
+    {
+      "id": "scale-and-textures",
+      "added": "2026-12-16",
+      "item": "Verify real-world scale and texture roles before production use of the model."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "teapot",
+  "version": "1.0.0",
+  "name": "teapot",
+  "description": "Imported environment asset.",
+  "category": "environment",
+  "model_category": "material",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-12-16",
+  "import_fingerprint": "e66a8f4006a4ee5fe7d50ef7a16504bdd5484a7fae142f3e5dd44725191f7403",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported from a selected local folder. Creator and license details need review."
+  },
+  "sources": [
+    {
+      "path": "source/files/Meshy_AI_Curious_Ceramic_Monkey_20261216_texture.glb",
+      "format": "glb",
+      "sha256": "ef77792b5eb7f7f29d3247af76c802353f91ed2f1bb42a71d9e27d74b4b8f3bf",
+      "bytes": 26463020
+    },
+    {
+      "path": "source/files/teapot.zip",
+      "format": "zip",
+      "sha256": "56ed04df0c37d919c2efbf6d624b0d821f040e809a0e34e81c12367ca6312487",
+      "bytes": 5623672
+    },
+    {
+      "path": "source/files/teapot/1000000137.jpg",
+      "format": "jpg",
+      "sha256": "e45306aee616f34063ac05332f751a6836c3a545c44f5ab3ed3e89c874f768ab",
+      "bytes": 2378160
+    },
+    {
+      "path": "source/files/teapot/1000000138.jpg",
+      "format": "jpg",
+      "sha256": "20c52d8865cdec705237700959505a8dd12c2ba5e1e2241773ccc8e481703b0e",
+      "bytes": 2088769
+    },
+    {
+      "path": "source/files/teapot/1000000139.jpg",
+      "format": "jpg",
+      "sha256": "14702eb607fb8865dc8999cf0d5a9c7bca95b25fbb585a2750df38192be38387",
+      "bytes": 2141728
+    }
+  ],
+  "working_files": [
+    "source/files/Meshy_AI_Curious_Ceramic_Monkey_20261216_texture.glb"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "source/files/Meshy_AI_Curious_Ceramic_Monkey_20261216_texture.glb",
+    "format": "glb",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/Meshy_AI_Curious_Ceramic_Monkey_20261216_texture.glb",
+      "source/files/teapot.zip",
+      "source/extracted/teapot/1000000137.jpg",
+      "source/extracted/teapot/1000000138.jpg",
+      "source/extracted/teapot/1000000139.jpg",
+      "source/files/teapot/1000000137.jpg",
+      "source/files/teapot/1000000138.jpg",
+      "source/files/teapot/1000000139.jpg"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-12-16",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-12-16",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    }
+  ],
+  "folder_path": "objects",
+  "deployment_todo": [
+    {
+      "id": "attribution",
+      "added": "2026-12-16",
+      "item": "Before final game publication, confirm creators, source and licensing for the model and its reference images."
+    },
+    {
+      "id": "scale-and-textures",
+      "added": "2026-12-16",
+      "item": "Verify real-world scale and texture roles before production use of the model."
+    }
+  ]
+}

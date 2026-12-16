@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "duck",
+  "version": "1.0.0",
+  "name": "duck",
+  "description": "Imported environment asset.",
+  "category": "environment",
+  "model_category": "material",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-12-16",
+  "import_fingerprint": "36535cae6a0a9eb2b959322ef34184cb1f6b39ed9859feaaace9bf16766eabd7",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": "Patty Coulman-Hall",
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported from a selected local folder. Creator and license details need review."
+  },
+  "sources": [
+    {
+      "path": "source/files/duck.zip",
+      "format": "zip",
+      "sha256": "757d5bf01a1d600a1db312249ba272dc44864d57588bc89de6d069b248d772f6",
+      "bytes": 10662021
+    },
+    {
+      "path": "source/files/Meshy_AI_White_Driftwood_Fragment_20261216_texture.glb",
+      "format": "glb",
+      "sha256": "01b3346c7d0d270bbe47da112a3ee96b4fffdcfcc2088c3ff13cd52a909bdbb4",
+      "bytes": 28323392
+    },
+    {
+      "path": "source/files/duck/1000000132.jpg",
+      "format": "jpg",
+      "sha256": "4a1b3057beee598b71e93bc54b9b6d40b879eedfce65e12f22ed69902e95fc1f",
+      "bytes": 2352086
+    },
+    {
+      "path": "source/files/duck/1000000133.jpg",
+      "format": "jpg",
+      "sha256": "04f0bc1b6029038bef27d6bfff39ed58590d452b61923e574b2357ec27bbb21c",
+      "bytes": 2509399
+    },
+    {
+      "path": "source/files/duck/1000000134.jpg",
+      "format": "jpg",
+      "sha256": "87c87481dcf1c256113afdcae3fcf68a0c1a3725146075a65fa02da8c66c4cf3",
+      "bytes": 2525250
+    },
+    {
+      "path": "source/files/duck/1000000135.jpg",
+      "format": "jpg",
+      "sha256": "df56a5cef484ac3ca45fb45c5d5a78dc8378c979fd2ad0f3d9b5450ca14d47b9",
+      "bytes": 2481334
+    },
+    {
+      "path": "source/files/duck/1000000136.jpg",
+      "format": "jpg",
+      "sha256": "1108e11c14533feaf3a9d97d9a53c96c02bfd8fd93b499c67b359f490891e1db",
+      "bytes": 2258674
+    }
+  ],
+  "working_files": [
+    "source/files/Meshy_AI_White_Driftwood_Fragment_20261216_texture.glb"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "source/files/Meshy_AI_White_Driftwood_Fragment_20261216_texture.glb",
+    "format": "glb",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/duck.zip",
+      "source/extracted/duck/1000000132.jpg",
+      "source/extracted/duck/1000000136.jpg",
+      "source/extracted/duck/1000000134.jpg",
+      "source/extracted/duck/1000000135.jpg",
+      "source/extracted/duck/1000000133.jpg",
+      "source/files/Meshy_AI_White_Driftwood_Fragment_20261216_texture.glb",
+      "source/files/duck/1000000132.jpg",
+      "source/files/duck/1000000133.jpg",
+      "source/files/duck/1000000134.jpg",
+      "source/files/duck/1000000135.jpg",
+      "source/files/duck/1000000136.jpg"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-12-16",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-12-16",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    },
+    {
+      "date": "2026-12-16",
+      "action": "update-attribution",
+      "description": "Updated catalog attribution details."
+    }
+  ],
+  "folder_path": "animals",
+  "deployment_todo": [
+    {
+      "id": "attribution",
+      "added": "2026-12-16",
+      "item": "Before final game publication, confirm creators, source and licensing for the model and its reference images."
+    },
+    {
+      "id": "scale-and-textures",
+      "added": "2026-12-16",
+      "item": "Verify real-world scale and texture roles before production use of the model."
+    }
+  ]
+}

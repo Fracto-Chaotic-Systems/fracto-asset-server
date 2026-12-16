@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "coding-chameleon",
+  "version": "1.0.0",
+  "name": "coding_chameleon",
+  "description": "Imported environment asset.",
+  "category": "environment",
+  "model_category": "material",
+  "tags": [],
+  "parent_id": null,
+  "imported_on": "2026-12-16",
+  "import_fingerprint": "d295847e1952a8011c0b25153e397076c486c0afe5ddd7abc523a03c21c123e9",
+  "attribution": {
+    "status": "unresolved",
+    "creator_name": null,
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": null,
+    "license_file": null,
+    "credit_text": null,
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Imported from a selected local folder. Creator and license details need review."
+  },
+  "sources": [
+    {
+      "path": "source/files/codingchameleon.zip",
+      "format": "zip",
+      "sha256": "158c4a1de1e30411d6da83b5085ddffaf9c4494577033659f3ed8627807f43fe",
+      "bytes": 8177421
+    },
+    {
+      "path": "source/files/Meshy_AI_Mecha_Chameleon_Measuring_Day_20261216_animate.glb",
+      "format": "glb",
+      "sha256": "f9d5554a1a2212ef62886705ef7478a5426af4ca1597ca65f728fa6b8805df59",
+      "bytes": 12260424
+    },
+    {
+      "path": "source/files/codingchameleon/1000000128.jpg",
+      "format": "jpg",
+      "sha256": "570d43f17ace77d08012ee3f454e07e543133cb13e41ed93fc18d552e0cbc9d0",
+      "bytes": 2405049
+    },
+    {
+      "path": "source/files/codingchameleon/1000000129.jpg",
+      "format": "jpg",
+      "sha256": "6d9563c162e9c9a69c2a61c319ddffb2c4dd899021c121b6dc645b686c1ea3ef",
+      "bytes": 2088395
+    },
+    {
+      "path": "source/files/codingchameleon/1000000130.jpg",
+      "format": "jpg",
+      "sha256": "25caef03b8f51bb3973e309e0f36fbba95223f5611c2a6519840b6ab27174d7f",
+      "bytes": 2460528
+    },
+    {
+      "path": "source/files/codingchameleon/1000000131.jpg",
+      "format": "jpg",
+      "sha256": "eaa876b509cdccb622d746083acb94b58d106d8f0d802cde8c916dc26a78ea1b",
+      "bytes": 2432448
+    }
+  ],
+  "working_files": [
+    "source/files/Meshy_AI_Mecha_Chameleon_Measuring_Day_20261216_animate.glb"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "source/files/Meshy_AI_Mecha_Chameleon_Measuring_Day_20261216_animate.glb",
+    "format": "glb",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/codingchameleon.zip",
+      "source/extracted/codingchameleon/1000000128.jpg",
+      "source/extracted/codingchameleon/1000000131.jpg",
+      "source/extracted/codingchameleon/1000000130.jpg",
+      "source/extracted/codingchameleon/1000000129.jpg",
+      "source/files/Meshy_AI_Mecha_Chameleon_Measuring_Day_20261216_animate.glb",
+      "source/files/codingchameleon/1000000128.jpg",
+      "source/files/codingchameleon/1000000129.jpg",
+      "source/files/codingchameleon/1000000130.jpg",
+      "source/files/codingchameleon/1000000131.jpg"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-12-16",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-12-16",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    }
+  ],
+  "folder_path": "animals",
+  "deployment_todo": [
+    {
+      "id": "attribution",
+      "added": "2026-12-16",
+      "item": "Before final game publication, confirm creators, source and licensing for the model and its reference images."
+    },
+    {
+      "id": "scale-and-textures",
+      "added": "2026-12-16",
+      "item": "Verify real-world scale and texture roles before production use of the model."
+    }
+  ]
+}
