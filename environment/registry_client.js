@@ -1,3 +1,4 @@
+import { telemetry_fetch as fetch } from "@fracto/sdk/utils/TelemetryFetch.js";
 import { validate_model_management } from "@fracto/sdk/FractoModelManagement.js";
 import {
   environment_registration,

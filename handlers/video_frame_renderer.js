@@ -1,3 +1,4 @@
+import { telemetry_fetch as fetch } from "@fracto/sdk/utils/TelemetryFetch.js";
 import fs from "fs/promises";
 import path from "path";
 import { createCanvas } from "canvas";

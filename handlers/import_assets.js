@@ -1,3 +1,4 @@
+import { telemetry_fetch as fetch } from "@fracto/sdk/utils/TelemetryFetch.js";
 import fs from "fs";
 import {execSync} from "child_process";
 import path from "path";

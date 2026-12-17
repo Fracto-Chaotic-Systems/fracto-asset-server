@@ -1,3 +1,4 @@
+import { telemetry_fetch as fetch } from "@fracto/sdk/utils/TelemetryFetch.js";
 const FRACTO_DATA_PORT = Number(process.env.FRACTO_DATA_PORT || 3002);
 import { internal_service_headers } from "@fracto/sdk/utils/ServiceAuthorization.js";
 

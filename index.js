@@ -1,3 +1,5 @@
+import { start_service_telemetry } from "@fracto/sdk/utils/TelemetryRuntime.js";
+import { telemetry_middleware } from "@fracto/sdk/utils/TelemetryHttp.js";
 import express from 'express'
 import chalk from "chalk";
 import fs from "fs";
@@ -34,6 +36,8 @@ import { initialize_instrument_storage } from "./instruments/transfer_storage_in
 
 await initialize_instrument_storage();
 const app = express();
+start_service_telemetry("fracto-asset-server");
+app.use(telemetry_middleware);
 
 app.use(asset_cors);
 app.use('/component-runtime', create_component_runtime_router());
