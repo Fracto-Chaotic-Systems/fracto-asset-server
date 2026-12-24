@@ -3,7 +3,7 @@
   "id": "docent-hair-nautilus",
   "version": "1.0.0",
   "name": "docent hair nautilus",
-  "description": "Docent hairstyle \"nautilus\": Broad locks that sweep back and roll up into open spirals. Shown on the head and shoulders of one elder docent so styles can be compared. Carries the 4 hair movements (hairAlert, hairClear, hairLeanLeft, hairLeanRight). hairstyle.json holds its recipe.",
+  "description": "Docent hairstyle \"nautilus\": Broad locks that sweep back and roll up into open spirals. Shown on the head and shoulders of one elder docent so styles can be compared. Carries every hair movement of the species (hairAlert, hairClear, hairLeanLeft, hairLeanRight, hairWrap, hairConfront, and the wave hairRoll1 to 3). hairstyle.json holds its recipe.",
   "category": "environment",
   "model_category": "character",
   "tags": [
@@ -30,8 +30,8 @@
     {
       "path": "source/files/docent_hair_nautilus.glb",
       "format": "glb",
-      "sha256": "a7d573c088f145aee0d6a3c245d06c3eefdc66f848e6b583d24e330699b24420",
-      "bytes": 7780012
+      "sha256": "53684b93d653ebd700b66ee6701771b16a96d65f8a53fb7926364dd7c526e104",
+      "bytes": 11705132
     },
     {
       "path": "source/files/fracto-provenance.json",
@@ -42,8 +42,8 @@
     {
       "path": "source/files/hairstyle.json",
       "format": "json",
-      "sha256": "6977e3bd3b06bacf611c8a2836b94aea6ae984c05b8c1c50478ef49fe7bcd187",
-      "bytes": 806
+      "sha256": "fbb3465c17dee9194b62648eb2e2c50dce37b18324381ef814a7af0b2ee4dc8c",
+      "bytes": 898
     }
   ],
   "working_files": [
@@ -94,6 +94,16 @@
       "date": "2026-12-24",
       "action": "replace-model",
       "description": "New version of docent_hair_nautilus.glb, fracto-provenance.json, hairstyle.json: rounder cheeks, smaller ears, even skin tone, jointed earlobes, slicked brows and neck hair, more room above the mouth (user notes 2026-12-23)"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "New version of docent_hair_nautilus.glb, fracto-provenance.json, hairstyle.json: shared hair-and-ear gestures withdraw, confront and delight; hair wrap, confront and rolling wave"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "update-construction-metadata",
+      "description": "Updated material search and construction metadata."
     }
   ],
   "provenance": {

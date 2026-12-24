@@ -3,7 +3,7 @@
   "id": "docent-hair-windward",
   "version": "1.0.0",
   "name": "docent hair windward",
-  "description": "Docent hairstyle \"windward\": Everything carried to one side, as by a steady wind. Shown on the head and shoulders of one elder docent so styles can be compared. Carries the 4 hair movements (hairAlert, hairClear, hairLeanLeft, hairLeanRight). hairstyle.json holds its recipe.",
+  "description": "Docent hairstyle \"windward\": Everything carried to one side, as by a steady wind. Shown on the head and shoulders of one elder docent so styles can be compared. Carries every hair movement of the species (hairAlert, hairClear, hairLeanLeft, hairLeanRight, hairWrap, hairConfront, and the wave hairRoll1 to 3). hairstyle.json holds its recipe.",
   "category": "environment",
   "model_category": "character",
   "tags": [
@@ -30,8 +30,8 @@
     {
       "path": "source/files/docent_hair_windward.glb",
       "format": "glb",
-      "sha256": "572d125102973cf3ac11f41dc80662020203a8ecd6422917d6404727df1b39d5",
-      "bytes": 7753912
+      "sha256": "8e67b3c37cbc589516711a490694d335d2ba51bb4a365e6902ccd228ab3ddc2e",
+      "bytes": 11661932
     },
     {
       "path": "source/files/fracto-provenance.json",
@@ -42,8 +42,8 @@
     {
       "path": "source/files/hairstyle.json",
       "format": "json",
-      "sha256": "b2a28546203b57e8731f84cb61830de50330de6ffd636a1526250122e0cdea91",
-      "bytes": 820
+      "sha256": "68f78a08ed47edcdcc05e5d9576587ab92a40621074dc2d5c1861e7d78dca577",
+      "bytes": 912
     }
   ],
   "working_files": [
@@ -94,6 +94,16 @@
       "date": "2026-12-24",
       "action": "replace-model",
       "description": "New version of docent_hair_windward.glb, fracto-provenance.json, hairstyle.json: rounder cheeks, smaller ears, even skin tone, jointed earlobes, slicked brows and neck hair, more room above the mouth (user notes 2026-12-23)"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "New version of docent_hair_windward.glb, fracto-provenance.json, hairstyle.json: shared hair-and-ear gestures withdraw, confront and delight; hair wrap, confront and rolling wave"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "update-construction-metadata",
+      "description": "Updated material search and construction metadata."
     }
   ],
   "provenance": {

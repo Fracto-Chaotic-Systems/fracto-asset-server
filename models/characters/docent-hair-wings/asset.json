@@ -3,7 +3,7 @@
   "id": "docent-hair-wings",
   "version": "1.0.0",
   "name": "docent hair wings",
-  "description": "Docent hairstyle \"wings\": Two sweeps spreading above and behind the ears. Shown on the head and shoulders of one elder docent so styles can be compared. Carries the 4 hair movements (hairAlert, hairClear, hairLeanLeft, hairLeanRight). hairstyle.json holds its recipe.",
+  "description": "Docent hairstyle \"wings\": Two sweeps spreading above and behind the ears. Shown on the head and shoulders of one elder docent so styles can be compared. Carries every hair movement of the species (hairAlert, hairClear, hairLeanLeft, hairLeanRight, hairWrap, hairConfront, and the wave hairRoll1 to 3). hairstyle.json holds its recipe.",
   "category": "environment",
   "model_category": "character",
   "tags": [
@@ -30,8 +30,8 @@
     {
       "path": "source/files/docent_hair_wings.glb",
       "format": "glb",
-      "sha256": "795bbf096f3b887798ec9cb8761b7783f9519243dc538e3bf3ef6ee56a587755",
-      "bytes": 7658520
+      "sha256": "4ce5188ebf174783e94547da9510306ba29a33ef421cc1797a5d605009feb5e1",
+      "bytes": 11675536
     },
     {
       "path": "source/files/fracto-provenance.json",
@@ -42,8 +42,8 @@
     {
       "path": "source/files/hairstyle.json",
       "format": "json",
-      "sha256": "22711b08967f41ea196025eb6078f845fd8923616756b38c55c430d09febbcc8",
-      "bytes": 847
+      "sha256": "513dbe16a4524a4103ac5c961d2732a8111e33fd29b8219c0506089830c457a7",
+      "bytes": 939
     }
   ],
   "working_files": [
@@ -94,6 +94,16 @@
       "date": "2026-12-24",
       "action": "replace-model",
       "description": "New version of docent_hair_wings.glb, fracto-provenance.json, hairstyle.json: rounder cheeks, smaller ears, even skin tone, jointed earlobes, slicked brows and neck hair, more room above the mouth (user notes 2026-12-23)"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "New version of docent_hair_wings.glb, fracto-provenance.json, hairstyle.json: shared hair-and-ear gestures withdraw, confront and delight; hair wrap, confront and rolling wave"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "update-construction-metadata",
+      "description": "Updated material search and construction metadata."
     }
   ],
   "provenance": {

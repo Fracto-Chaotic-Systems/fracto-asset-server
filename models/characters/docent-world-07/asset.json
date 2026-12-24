@@ -3,7 +3,7 @@
   "id": "docent-world-07",
   "version": "1.0.0",
   "name": "docent world 07",
-  "description": "Docent of torch world 7, first individual (C-0003). 1.27 m tall; hair grows in the nautilus style. 103-bone game skeleton with four-joint earlobes, 52 ARKit expressions, 4 hair movements; clips idle, hop, startle, attend, shy, flirt. genome.json rebuilds this docent with skills/character-archetype. The world's look is a placeholder.",
+  "description": "Docent of torch world 7, first individual (C-0003). 1.27 m tall; hair grows in the nautilus style. 103-bone game skeleton with four-joint earlobes, 52 ARKit expressions, 6 hair movements and a travelling hair wave; clips idle, hop, startle, attend, shy, flirt and the shared gestures withdraw, confront, delight (gestures.json). genome.json rebuilds this docent with skills/character-archetype. The world's look is a placeholder.",
   "category": "environment",
   "model_category": "character",
   "tags": [
@@ -32,8 +32,8 @@
     {
       "path": "source/files/docent_w07_01.glb",
       "format": "glb",
-      "sha256": "311d5749fcde4b2d16bf23062c8da4dc16b4a78f024968c041843dbf3d26216a",
-      "bytes": 9298672
+      "sha256": "7cf6cdb6cfb71d9f65d728c3149b883c91af122adb604275837b986688be74cc",
+      "bytes": 12113020
     },
     {
       "path": "source/files/fracto-provenance.json",
@@ -96,6 +96,21 @@
       "date": "2026-12-24",
       "action": "update-construction-metadata",
       "description": "Updated material search and construction metadata."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "New version of docent_w07_01.glb, fracto-provenance.json, genome.json: shared hair-and-ear gestures withdraw, confront and delight; hair wrap, confront and rolling wave"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "update-construction-metadata",
+      "description": "Updated material search and construction metadata."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "New version of docent_w07_01.glb, fracto-provenance.json, genome.json: hands continue the line of the arms in every clip; fingertips joined while attending"
     }
   ],
   "provenance": {

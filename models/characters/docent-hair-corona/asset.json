@@ -3,7 +3,7 @@
   "id": "docent-hair-corona",
   "version": "1.0.0",
   "name": "docent hair corona",
-  "description": "Docent hairstyle \"corona\": A rounded, open crown of soft loops. Shown on the head and shoulders of one elder docent so styles can be compared. Carries the 4 hair movements (hairAlert, hairClear, hairLeanLeft, hairLeanRight). hairstyle.json holds its recipe.",
+  "description": "Docent hairstyle \"corona\": A rounded, open crown of soft loops. Shown on the head and shoulders of one elder docent so styles can be compared. Carries every hair movement of the species (hairAlert, hairClear, hairLeanLeft, hairLeanRight, hairWrap, hairConfront, and the wave hairRoll1 to 3). hairstyle.json holds its recipe.",
   "category": "environment",
   "model_category": "character",
   "tags": [
@@ -30,8 +30,8 @@
     {
       "path": "source/files/docent_hair_corona.glb",
       "format": "glb",
-      "sha256": "c3d7ab1de3cdd8811dbf72777a0811c4a1231b89842ac92600cb9d14f59ca1da",
-      "bytes": 7766164
+      "sha256": "8f39727010334404a041817b454c3f5e0158b01461b04b2c3bca210deb228c84",
+      "bytes": 11686152
     },
     {
       "path": "source/files/fracto-provenance.json",
@@ -42,8 +42,8 @@
     {
       "path": "source/files/hairstyle.json",
       "format": "json",
-      "sha256": "f117615cf799d736a3fe6bf9150c8d796b06ee10d363564eb8984158eb8faba9",
-      "bytes": 873
+      "sha256": "de73acbf7ee0a8850f8693f1d26717725475ac95e0d35acff22e7cb3df8e2a2b",
+      "bytes": 965
     }
   ],
   "working_files": [
@@ -94,6 +94,16 @@
       "date": "2026-12-24",
       "action": "replace-model",
       "description": "New version of docent_hair_corona.glb, fracto-provenance.json, hairstyle.json: rounder cheeks, smaller ears, even skin tone, jointed earlobes, slicked brows and neck hair, more room above the mouth (user notes 2026-12-23)"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "New version of docent_hair_corona.glb, fracto-provenance.json, hairstyle.json: shared hair-and-ear gestures withdraw, confront and delight; hair wrap, confront and rolling wave"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "update-construction-metadata",
+      "description": "Updated material search and construction metadata."
     }
   ],
   "provenance": {

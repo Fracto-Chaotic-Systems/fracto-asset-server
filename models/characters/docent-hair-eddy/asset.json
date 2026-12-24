@@ -3,7 +3,7 @@
   "id": "docent-hair-eddy",
   "version": "1.0.0",
   "name": "docent hair eddy",
-  "description": "Docent hairstyle \"eddy\": Turns round the crown like water round a stone. Shown on the head and shoulders of one elder docent so styles can be compared. Carries the 4 hair movements (hairAlert, hairClear, hairLeanLeft, hairLeanRight). hairstyle.json holds its recipe.",
+  "description": "Docent hairstyle \"eddy\": Turns round the crown like water round a stone. Shown on the head and shoulders of one elder docent so styles can be compared. Carries every hair movement of the species (hairAlert, hairClear, hairLeanLeft, hairLeanRight, hairWrap, hairConfront, and the wave hairRoll1 to 3). hairstyle.json holds its recipe.",
   "category": "environment",
   "model_category": "character",
   "tags": [
@@ -30,8 +30,8 @@
     {
       "path": "source/files/docent_hair_eddy.glb",
       "format": "glb",
-      "sha256": "fdcb5adce5678e68becbc3fdabe9e05ca0337363cfd5966545b67f94686f276b",
-      "bytes": 7760256
+      "sha256": "a02afd9e5bec641f8e3bd7e1d43765d724bfea2b5f16817aa5af9602d6a734e9",
+      "bytes": 11680080
     },
     {
       "path": "source/files/fracto-provenance.json",
@@ -42,8 +42,8 @@
     {
       "path": "source/files/hairstyle.json",
       "format": "json",
-      "sha256": "4785146b9113f2e054158063595487c5265c8ec6ecf4f5a7c0fdf9d42d39d990",
-      "bytes": 830
+      "sha256": "8c86c814f4785fb016c19ee576f0947d319a9f890097bb1f12ec073f50817976",
+      "bytes": 922
     }
   ],
   "working_files": [
@@ -94,6 +94,16 @@
       "date": "2026-12-24",
       "action": "replace-model",
       "description": "New version of docent_hair_eddy.glb, fracto-provenance.json, hairstyle.json: rounder cheeks, smaller ears, even skin tone, jointed earlobes, slicked brows and neck hair, more room above the mouth (user notes 2026-12-23)"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "New version of docent_hair_eddy.glb, fracto-provenance.json, hairstyle.json: shared hair-and-ear gestures withdraw, confront and delight; hair wrap, confront and rolling wave"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "update-construction-metadata",
+      "description": "Updated material search and construction metadata."
     }
   ],
   "provenance": {
