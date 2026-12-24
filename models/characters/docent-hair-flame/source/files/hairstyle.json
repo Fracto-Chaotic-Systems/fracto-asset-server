@@ -1,0 +1,43 @@
+{
+  "schema": "fracto-hairstyle/1",
+  "style": "flame",
+  "weights": {
+    "about": "Licks that rise from the crown, lean back and turn over at the tip.",
+    "back": 0.8,
+    "up": 0.6,
+    "out": 0.1,
+    "gravity": 0.3,
+    "curl": 1.1,
+    "wave": 0.75,
+    "crest": 0.3,
+    "locks": 50,
+    "clump": 0.8,
+    "length": 0.85
+  },
+  "shown_on": {
+    "archetype": "docent",
+    "world": 9,
+    "individual": 1,
+    "overrides": {
+      "age": 0.88,
+      "hair.part": 0.35,
+      "hair.lean": 0,
+      "hair.out": 0.05,
+      "hair.wave": 0.05,
+      "hair.curl": 0,
+      "hair.flick": 0.05,
+      "hair.length": 1,
+      "hair.volume": 1,
+      "hair.locks": 1,
+      "hair.neck": 1,
+      "hair.chin": 0.8,
+      "hair.streak": 0
+    }
+  },
+  "movements": [
+    "hairAlert",
+    "hairClear",
+    "hairLeanLeft",
+    "hairLeanRight"
+  ]
+}

@@ -82,6 +82,15 @@ its record with provenance notes and an optional `provenance` deployment item, a
 it in `catalog.json`. It refuses to overwrite a record. List a new item in
 `deploy/DEPLOYMENT_CHECKLIST.md`.
 
+## Characters
+
+`node scripts/import_characters.js <list.json> <directory>` adds built characters, or parts of them
+such as hairstyles, to the `character` category from a JSON list of names, source folders, logical
+folders, descriptions and tags. Each source folder holds one model, its `fracto-provenance.json` and
+any recipe files, all kept in `source/files/`. Repeat runs report duplicates and change nothing; a
+changed model under a known name is refused, use `replace_model_file.js <id> <file> ["note"]` for new
+versions. The docents came in this way from the root's `game/characters/docents/library.json`.
+
 ## Asset provenance
 
 `node scripts/provenance_report.js` lists every active asset whose provenance is

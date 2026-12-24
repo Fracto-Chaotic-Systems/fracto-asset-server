@@ -1,0 +1,42 @@
+{
+  "schema": "fracto-hairstyle/1",
+  "style": "wings",
+  "weights": {
+    "about": "Two sweeps spreading above and behind the ears.",
+    "back": 0.8,
+    "up": 0.1,
+    "out": 0.25,
+    "side": 0.5,
+    "gravity": 0.7,
+    "flick": 1.1,
+    "wings": 0.7,
+    "locks": 48,
+    "clump": 0.78
+  },
+  "shown_on": {
+    "archetype": "docent",
+    "world": 9,
+    "individual": 1,
+    "overrides": {
+      "age": 0.88,
+      "hair.part": 0.35,
+      "hair.lean": 0,
+      "hair.out": 0.05,
+      "hair.wave": 0.05,
+      "hair.curl": 0,
+      "hair.flick": 0.05,
+      "hair.length": 1,
+      "hair.volume": 1,
+      "hair.locks": 1,
+      "hair.neck": 1,
+      "hair.chin": 0.8,
+      "hair.streak": 0
+    }
+  },
+  "movements": [
+    "hairAlert",
+    "hairClear",
+    "hairLeanLeft",
+    "hairLeanRight"
+  ]
+}

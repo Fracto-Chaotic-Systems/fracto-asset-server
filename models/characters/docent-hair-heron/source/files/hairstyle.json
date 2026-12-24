@@ -1,0 +1,40 @@
+{
+  "schema": "fracto-hairstyle/1",
+  "style": "heron",
+  "weights": {
+    "about": "Long plumes laid back from the brow, tips lifting.",
+    "back": 1.1,
+    "up": 0.28,
+    "gravity": 0.55,
+    "flick": 0.6,
+    "crest": 0.5,
+    "locks": 48,
+    "clump": 0.8
+  },
+  "shown_on": {
+    "archetype": "docent",
+    "world": 9,
+    "individual": 1,
+    "overrides": {
+      "age": 0.88,
+      "hair.part": 0.35,
+      "hair.lean": 0,
+      "hair.out": 0.05,
+      "hair.wave": 0.05,
+      "hair.curl": 0,
+      "hair.flick": 0.05,
+      "hair.length": 1,
+      "hair.volume": 1,
+      "hair.locks": 1,
+      "hair.neck": 1,
+      "hair.chin": 0.8,
+      "hair.streak": 0
+    }
+  },
+  "movements": [
+    "hairAlert",
+    "hairClear",
+    "hairLeanLeft",
+    "hairLeanRight"
+  ]
+}

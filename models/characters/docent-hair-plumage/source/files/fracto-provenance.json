@@ -1,0 +1,34 @@
+{
+  "schema": "fracto-provenance/1",
+  "origin": "mixed",
+  "creator_name": "Fracto",
+  "license_name": null,
+  "notes": "docent_hair_plumage: built by skills/character-archetype from game/characters/docents (archetype.json, hairstyles.json). Fracto-made: species proportions, genome and sampling, tunic, capri pants, sash, all hair, cloth and skin-relief textures, colouring, added bones, controls and animation. MakeHuman parts are listed below.",
+  "parts": [
+    {
+      "part": "base human mesh, body and face targets, garment helper shells, joint markers and skin weights (MakeHuman, via MPFB 2)",
+      "origin": "third-party",
+      "creator_name": "MakeHuman Community",
+      "license_name": "CC0",
+      "source_url": "https://static.makehumancommunity.org/assets/assetpacks.html"
+    },
+    {
+      "part": "eyes, teeth, tongue and eye textures (MakeHuman system assets)",
+      "origin": "third-party",
+      "creator_name": "MakeHuman Community",
+      "license_name": "CC0",
+      "source_url": "https://static.makehumancommunity.org/assets/assetpacks.html"
+    },
+    {
+      "part": "skin photograph textures (MakeHuman system assets)",
+      "origin": "third-party",
+      "creator_name": "MakeHuman Community",
+      "license_name": "CC0",
+      "source_url": "https://static.makehumancommunity.org/assets/assetpacks.html"
+    },
+    {
+      "part": "everything else named in the notes",
+      "origin": "fracto-original"
+    }
+  ]
+}

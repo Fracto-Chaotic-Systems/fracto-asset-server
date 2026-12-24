@@ -1,0 +1,44 @@
+{
+  "schema": "fracto-hairstyle/1",
+  "style": "corona",
+  "weights": {
+    "about": "A rounded, open crown of soft loops.",
+    "back": 0.6,
+    "up": 0.3,
+    "out": 0.3,
+    "side": 0.3,
+    "gravity": 0.5,
+    "curl": 2.8,
+    "wave": 0.3,
+    "locks": 70,
+    "clump": 0.7,
+    "volume": 1.3,
+    "length": 0.8
+  },
+  "shown_on": {
+    "archetype": "docent",
+    "world": 9,
+    "individual": 1,
+    "overrides": {
+      "age": 0.88,
+      "hair.part": 0.35,
+      "hair.lean": 0,
+      "hair.out": 0.05,
+      "hair.wave": 0.05,
+      "hair.curl": 0,
+      "hair.flick": 0.05,
+      "hair.length": 1,
+      "hair.volume": 1,
+      "hair.locks": 1,
+      "hair.neck": 1,
+      "hair.chin": 0.8,
+      "hair.streak": 0
+    }
+  },
+  "movements": [
+    "hairAlert",
+    "hairClear",
+    "hairLeanLeft",
+    "hairLeanRight"
+  ]
+}

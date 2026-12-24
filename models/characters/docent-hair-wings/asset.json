@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "id": "docent-hair-wings",
+  "version": "1.0.0",
+  "name": "docent hair wings",
+  "description": "Docent hairstyle \"wings\": Two sweeps spreading above and behind the ears. Shown on the head and shoulders of one elder docent so styles can be compared. Carries the 4 hair movements (hairAlert, hairClear, hairLeanLeft, hairLeanRight). hairstyle.json holds its recipe.",
+  "category": "environment",
+  "model_category": "character",
+  "tags": [
+    "docent",
+    "hairstyle",
+    "wings"
+  ],
+  "parent_id": null,
+  "imported_on": "2026-12-24",
+  "import_fingerprint": "a4bdc0a99969ea514a5209f2aee948151631629e347814247a7a082f578da0fe",
+  "attribution": {
+    "status": "mixed",
+    "creator_name": "Fracto",
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": "CC BY 4.0",
+    "license_file": null,
+    "credit_text": "\"docent hair wings\" by Fracto, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Includes base human mesh, body and face targets, garment helper shells, joint markers and skin weights (MakeHuman, via MPFB 2) by MakeHuman Community (CC0, https://static.makehumancommunity.org/assets/assetpacks.html); eyes, teeth, tongue and eye textures (MakeHuman system assets) by MakeHuman Community (CC0, https://static.makehumancommunity.org/assets/assetpacks.html); skin photograph textures (MakeHuman system assets) by MakeHuman Community (CC0, https://static.makehumancommunity.org/assets/assetpacks.html); modified by Fracto.",
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Fracto creation using 3 third-party part(s); see provenance.parts. docent_hair_wings: built by skills/character-archetype from game/characters/docents (archetype.json, hairstyles.json). Fracto-made: species proportions, genome and sampling, tunic, capri pants, sash, all hair, cloth and skin-relief textures, colouring, added bones, controls and animation. MakeHuman parts are listed below."
+  },
+  "sources": [
+    {
+      "path": "source/files/docent_hair_wings.glb",
+      "format": "glb",
+      "sha256": "19005f3d2cfbc4271aaea3d382f0c23bb72b17aae8f6c6b347cd10e29413793e",
+      "bytes": 7399268
+    },
+    {
+      "path": "source/files/fracto-provenance.json",
+      "format": "json",
+      "sha256": "b069da5d9910d2a70f009b006f64ca33cf2593f38d153dcd1cf3d8d6cc47ad49",
+      "bytes": 1450
+    },
+    {
+      "path": "source/files/hairstyle.json",
+      "format": "json",
+      "sha256": "22711b08967f41ea196025eb6078f845fd8923616756b38c55c430d09febbcc8",
+      "bytes": 847
+    }
+  ],
+  "working_files": [
+    "source/files/docent_hair_wings.glb"
+  ],
+  "preview": null,
+  "runtime": {
+    "path": "source/files/docent_hair_wings.glb",
+    "format": "glb",
+    "status": "imported-awaiting-review",
+    "files": [
+      "source/files/docent_hair_wings.glb",
+      "source/files/fracto-provenance.json",
+      "source/files/hairstyle.json"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": false,
+    "texture_roles_verified": false
+  },
+  "history": [
+    {
+      "date": "2026-12-24",
+      "action": "import",
+      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "declare-provenance",
+      "description": "Origin mixed, declared by fracto-provenance.json. Missing details are listed by scripts/provenance_report.js and must be resolved before the final game publication."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "update-construction-metadata",
+      "description": "Updated material search and construction metadata."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "move-folder",
+      "description": "Updated the asset's logical folder."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "Replaced docent_hair_wings.glb with a new export (docent_hair_wings.glb): removed stray hand and foot hair left over from the full figure"
+    }
+  ],
+  "provenance": {
+    "origin": "mixed",
+    "declared_by": "fracto-provenance.json",
+    "declared_on": "2026-12-24",
+    "parts": [
+      {
+        "part": "base human mesh, body and face targets, garment helper shells, joint markers and skin weights (MakeHuman, via MPFB 2)",
+        "origin": "third-party",
+        "creator_name": "MakeHuman Community",
+        "creator_profile_url": null,
+        "source_url": "https://static.makehumancommunity.org/assets/assetpacks.html",
+        "license_name": "CC0",
+        "credit_text": null,
+        "notes": null
+      },
+      {
+        "part": "eyes, teeth, tongue and eye textures (MakeHuman system assets)",
+        "origin": "third-party",
+        "creator_name": "MakeHuman Community",
+        "creator_profile_url": null,
+        "source_url": "https://static.makehumancommunity.org/assets/assetpacks.html",
+        "license_name": "CC0",
+        "credit_text": null,
+        "notes": null
+      },
+      {
+        "part": "skin photograph textures (MakeHuman system assets)",
+        "origin": "third-party",
+        "creator_name": "MakeHuman Community",
+        "creator_profile_url": null,
+        "source_url": "https://static.makehumancommunity.org/assets/assetpacks.html",
+        "license_name": "CC0",
+        "credit_text": null,
+        "notes": null
+      },
+      {
+        "part": "everything else named in the notes",
+        "origin": "fracto-original",
+        "creator_name": null,
+        "creator_profile_url": null,
+        "source_url": null,
+        "license_name": null,
+        "credit_text": null,
+        "notes": null
+      }
+    ]
+  },
+  "folder_path": "docents/hairstyles"
+}
