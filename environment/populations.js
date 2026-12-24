@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import express from "express";
 
 const SPECIES = /^[a-z][a-z0-9-]{0,31}$/;
-const INDIVIDUAL = /^[a-z][a-z0-9-]{0,63}$/;
+const INDIVIDUAL = /^[A-Za-z][A-Za-z0-9-]{0,63}$/; // a docent has the code of its room: W5-N2b
 const FILE = /^[A-Za-z][A-Za-z0-9_-]{0,63}\.(json|bin|jpg|png)$/;
 const FOLDERS = ["kit", "movements"];
 export const VERDICTS = ["approved", "revise"];

@@ -12,4 +12,5 @@ Many individuals of one species, assembled in the game from a shared kit (root
 
 Served by `environment/populations.js` under `/environment-catalog/populations`:
 `GET /docent` (population with its edits), `GET /docent/kit/<file>`, `GET /docent/movements/<file>`,
-`PATCH /docent/individuals/<id>` with `{ revision, genes, verdict, note }`. Genes are checked against the kit.
+`PATCH /docent/individuals/<id>` with `{ revision, genes, verdict, note }`. Genes are checked against the kit. A docent's id is
+its room code, `W5-N2b` (root ADR-0030).
