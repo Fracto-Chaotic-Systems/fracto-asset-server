@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { tmpdir } from "node:os";
@@ -76,6 +77,39 @@ test("a second run changes nothing; a changed model is refused before writing", 
   await assert.rejects(
     import_characters(list, built, { directory, ...quiet }),
     /different asset/,
+  );
+  assert.equal((await index()).length, 1);
+});
+
+test("an update replaces model and recipe together and keeps id, folder and history", async (t) => {
+  const { directory, built, put, index } = await fixture(t);
+  await import_characters(list, built, { directory, ...quiet });
+  const read = async () => {
+    const [item] = await index();
+    const file = path.join(directory, item.record);
+    return { folder: path.dirname(file), record: JSON.parse(await readFile(file, "utf8")) };
+  };
+  const before = (await read()).record;
+  await put("one.obj", "v 0 0 0\nv 2 0 0\nv 0 1 0\nf 1 2 3\n");
+  await put("genome.json", '{"ear.scale":1.2}');
+  const [result] = await import_characters(list, built, {
+    directory,
+    update: "smaller ears",
+    ...quiet,
+  });
+  assert.equal(result.updated, true);
+  const { folder, record } = await read();
+  assert.equal(record.id, before.id);
+  assert.equal(record.folder_path, "docents");
+  assert.ok(record.history.length > before.history.length);
+  assert.ok(record.history.some((item) => /smaller ears/.test(item.description)));
+  for (const source of record.sources) {
+    const bytes = await readFile(path.join(folder, source.path));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), source.sha256);
+  }
+  assert.match(
+    await readFile(path.join(folder, "source/files/genome.json"), "utf8"),
+    /1\.2/,
   );
   assert.equal((await index()).length, 1);
 });

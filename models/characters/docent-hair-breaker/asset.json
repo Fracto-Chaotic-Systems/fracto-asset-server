@@ -30,14 +30,14 @@
     {
       "path": "source/files/docent_hair_breaker.glb",
       "format": "glb",
-      "sha256": "573d1962fe1c96953d58a31d268ad43d207a93043d2788f8182e04d6ac4ef5f3",
-      "bytes": 7486688
+      "sha256": "8bead917993811446eb75d9c3714ebe50eba5b690203ecb80fd6bb7e64229e43",
+      "bytes": 7766264
     },
     {
       "path": "source/files/fracto-provenance.json",
       "format": "json",
-      "sha256": "dbcbacb1d221bce58974b133d6a82e3f2b4f3f87c84b9f680f4d73e7a800ea3d",
-      "bytes": 1452
+      "sha256": "54aeb849fc1792e9aef5cacead29cc6c0fcc56d48c67a964d41950ac8196122c",
+      "bytes": 1485
     },
     {
       "path": "source/files/hairstyle.json",
@@ -89,6 +89,11 @@
       "date": "2026-12-24",
       "action": "replace-model",
       "description": "Replaced docent_hair_breaker.glb with a new export (docent_hair_breaker.glb): removed stray hand and foot hair left over from the full figure"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "New version of docent_hair_breaker.glb, fracto-provenance.json, hairstyle.json: rounder cheeks, smaller ears, even skin tone, jointed earlobes, slicked brows and neck hair, more room above the mouth (user notes 2026-12-23)"
     }
   ],
   "provenance": {

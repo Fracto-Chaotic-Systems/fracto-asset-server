@@ -3,7 +3,7 @@
   "id": "docent-world-09",
   "version": "1.0.0",
   "name": "docent world 09",
-  "description": "Docent of torch world 9, first individual (C-0003). 1.30 m tall; hair grows in the cascade style. 97-bone game skeleton, 52 ARKit expressions, 4 hair movements; clips idle, hop, startle, attend. genome.json rebuilds this docent with skills/character-archetype. The world's look is a placeholder.",
+  "description": "Docent of torch world 9, first individual (C-0003). 1.30 m tall; hair grows in the cascade style. 103-bone game skeleton with four-joint earlobes, 52 ARKit expressions, 4 hair movements; clips idle, hop, startle, attend, shy, flirt. genome.json rebuilds this docent with skills/character-archetype. The world's look is a placeholder.",
   "category": "environment",
   "model_category": "character",
   "tags": [
@@ -32,20 +32,20 @@
     {
       "path": "source/files/docent_w09_01.glb",
       "format": "glb",
-      "sha256": "ac750953e7d3731839dce8fd6e864129513c662cb7874aedeca3f067328e5abf",
-      "bytes": 12057812
+      "sha256": "fcfaa43e780f0fbe6c6354b36c3d0dc93f104edafbccbf42bd10070895aad60e",
+      "bytes": 12649668
     },
     {
       "path": "source/files/fracto-provenance.json",
       "format": "json",
-      "sha256": "fd9cdf88cb1e00e667253eba0bc2934497c806f68d4760244266f01d977984c7",
-      "bytes": 1742
+      "sha256": "21c50497af69eae1fcfbd922dc4f34f499d2022a25a19b2047bd1d07c0dac8bf",
+      "bytes": 1761
     },
     {
       "path": "source/files/genome.json",
       "format": "json",
-      "sha256": "67eb06d05a469805d02aa3f66bfd3d70f815f8426412e5877cf72c1ec6168f08",
-      "bytes": 4109
+      "sha256": "fb2e043259eeb8452d5f7f36971e86e81cde73d2a1b7c4dd000dbd6f36149337",
+      "bytes": 4177
     }
   ],
   "working_files": [
@@ -86,6 +86,16 @@
       "date": "2026-12-24",
       "action": "move-folder",
       "description": "Updated the asset's logical folder."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "New version of docent_w09_01.glb, fracto-provenance.json, genome.json: rounder cheeks, smaller ears, even skin tone, jointed earlobes, slicked brows and neck hair, more room above the mouth (user notes 2026-12-23)"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "update-construction-metadata",
+      "description": "Updated material search and construction metadata."
     }
   ],
   "provenance": {

@@ -30,14 +30,14 @@
     {
       "path": "source/files/docent_hair_windward.glb",
       "format": "glb",
-      "sha256": "89ddbf46aad4132c60043299cfc8ecebaa1c3efc736622650acb28cef21faded",
-      "bytes": 7465784
+      "sha256": "572d125102973cf3ac11f41dc80662020203a8ecd6422917d6404727df1b39d5",
+      "bytes": 7753912
     },
     {
       "path": "source/files/fracto-provenance.json",
       "format": "json",
-      "sha256": "cb3094259d5719a6b65a6b6e1837fee4d6a96358a666670648350e62f72d7e25",
-      "bytes": 1453
+      "sha256": "7c157b0526b6cde7c52e3548c64ea0f3341ff5145ff994c314424999fc5e74fd",
+      "bytes": 1486
     },
     {
       "path": "source/files/hairstyle.json",
@@ -89,6 +89,11 @@
       "date": "2026-12-24",
       "action": "replace-model",
       "description": "Replaced docent_hair_windward.glb with a new export (docent_hair_windward.glb): removed stray hand and foot hair left over from the full figure"
+    },
+    {
+      "date": "2026-12-24",
+      "action": "replace-model",
+      "description": "New version of docent_hair_windward.glb, fracto-provenance.json, hairstyle.json: rounder cheeks, smaller ears, even skin tone, jointed earlobes, slicked brows and neck hair, more room above the mouth (user notes 2026-12-23)"
     }
   ],
   "provenance": {

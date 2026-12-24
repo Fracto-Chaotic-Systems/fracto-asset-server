@@ -88,8 +88,8 @@ it in `catalog.json`. It refuses to overwrite a record. List a new item in
 such as hairstyles, to the `character` category from a JSON list of names, source folders, logical
 folders, descriptions and tags. Each source folder holds one model, its `fracto-provenance.json` and
 any recipe files, all kept in `source/files/`. Repeat runs report duplicates and change nothing; a
-changed model under a known name is refused, use `replace_model_file.js <id> <file> ["note"]` for new
-versions. The docents came in this way from the root's `game/characters/docents/library.json`.
+changed model under a known name is refused unless `--update "what changed"` comes first: then model, recipe and
+provenance are replaced together, keeping id, folder and history. The docents came in this way from the root's `game/characters/docents/library.json`.
 
 ## Asset provenance
 
