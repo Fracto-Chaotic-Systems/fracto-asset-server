@@ -22,6 +22,7 @@ import { MAX_MIDI_BYTES } from "@fracto/sdk/music/MidiValidation.js";
 import { require_enabled_user_if_configured } from "@fracto/sdk/utils/ServiceAuthorization.js";
 import { trusted_mutation_origin } from "@fracto/sdk/utils/AuthRequestOrigin.js";
 import { create_environment_asset_registry } from "./registry_client.js";
+import { create_population_router } from "./populations.js";
 
 export function create_environment_catalog_router({
   store = create_environment_catalog({
@@ -37,6 +38,7 @@ export function create_environment_catalog_router({
     create_expression_asset(environment_catalog_directory(), body, {
       read_parent,
     }),
+  populations = create_population_router(),
 } = {}) {
   const router = express.Router();
   const manage = create_model_management(store);
@@ -92,6 +94,7 @@ export function create_environment_catalog_router({
         });
     }
   };
+  router.use("/populations", populations);
   router.get(
     "/",
     respond((req) => store.list(req.query.category)),

@@ -21,3 +21,7 @@ models/**/working/*.json text eol=lf
 
 # Published releases are content-addressed; preserve every byte on checkout.
 components/published/*/*/** -text -diff
+
+# Character kits are compared and cached byte for byte.
+populations/**/*.json text eol=lf
+populations/**/*.bin -text -diff

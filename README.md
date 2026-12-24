@@ -17,6 +17,9 @@ database registry are owned by the data service and accessed through its interna
 API. The canonical library is `models/`, with a configurable external root.
 It contains `ingredients/` (simple forms), `composites/` (combined macro-scale
 objects), and `environments/` (complete play spaces). See `models/README.md`.
+
+Character populations (a shared kit, a genome per individual, reviews) are in
+[populations/](populations/README.md).
 Run `npm run test:environment` for isolated import/catalog and cross-service tests.
 
 Express service for rendering Fracto tile data into JPEG images, embedding metadata, storing local image files, and publishing rendered assets to S3. It listens on port 3003 and depends on the tile and data services and shared SDK.
