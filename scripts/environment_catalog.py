@@ -70,6 +70,8 @@ def main():
             if actual != source['sha256']:
                 raise ValueError(f'Source checksum mismatch: {path}')
         preview = record.get('preview') or {}
+        if not isinstance(preview, dict):  # expressions name theirs
+            preview = {}
         for relative in [record['runtime']['path'], *([preview['path']] if preview.get('path') else []),
                          *record['working_files']]:
             if relative and not local_path(base, relative).is_file():
