@@ -6,6 +6,7 @@
  *   edits.json       what a reviewer changed: genes, a verdict and a note per individual
  *   kit/             the species' shared body, genes and textures (built in Blender)
  *   movements/       one small file per movement, shared by all
+ *   scripts/         movements and other scripts in a row, to be played as one (ADR-0031)
  */
 import { createHash, randomUUID } from "node:crypto";
 import { readFile, rename, writeFile } from "node:fs/promises";
@@ -16,7 +17,7 @@ import express from "express";
 const SPECIES = /^[a-z][a-z0-9-]{0,31}$/;
 const INDIVIDUAL = /^[A-Za-z][A-Za-z0-9-]{0,63}$/; // a docent has the code of its room: W5-N2b
 const FILE = /^[A-Za-z][A-Za-z0-9_-]{0,63}\.(json|bin|jpg|png)$/;
-const FOLDERS = ["kit", "movements"];
+const FOLDERS = ["kit", "movements", "scripts"];
 export const VERDICTS = ["approved", "revise"];
 const MAX_NOTE = 2000;
 const EDITS_SCHEMA = "fracto-population-edits/1";

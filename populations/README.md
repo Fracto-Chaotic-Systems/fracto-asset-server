@@ -9,8 +9,29 @@ Many individuals of one species, assembled in the game from a shared kit (root
 | `edits.json` | Reviews from the app: changed genes, verdict and note per docent. Appears with the first review. | The app's page "docents". Commit it to keep the reviews. |
 | `kit/` | The shared body, what every gene does to it, colour and hair rules, textures, provenance. | `character_kit.py`, in Blender. |
 | `movements/` | One file per movement, shared by all, and `index.json`, their order. | `character_moves.py`, in Blender. |
+| `scripts/` | What to do, one direction after the other, and `index.json`, their order. | By hand. |
 
 Served by `environment/populations.js` under `/environment-catalog/populations`:
-`GET /docent` (population with its edits), `GET /docent/kit/<file>`, `GET /docent/movements/<file>`,
+`GET /docent` (population with its edits), `GET /docent/kit/<file>`, `GET /docent/movements/<file>`, `GET /docent/scripts/<file>`,
 `PATCH /docent/individuals/<id>` with `{ revision, genes, verdict, note }`. Genes are checked against the kit. A docent's id is
 its room code, `W5-N2b` (root ADR-0030).
+
+## Scripts
+
+A script (root [ADR-0031](../../../docs/decisions/0031-scripts-for-characters.md)) is a list of steps, each with exactly one direction:
+
+```json
+{
+  "schema": "fracto-script/1",
+  "name": "intro",
+  "about": "What it is for, for whoever reads it.",
+  "steps": [{ "movement": "drop" }, { "movement": "hop" }, { "movement": "attend" }]
+}
+```
+
+- `{ "movement": "hop" }`: one of `movements/`, from beginning to end.
+- `{ "script": "intro" }`: all steps of another script. A script cannot call itself, directly or through others.
+
+Every step begins where the one before it ended, in place and direction; only a drop comes down on the pedestal again. To add a script, write its
+file and add its name to `index.json`; it then appears on the page "docents". Nothing needs to be built. An unknown direction makes the whole script
+refuse to play.

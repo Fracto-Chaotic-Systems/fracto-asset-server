@@ -86,8 +86,10 @@ test("genes the kit does not have, or cannot be, are refused", async (t) => {
   );
 });
 
-test("only kit and movement files are served", async (t) => {
-  const { store } = await sample(t);
+test("only kit, movement and script files are served", async (t) => {
+  const { store, folder } = await sample(t);
+  await mkdir(path.join(folder, "scripts"));
+  await writeFile(path.join(folder, "scripts", "intro.json"), "{}");
   const app = express();
   app.use("/populations", create_population_router(store));
   const server = app.listen(0, "127.0.0.1");
@@ -99,6 +101,7 @@ test("only kit and movement files are served", async (t) => {
   assert.equal(kit.status, 200);
   assert.equal(kit.headers.get("cache-control"), "private, no-cache");
   assert.equal((await kit.json()).genes.length, 2);
+  assert.equal((await get("docent/scripts/intro.json")).status, 200);
   for (const url of [
     "docent/kit/missing.jpg",
     "docent/other/kit.json",
@@ -106,4 +109,21 @@ test("only kit and movement files are served", async (t) => {
     "nobody",
   ])
     assert.equal((await get(url)).status, 404, url);
+});
+
+test("the docents' scripts name only what is there", async () => {
+  const folder = new URL("../populations/docent/", import.meta.url),
+    read = async (file) =>
+      JSON.parse(await readFile(new URL(file, folder), "utf8"));
+  const { scripts } = await read("scripts/index.json"),
+    { movements } = await read("movements/index.json"),
+    known = { movement: movements, script: scripts };
+  for (const name of scripts) {
+    const { schema, name: own, steps } = await read(`scripts/${name}.json`);
+    assert.deepEqual([schema, own], ["fracto-script/1", name]);
+    for (const step of steps) {
+      const [[kind, what], ...more] = Object.entries(step);
+      assert.ok(!more.length && known[kind]?.includes(what), `${name}: ${kind} ${what}`);
+    }
+  }
 });
