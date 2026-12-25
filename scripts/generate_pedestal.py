@@ -3,17 +3,18 @@
 Writes runtime/pedestal.glb into models/ingredients/torch-room-pedestal/. Pure NumPy +
 Pillow, deterministic, meters, Y up, standing on the ground, centred. One pedestal for
 every torch room and world: 0.50 m across at the base, 0.10 m tall, sides sloping in to a
-white metal landing platform; the sides are wood with a band of brass round the base.
+white metal landing platform; the sides are wood, with a brass nameplate in front.
 
 Parts (node and mesh names), which users of the model may rely on:
 
   wood         the staves of the sloping sides
-  collar       the dark metal edge between the wood and the platform
   platform     the white metal deck; its top is at 0.10 m
+  metal        bare steel: the edge round the deck, and the rings, landing marks and rivets
+               let into it (standing 0.6 mm proud)
   light        a ring let into the deck, dark until something lights it
-  designation  the brass band. Its texture runs round four times (u 0..4, first repeat
-               centred on +Z, the front), so a room code drawn once on a copy of the
-               texture is etched on all four sides. BAND_ASPECT is width : height.
+  designation  the brass nameplate, blank: in front (+Z), half way up the side, PLATE_WIDTH
+               wide. Its ends may be drawn in or out to fit a name; its texture is the
+               whole plate, once, so that a room code can be etched into a copy.
 
     python servers/fracto-asset-server/scripts/generate_pedestal.py
 """
@@ -27,10 +28,12 @@ from PIL import Image
 
 OUT = Path(__file__).resolve().parents[1] / "models" / "ingredients" / "torch-room-pedestal" / "runtime" / "pedestal.glb"
 BASE_R, TOP_R, HEIGHT = 0.25, 0.215, 0.10
-FOOT, BAND, WOOD, RIM = 0.007, 0.055, 0.090, 0.0985  # heights where one part ends and the next begins
-LIGHT = (0.186, 0.195)  # inner and outer radius of the light ring
+WOOD, RIM = 0.090, 0.0985  # heights where the wood ends and the edge of the deck begins
+# radii on the deck, from the outside in: steel edge, light, rivets, steel ring, marks, steel ring
+EDGE, LIGHT, RIVETS, RING, MARKS, EYE = 0.197, (0.181, 0.190), 0.170, (0.146, 0.157), (0.066, 0.136), (0.038, 0.051)
+PROUD = 0.0006
+PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICK, PLATE_CORNER = 0.20, 0.048, 0.0024, 0.007  # along the side, metres
 SEGMENTS, REPEATS = 128, 4
-BAND_ASPECT = 8  # texture 1024 x 128
 
 
 def slope(y):
@@ -64,6 +67,89 @@ class Mesh:
             self.i.append(np.stack([b + k, b + k + 1, b + w + k + 1, b + k, b + w + k + 1, b + w + k], 1).reshape(-1))
         self.count += len(prof) * w
         return self
+
+
+def flat_piece(mesh, outline, height):
+    """A thin flat piece on the deck: a convex outline [(x, z)]."""
+    o = np.array(outline, float)
+    if np.sum(o[:, 0] * np.roll(o[:, 1], -1) - np.roll(o[:, 0], -1) * o[:, 1]) > 0:
+        o = o[::-1]  # so that it faces up
+    n, top = len(o), HEIGHT + height
+    P = np.column_stack([o[:, 0], np.full(n, top), o[:, 1]])
+    mesh.p.append(P), mesh.n.append(np.tile([0.0, 1.0, 0.0], (n, 1))), mesh.uv.append(o * 0)
+    mesh.i.append(np.array([[0, k, k + 1] for k in range(1, n - 1)]).reshape(-1) + mesh.count)
+    mesh.count += n
+    for a, b in zip(range(n), [*range(1, n), 0]):
+        d = o[b] - o[a]
+        side = np.array([-d[1], 0, d[0]]) / np.hypot(*d)
+        q = np.array([[*P[a][[0]], HEIGHT, P[a][2]], [*P[b][[0]], HEIGHT, P[b][2]], P[b], P[a]])
+        if np.dot(side, P[a] - P.mean(0)) < 0:
+            side = -side
+        mesh.p.append(q), mesh.n.append(np.tile(side, (4, 1))), mesh.uv.append(np.zeros((4, 2)))
+        mesh.i.append(np.array([0, 1, 2, 0, 2, 3]) + mesh.count)
+        mesh.count += 4
+
+
+def dome(mesh, x, z, radius, height, around=12):
+    a = np.linspace(0, 2 * np.pi, around, endpoint=False)
+    for k, (r, y, up) in enumerate(((1, 0, 0.25), (0.72, 0.75, 0.7), (0.0, 1, 1))):
+        mesh.p.append(np.column_stack([x + radius * r * np.sin(a), np.full(around, HEIGHT + height * y), z + radius * r * np.cos(a)]))
+        out = np.sqrt(1 - up * up)
+        mesh.n.append(np.column_stack([out * np.sin(a), np.full(around, up), out * np.cos(a)]))
+        mesh.uv.append(np.zeros((around, 2)))
+        if k:
+            b, c, i = mesh.count + (k - 1) * around, mesh.count + k * around, np.arange(around)
+            j = (i + 1) % around
+            mesh.i.append(np.stack([b + i, b + j, c + j, b + i, c + j, c + i], 1).reshape(-1))
+    mesh.count += 3 * around
+
+
+def nameplate():
+    """A plate with rounded corners, bent round the side. u, v run over the whole plate."""
+    mesh, w, h, c = Mesh(), PLATE_WIDTH / 2, PLATE_HEIGHT / 2, PLATE_CORNER
+    lean = np.arctan2(BASE_R - TOP_R, HEIGHT)
+    middle = WOOD / 2
+    xs = np.unique(np.concatenate([np.linspace(-w, -w + c, 9), np.linspace(-w + c, w - c, 41), np.linspace(w - c, w, 9)]))
+    reach = lambda x: h - c + np.sqrt(np.maximum(0, c * c - np.maximum(0, np.abs(x) - (w - c)) ** 2))
+
+    def put(x, s, lift):
+        """x along the side, s up the slope from the middle of the plate, lift off the wood."""
+        y = middle + s * np.cos(lean)
+        r = slope(y) + lift * np.cos(lean)
+        a = x / slope(middle)
+        return np.stack([r * np.sin(a), y + lift * np.sin(lean), r * np.cos(a)], -1), np.stack([np.cos(lean) * np.sin(a), np.full_like(a, np.sin(lean)), np.cos(lean) * np.cos(a)], -1)
+
+    bevel, rows = 0.0009, []
+    for inset, lift in ((0, 0), (0, PLATE_THICK - bevel), (bevel, PLATE_THICK)):
+        k = 1 - inset / w
+        rows.append((xs * k, np.maximum(0, reach(xs) - inset), lift))
+    # the face, then the bevel and the edge above and below it
+    n = len(xs)
+    x, s, lift = rows[2]
+    for q in np.linspace(-1, 1, 9):
+        p, nor = put(x, s * q, np.full(n, lift))
+        mesh.p.append(p), mesh.n.append(nor), mesh.uv.append(np.column_stack([0.5 + x / (2 * w), 0.5 - s * q / (2 * h)]))
+    i = np.arange(n - 1)
+    for q in range(8):
+        b = mesh.count + q * n
+        mesh.i.append(np.stack([b + i, b + i + 1, b + n + i + 1, b + i, b + n + i + 1, b + n + i], 1).reshape(-1))
+    mesh.count += 9 * n
+    for up in (1, -1):
+        for (x0, s0, l0), (x1, s1, l1) in zip(rows, rows[1:]):
+            a, na = put(x0, up * s0, np.full(n, l0))
+            b, _ = put(x1, up * s1, np.full(n, l1))
+            t = np.gradient(a, axis=0)
+            nor = np.cross(t, b - a) * up
+            nor /= np.linalg.norm(nor, axis=1, keepdims=True) + 1e-12
+            uv = lambda x, s: np.column_stack([0.5 + x / (2 * w), 0.5 - up * s / (2 * h)])
+            mesh.p += [a, b]
+            mesh.n += [nor, nor]
+            mesh.uv += [uv(x0, s0), uv(x1, s1)]
+            k = mesh.count
+            tri = np.stack([k + i, k + i + 1, k + n + i + 1, k + i, k + n + i + 1, k + n + i], 1)
+            mesh.i.append((tri if up > 0 else tri[:, ::-1]).reshape(-1))
+            mesh.count += 2 * n
+    return mesh
 
 
 def noise(rng, h, w, fy, fx, octaves=4):
@@ -112,20 +198,13 @@ def wood_textures():
 
 
 def brass_textures():
-    """Brushed brass with a fine line near either edge; room between them for a room code."""
+    """The whole nameplate: brushed brass with a fine line inside its edge."""
     rng = np.random.default_rng(7)
-    h, w = 128, 1024
-    brush = np.cumsum(rng.normal(size=(h, 1)), 0) * 0.004 + rng.normal(size=(h, 1)) * 0.02
+    h, w = 128, 512
+    brush = np.cumsum(rng.normal(size=(h, 1)), 0) * 0.003 + rng.normal(size=(h, 1)) * 0.02
     streak = rng.normal(size=(h, w // 64)).repeat(64, 1) * 0.012
-    tone = 1 + brush + streak + 0.05 * noise(rng, h, w, 1, 3, 3)
-    colour = np.array([0.83, 0.62, 0.27])[None, None] * tone[..., None]
-    height = np.ones((h, w))
-    for y in (9, 118):
-        colour[y - 1:y + 2] *= np.array([0.72, 0.42, 0.72])[:, None, None]
-        height[y] = 0.4
-    y = np.arange(h)
-    rim = np.clip(np.minimum(y, h - 1 - y) / 4, 0.55, 1)[:, None, None]
-    return colour * rim, normal_map(height, 1.6)
+    colour = np.array([0.80, 0.59, 0.25])[None, None] * (1 + brush + streak + 0.04 * noise(rng, h, w, 1, 2, 3))[..., None]
+    return colour, normal_map(1 + 0.2 * brush + 0 * streak, 1.0)
 
 
 def platform_textures():
@@ -138,36 +217,23 @@ def platform_textures():
     lines = rng.normal(size=4096)
     lines = (lines + np.roll(lines, 1) + np.roll(lines, 2)) / 3
     ring = lines[np.clip((r / BASE_R * 2600).astype(int), 0, 4095)]
-    colour = np.array([0.86, 0.87, 0.88])[None, None] * (1 + 0.018 * ring + 0.012 * noise(rng, s, s, 2, 2, 2))[..., None]
+    colour = np.array([0.88, 0.885, 0.89])[None, None] * (1 + 0.012 * ring + 0.01 * noise(rng, s, s, 2, 2, 2))[..., None]
     height = np.ones((s, s)) + 0.03 * ring
     px = 2 * BASE_R / s
 
-    def cut(distance, width, depth=1.0, shade=0.55):
+    def cut(distance, width, shade):
+        """A joint between plates, or the dark gap round an inlay."""
         nonlocal colour, height
         m = np.clip(1.5 - np.abs(distance) / (width / 2), 0, 1)
         colour = colour * (1 - m[..., None] * (1 - shade))
-        height = height - depth * m
+        height = height - m
 
-    cut(r - 0.072, 2.4 * px)
-    cut(r - 0.176, 2.4 * px)
-    between = np.where((r > 0.072) & (r < 0.176), 0, 1.0)
-    for k in range(8):
-        off = np.abs((a - (k + 0.5) * np.pi / 4 + np.pi) % (2 * np.pi) - np.pi)
-        cut(np.where(off < 0.5, r * np.sin(off), 1) + between, 2.2 * px)
-    for k in range(16):  # rivets
-        b = (k + 0.5) * np.pi / 8
-        d = np.hypot(x - 0.2045 * np.sin(b), z - 0.2045 * np.cos(b))
-        m = np.clip(1.5 - d / 0.0022, 0, 1)
-        colour *= 1 - 0.28 * m[..., None]
-        height += 1.2 * np.clip(1 - (d / 0.003) ** 2, 0, 1)
-    for k in range(4):  # landing marks: a bar at each quarter, pointing at the middle
-        b = k * np.pi / 2
-        along, side = x * np.sin(b) + z * np.cos(b), x * np.cos(b) - z * np.sin(b)
-        m = (along > 0.092) & (along < 0.158) & (np.abs(side) < 0.0045)
-        tip = (along > 0.076) & (along <= 0.092) & (np.abs(side) < (along - 0.076) * 0.75)
-        colour[m | tip] *= 0.42
-    m = np.abs(r - 0.036) < 0.0028
-    colour[m] *= 0.42
+    for edge in (*RING, *EYE, *LIGHT, EDGE):  # the inlays sit in fine dark gaps
+        cut(r - edge, 3.2 * px, 0.3)
+    between = np.where((r > EYE[1]) & (r < RING[0]), 0, 1.0)
+    for k in range(4):
+        off = np.abs((a - (k + 0.5) * np.pi / 2 + np.pi) % (2 * np.pi) - np.pi)
+        cut(np.where(off < 0.5, r * np.sin(off), 1) + between, 2.4 * px, 0.45)
     return colour, normal_map(height, 1.5)
 
 
@@ -214,17 +280,31 @@ def write_glb(parts, materials, images, path, extras):
 
 
 def main():
-    step = lambda y0, y1, out=0.0, n=2: [(slope(y) + out, y, 1 - t) for t, y in ((k / (n - 1), y0 + (y1 - y0) * k / (n - 1)) for k in range(n))]
-    # the wood shows below the band as a narrow foot and above it as the staves
-    wood = Mesh().lathe(step(0, FOOT), REPEATS).lathe(step(BAND, WOOD), REPEATS)
-    band = Mesh().lathe(step(FOOT, BAND, 0.0016), REPEATS)
-    trim = Mesh()
-    for y0, y1, lift in ((FOOT, FOOT, 0), (BAND, BAND, 0)):  # the band stands a little proud: close its edges
-        r = slope(y0)
-        trim.lathe([(r, y0, 0), (r + 0.0016, y0, 0)] if y0 == FOOT else [(r + 0.0016, y0, 0), (r, y0, 0)])
-    trim.lathe([(slope(WOOD), WOOD, 0), (slope(WOOD) + 0.0012, WOOD + 0.001, 0), (slope(RIM) + 0.0012, RIM - 0.0012, 0), (TOP_R - 0.001, HEIGHT, 0), (TOP_R - 0.006, HEIGHT, 0)])
-    deck = Mesh().lathe([(TOP_R - 0.006, HEIGHT, 0), (LIGHT[1], HEIGHT, 0)], flat=True).lathe([(LIGHT[0], HEIGHT, 0), (0.09, HEIGHT, 0), (0.0, HEIGHT, 0)], flat=True)
+    wood = Mesh().lathe([(slope(y), y, 1 - y / WOOD) for y in np.linspace(0, WOOD, 3)], REPEATS)
+    up = HEIGHT + PROUD
+    deck = Mesh()
+    for outer, inner in ((EDGE, LIGHT[1]), (LIGHT[0], RING[1]), (RING[0], EYE[1]), (EYE[0], 0.0)):
+        deck.lathe([(outer, HEIGHT, 0), (inner, HEIGHT, 0)], flat=True)
     light = Mesh().lathe([(LIGHT[1], HEIGHT, 0), (LIGHT[0], HEIGHT, 1)])
+    metal = Mesh()
+    lip = 0.0014  # the steel edge: up from the wood, rounded over, and in to the deck
+    for part in ([(slope(WOOD), WOOD, 0), (slope(WOOD) + lip, WOOD, 0)], [(slope(WOOD) + lip, WOOD, 0), (slope(RIM) + lip, RIM - 0.0014, 0)],
+                 [(slope(RIM) + lip, RIM - 0.0014, 0), (slope(RIM) + lip - 0.0008, up - 0.0006, 0), (slope(RIM) - 0.0014, up, 0)],
+                 [(slope(RIM) - 0.0014, up, 0), (EDGE, up, 0)], [(EDGE, up, 0), (EDGE, HEIGHT, 0)]):
+        metal.lathe(part)
+    for inner, outer in (RING, EYE):
+        for part in ([(outer, HEIGHT, 0), (outer, up, 0)], [(outer, up, 0), (inner, up, 0)], [(inner, up, 0), (inner, HEIGHT, 0)]):
+            metal.lathe(part)
+    for k in range(4):  # landing marks: a bar at each quarter with an arrowhead toward the middle
+        b = k * np.pi / 2
+        turn = lambda along, side: (along * np.sin(b) + side * np.cos(b), along * np.cos(b) - side * np.sin(b))
+        inner, outer = MARKS
+        neck = inner + 0.022
+        flat_piece(metal, [turn(*p) for p in ((neck, -0.0065), (neck, 0.0065), (outer, 0.0065), (outer, -0.0065))], PROUD)
+        flat_piece(metal, [turn(*p) for p in ((inner, 0), (neck, 0.0165), (neck, -0.0165))], PROUD)
+    for k in range(16):
+        b = (k + 0.5) * np.pi / 8
+        dome(metal, RIVETS * np.sin(b), RIVETS * np.cos(b), 0.0042, 0.0016)
     names, images = ["wood", "wood_normal", "brass", "brass_normal", "platform", "platform_normal"], []
     for name, image in zip(names, (*wood_textures(), *brass_textures(), *platform_textures())):
         images.append((name, jpeg(image)))
@@ -232,13 +312,13 @@ def main():
                                                         "normalTexture": {"index": k + 1, "scale": strength}}
     materials = [
         textured("wood", 0, 0.0, 0.5, 0.7),
-        textured("brass", 2, 0.7, 0.34, 0.6),
-        textured("white metal", 4, 0.35, 0.33, 0.6),
-        {"name": "dark metal", "pbrMetallicRoughness": {"baseColorFactor": [0.12, 0.115, 0.11, 1], "metallicFactor": 0.6, "roughnessFactor": 0.4}},
+        textured("brass", 2, 0.7, 0.34, 0.4),
+        textured("white metal", 4, 0.12, 0.42, 0.6),
+        {"name": "steel", "pbrMetallicRoughness": {"baseColorFactor": [0.115, 0.125, 0.14, 1], "metallicFactor": 0.95, "roughnessFactor": 0.27}},
         {"name": "light", "pbrMetallicRoughness": {"baseColorFactor": [0.62, 0.66, 0.68, 1], "metallicFactor": 0.0, "roughnessFactor": 0.25}, "emissiveFactor": [0, 0, 0]},
     ]
-    write_glb({"wood": (wood, 0), "designation": (band, 1), "platform": (deck, 2), "collar": (trim, 3), "light": (light, 4)}, materials, images, OUT,
-              {"diameter_m": 2 * BASE_R, "platform_diameter_m": 2 * TOP_R, "height_m": HEIGHT, "designation": {"repeats": REPEATS, "aspect": BAND_ASPECT}})
+    write_glb({"wood": (wood, 0), "designation": (nameplate(), 1), "platform": (deck, 2), "metal": (metal, 3), "light": (light, 4)}, materials, images, OUT,
+              {"diameter_m": 2 * BASE_R, "platform_diameter_m": 2 * TOP_R, "height_m": HEIGHT, "nameplate_m": [PLATE_WIDTH, PLATE_HEIGHT]})
     print("wrote", OUT, OUT.stat().st_size, "bytes")
 
 

@@ -8,9 +8,10 @@ script and run it again instead of editing the GLB.
 
 | Part | What it is |
 | --- | --- |
-| `wood`, `collar` | The sides, and the dark metal edge round the deck. |
+| `wood` | The sides. |
+| `metal` | Bare steel: the edge round the deck, two rings, four landing marks and rivets, let into the deck and 0.6 mm proud. |
 | `platform` | The deck. Its top is at 0.10 m. |
 | `light` | A ring in the deck, unlit. It takes the torch's colour while a docent arrives. |
-| `designation` | The brass band, blank. Its texture (1024 x 128) runs round four times, the first centred on the front; draw a room code on a copy of it. |
+| `designation` | The brass nameplate, blank, in front (+Z), half way up the side: 200 x 48 mm. Its texture is the whole plate, once. Draw a room code on a copy and draw the ends in to fit it. |
 
 The UI does both in `servers/fracto-ui/src/pages/games/pedestal/`.

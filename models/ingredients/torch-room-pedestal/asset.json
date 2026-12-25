@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "id": "torch-room-pedestal",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Torch room pedestal",
-  "description": "The pedestal every docent lands and stands on: a raised disk 0.50 m across at the base and 0.10 m tall, with sloping wooden sides and a white metal landing deck. One model for every torch room and world. The brass band round the base (part \"designation\") is blank here; where the pedestal is used, the room code, such as W5-N2b, is etched into it. The ring in the deck (part \"light\") lights up in the torch's colour while a docent drops into position.",
+  "description": "The pedestal every docent lands and stands on: a raised disk 0.50 m across at the base and 0.10 m tall, with sloping wooden sides and a white landing deck inlaid with bare steel. One model for every torch room and world. The brass nameplate in front (part \"designation\") is blank here; where the pedestal is used, the room code, such as W5-N2b, is etched into it and the plate is drawn in to fit. The ring in the deck (part \"light\") lights up in the torch's colour while a docent drops into position.",
   "category": "environment",
   "model_category": "material",
   "tags": [
@@ -51,6 +51,11 @@
       "date": "2026-12-24",
       "action": "generate",
       "description": "Generated geometry and textures (wood, brass, white metal) with generate_pedestal.py, to the user's description."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "generate",
+      "description": "A nameplate in front instead of a band all round; steel edge, rings, landing marks and rivets on the deck (user)."
     }
   ],
   "construction": {
