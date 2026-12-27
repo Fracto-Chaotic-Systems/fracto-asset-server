@@ -159,23 +159,49 @@ test("every movement listed is there, and the eyes go every way", async () => {
   assert.deepEqual([near[0], near[40], near.at(-1)], [0, 1, 0]);
   // a roll goes up and round by one side only
   const { path } = await eyes("eye_roll");
-  const roll = path.slice(0, 54);
+  const roll = path.slice(0, 48);
   assert.ok(roll.every(([left, up]) => left <= 0 && up >= 0));
-  assert.deepEqual(roll.at(-1), [0, 0]);
-  // then the head shakes: to and fro, ever less, and the eyes stay on what is ahead
-  const sides = path.slice(54).map(([left]) => -left),
-    peaks = sides.filter(
-      (x, i) =>
-        Math.abs(x) > 0.5 &&
-        Math.abs(x) > Math.abs(sides[i - 1] ?? 0) &&
-        Math.abs(x) >= Math.abs(sides[i + 1] ?? 0),
+  assert.deepEqual(path.at(-1), [0, 0]);
+});
+
+test("as its eyes shut after the roll, the head shakes, small and quick", async () => {
+  const { turns, values, fps } = JSON.parse(
+      await readFile(
+        new URL(
+          "../populations/docent/movements/eye_roll.json",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    ),
+    numbers = (text) => {
+      const data = Buffer.from(text, "base64");
+      return Array.from({ length: data.length / 2 }, (_, i) =>
+        data.readInt16LE(i * 2),
+      );
+    },
+    shut = numbers(values.eyeBlinkLeft).findIndex((x) => x > 9000),
+    // the joints of neck and head turn about their own length, which is y
+    turned = ["neck_01", "head"].map((name) => {
+      const list = numbers(turns[name]);
+      return Array.from(
+        { length: list.length / 4 },
+        (_, f) =>
+          (2 * Math.asin(list[f * 4 + 1] / 32767) * 180) / Math.PI,
+      );
+    }),
+    sides = turned[0].map((x, f) => x + turned[1][f]),
+    first = sides.findIndex((x) => Math.abs(x) > 0.2),
+    crossings = sides.flatMap((x, f) =>
+      x * (sides[f + 1] ?? 0) < 0 || (f > first && x === 0 && sides[f - 1])
+        ? [f]
+        : [],
     );
-  assert.ok(peaks.length >= 4 && peaks.length <= 6, `${peaks}`);
-  peaks.slice(1).forEach((x, i) => {
-    assert.ok(x * peaks[i] < 0 && Math.abs(x) < Math.abs(peaks[i]) + 0.1);
-  });
-  assert.ok(Math.abs(peaks[0]) < 10, "slightly");
-  assert.equal(Math.abs(sides.at(-1)), 0);
+  assert.ok(first >= shut && first <= shut + 4, `${first} after ${shut}`);
+  assert.ok(Math.max(...sides.map(Math.abs)) < 4, "small");
+  assert.ok(crossings.length >= 6);
+  assert.ok((crossings[5] - crossings[0]) / 5 < fps * 0.15, "quick");
+  assert.ok(Math.abs(sides.at(-1)) < 0.01);
 });
 
 test("flirting comes with quick blinks, two or three in a row", async () => {
