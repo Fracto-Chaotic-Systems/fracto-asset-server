@@ -132,7 +132,13 @@ test("every movement listed is there, and the eyes go every way", async () => {
   const folder = new URL("../populations/docent/movements/", import.meta.url),
     read = async (file) =>
       JSON.parse(await readFile(new URL(file, folder), "utf8"));
-  const { movements } = await read("index.json");
+  const { movements, groups } = await read("index.json");
+  // sorted for the page: each in one group
+  assert.deepEqual(
+    groups.flatMap((group) => group.movements).sort(),
+    [...movements].sort(),
+  );
+  assert.ok(groups.some(({ title }) => title === "Eyes"));
   for (const name of movements) assert.equal((await read(`${name}.json`)).name, name);
   // where the thing is that both eyes look at: degrees to the docent's left and up
   const eyes = async (name) =>
