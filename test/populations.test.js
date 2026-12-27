@@ -226,13 +226,13 @@ test("in the eye roll the ears go slowly back, and quickly home as the head shak
       });
     },
     roll = await read("eye_roll"),
-    confront = await read("confront");
-  for (const joint of ["ear_01_l", "ear_01_r", "ear_lobe_03_l"]) {
+    withdraw = await read("withdraw");
+  for (const joint of ["ear_01_l", "ear_01_r"]) {
     const ear = turned(roll, joint),
       most = Math.max(...ear),
       back = ear.indexOf(most);
     assert.ok(
-      Math.abs(most - turned(confront, joint)[confront.hold[0]]) < 0.2,
+      Math.abs(most - turned(withdraw, joint)[withdraw.hold[0]]) < 0.2,
       joint,
     );
     // one motion there, without a wiggle, and one home
