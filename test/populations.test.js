@@ -156,3 +156,22 @@ test("every movement listed is there, and the eyes go every way", async () => {
   assert.ok(path.every(([left, up]) => left <= 0 && up >= 0));
   assert.deepEqual(path.at(-1), [0, 0]);
 });
+
+test("a docent looks where it hops, until it has landed", async () => {
+  const hop = JSON.parse(
+      await readFile(
+        new URL("../populations/docent/movements/hop.json", import.meta.url),
+        "utf8",
+      ),
+    ),
+    { point, bow, much } = hop.rules.find(({ rule }) => rule === "look_at"),
+    root = Buffer.from(hop.places.Root.data, "base64"),
+    end = [0, 1, 2].map(
+      (c) => root.readInt16LE(root.length - 6 + c * 2) * hop.places.Root.scale,
+    );
+  // as far as the movement takes it (that is kept in the root's own axes, so only the length)
+  assert.ok(Math.abs(Math.hypot(...point) - Math.hypot(...end)) < 0.005);
+  assert.ok(bow > 10 && bow < 35);
+  assert.equal(much.length, hop.frames);
+  assert.deepEqual([much[0], much[10], much[30], much.at(-1)], [0, 1, 1, 0]);
+});
