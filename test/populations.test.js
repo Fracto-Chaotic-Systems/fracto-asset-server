@@ -206,6 +206,47 @@ test("as its eyes shut after the roll, the head shakes, small and quick", async 
   assert.ok(Math.abs(sides.at(-1)) < 0.01);
 });
 
+test("in the eye roll the ears go slowly back, and quickly home as the head shakes", async () => {
+  const read = async (name) =>
+      JSON.parse(
+        await readFile(
+          new URL(
+            `../populations/docent/movements/${name}.json`,
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      ),
+    // how far a joint has turned, in degrees, frame by frame
+    turned = ({ turns }, joint) => {
+      const data = Buffer.from(turns[joint], "base64");
+      return Array.from({ length: data.length / 8 }, (_, f) => {
+        const [x, y, z] = [0, 2, 4].map((k) => data.readInt16LE(f * 8 + k));
+        return (2 * Math.asin(Math.hypot(x, y, z) / 32767) * 180) / Math.PI;
+      });
+    },
+    roll = await read("eye_roll"),
+    confront = await read("confront");
+  for (const joint of ["ear_01_l", "ear_01_r", "ear_lobe_03_l"]) {
+    const ear = turned(roll, joint),
+      most = Math.max(...ear),
+      back = ear.indexOf(most);
+    assert.ok(
+      Math.abs(most - turned(confront, joint)[confront.hold[0]]) < 0.2,
+      joint,
+    );
+    // one motion there, without a wiggle, and one home
+    ear.forEach((x, f) => {
+      if (f && f <= back) assert.ok(x >= ear[f - 1] - 0.02, `${joint} ${f}`);
+      if (f > back) assert.ok(x <= ear[f - 1] + 0.02, `${joint} ${f}`);
+    });
+    const home = ear.findIndex((x, f) => f > back && x < 0.1),
+      begins = ear.findIndex((x) => x > 0.1);
+    assert.ok(home - back < (back - begins) / 3, "quickly");
+    assert.equal(Math.round(ear.at(-1)), 0);
+  }
+});
+
 test("flirting comes with quick blinks, two or three in a row", async () => {
   const { values, fps } = JSON.parse(
       await readFile(
