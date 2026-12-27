@@ -134,23 +134,25 @@ test("every movement listed is there, and the eyes go every way", async () => {
       JSON.parse(await readFile(new URL(file, folder), "utf8"));
   const { movements } = await read("index.json");
   for (const name of movements) assert.equal((await read(`${name}.json`)).name, name);
-  // in the middle of a glance: about x (up) and z (the docent's left), as a turn has it
-  const eye = async (name, side) => {
-    const { turns, frames } = await read(`${name}.json`),
-      bytes = Buffer.from(turns[side], "base64");
-    assert.equal(bytes.length, frames * 8);
-    return [0, 1, 2].map((k) => bytes.readInt16LE((40 * 4 + k) * 2) / 32767);
-  };
-  for (const side of ["eye_l", "eye_r"])
-    for (const [name, axis, sign] of [
-      ["look_left", 2, 1],
-      ["look_right", 2, -1],
-      ["look_up", 0, 1],
-      ["look_down", 0, -1],
-    ]) {
-      const turn = await eye(name, side);
-      assert.ok(turn[axis] * sign > 0.1, `${name} ${side}`);
-      assert.ok(Math.abs(turn[2 - axis]) < 1e-3 && Math.abs(turn[1]) < 1e-3);
-    }
-  assert.ok(movements.includes("eye_roll"));
+  // where the thing is that both eyes look at: degrees to the docent's left and up
+  const eyes = async (name) =>
+    (await read(`${name}.json`)).rules.find(({ rule }) => rule === "eyes_on");
+  for (const [name, axis, sign] of [
+    ["look_left", 0, 1],
+    ["look_right", 0, -1],
+    ["look_up", 1, 1],
+    ["look_down", 1, -1],
+  ]) {
+    const { path, distance } = await eyes(name);
+    assert.equal(distance, 5);
+    assert.ok(path[40][axis] * sign > 10, name);
+    assert.equal(path[40][1 - axis], 0);
+    assert.deepEqual([path[0], path.at(-1)], [[0, 0], [0, 0]]);
+  }
+  const { near } = await eyes("cross_eyed");
+  assert.deepEqual([near[0], near[40], near.at(-1)], [0, 1, 0]);
+  // a roll goes up and round by one side only
+  const { path } = await eyes("eye_roll");
+  assert.ok(path.every(([left, up]) => left <= 0 && up >= 0));
+  assert.deepEqual(path.at(-1), [0, 0]);
 });
