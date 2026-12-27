@@ -163,6 +163,33 @@ test("every movement listed is there, and the eyes go every way", async () => {
   assert.deepEqual(path.at(-1), [0, 0]);
 });
 
+test("flirting comes with quick blinks, two or three in a row", async () => {
+  const { values, fps } = JSON.parse(
+      await readFile(
+        new URL("../populations/docent/movements/flirt.json", import.meta.url),
+        "utf8",
+      ),
+    ),
+    data = Buffer.from(values.eyeBlinkLeft, "base64"),
+    shut = Array.from(
+      { length: data.length / 2 },
+      (_, f) => data.readInt16LE(f * 2) / 10000,
+    );
+  assert.equal(values.eyeBlinkLeft, values.eyeBlinkRight);
+  assert.deepEqual([shut[0], shut.at(-1)], [0, 0]);
+  const blinks = shut.flatMap((x, f) => (x > 0.9 ? [f] : [])),
+    groups = [];
+  blinks.forEach((f, i) => {
+    if (i && f - blinks[i - 1] < fps * 0.3) {
+      groups.at(-1).push(f);
+      // the eyes open in between
+      assert.ok(Math.min(...shut.slice(blinks[i - 1], f)) < 0.3);
+    } else groups.push([f]);
+  });
+  assert.ok(groups.length >= 3);
+  assert.ok(groups.every(({ length }) => length === 2 || length === 3));
+});
+
 test("a docent looks where it hops, until it has landed", async () => {
   const hop = JSON.parse(
       await readFile(
