@@ -190,6 +190,31 @@ test("flirting comes with quick blinks, two or three in a row", async () => {
   assert.ok(groups.every(({ length }) => length === 2 || length === 3));
 });
 
+test("in delight the eyes blink slowly, and stay half closed in between", async () => {
+  const { values, fps } = JSON.parse(
+      await readFile(
+        new URL("../populations/docent/movements/delight.json", import.meta.url),
+        "utf8",
+      ),
+    ),
+    data = Buffer.from(values.eyeBlinkLeft, "base64"),
+    lids = Array.from(
+      { length: data.length / 2 },
+      (_, f) => data.readInt16LE(f * 2) / 10000,
+    );
+  assert.equal(values.eyeBlinkLeft, values.eyeBlinkRight);
+  assert.deepEqual([lids[0], lids.at(-1)], [0, 0]);
+  const shut = lids.flatMap((x, f) =>
+      x > 0.9 && !(lids[f - 1] > 0.9) ? [f] : [],
+    );
+  assert.ok(shut.length >= 3);
+  shut.slice(1).forEach((f, i) => {
+    assert.ok(f - shut[i] > fps * 0.6, "not a flutter");
+    const least = Math.min(...lids.slice(shut[i], f));
+    assert.ok(least > 0.2 && least < 0.6, `${least}`);
+  });
+});
+
 test("a docent looks where it hops, until it has landed", async () => {
   const hop = JSON.parse(
       await readFile(
