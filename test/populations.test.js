@@ -127,3 +127,30 @@ test("the docents' scripts name only what is there", async () => {
     }
   }
 });
+
+test("every movement listed is there, and the eyes go every way", async () => {
+  const folder = new URL("../populations/docent/movements/", import.meta.url),
+    read = async (file) =>
+      JSON.parse(await readFile(new URL(file, folder), "utf8"));
+  const { movements } = await read("index.json");
+  for (const name of movements) assert.equal((await read(`${name}.json`)).name, name);
+  // in the middle of a glance: about x (up) and z (the docent's left), as a turn has it
+  const eye = async (name, side) => {
+    const { turns, frames } = await read(`${name}.json`),
+      bytes = Buffer.from(turns[side], "base64");
+    assert.equal(bytes.length, frames * 8);
+    return [0, 1, 2].map((k) => bytes.readInt16LE((40 * 4 + k) * 2) / 32767);
+  };
+  for (const side of ["eye_l", "eye_r"])
+    for (const [name, axis, sign] of [
+      ["look_left", 2, 1],
+      ["look_right", 2, -1],
+      ["look_up", 0, 1],
+      ["look_down", 0, -1],
+    ]) {
+      const turn = await eye(name, side);
+      assert.ok(turn[axis] * sign > 0.1, `${name} ${side}`);
+      assert.ok(Math.abs(turn[2 - axis]) < 1e-3 && Math.abs(turn[1]) < 1e-3);
+    }
+  assert.ok(movements.includes("eye_roll"));
+});

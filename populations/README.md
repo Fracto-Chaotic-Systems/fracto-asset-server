@@ -8,7 +8,7 @@ Many individuals of one species, assembled in the game from a shared kit (root
 | `population.json` | Who there is: one genome for every emblem of the world layouts, and `rank`, the docent's place among those of the same number (`place.number`) from youngest (1) to oldest; age follows it (root ADR-0033). | `skills/character-archetype/scripts/population.py` (root repository). Do not edit by hand. |
 | `edits.json` | Reviews from the app: changed genes, verdict and note per docent. Appears with the first review. | The app's page "docents". Commit it to keep the reviews. |
 | `kit/` | The shared body, what every gene does to it, colour and hair rules, textures, provenance. | `character_kit.py`, in Blender. |
-| `movements/` | One file per movement, shared by all, and `index.json`, their order. | `character_moves.py`, in Blender. |
+| `movements/` | One file per movement, shared by all, and `index.json`, their order. | `character_moves.py`, in Blender; the eyes alone (`look_...`, `eye_roll`, for tests) by `gaze.py`, without it. |
 | `scripts/` | What to do, one direction after the other, and `index.json`, their order. | By hand. |
 
 Served by `environment/populations.js` under `/environment-catalog/populations`:
