@@ -199,8 +199,10 @@ test("as its eyes shut after the roll, the head shakes, small and quick", async 
     );
   assert.ok(first >= shut && first <= shut + 4, `${first} after ${shut}`);
   assert.ok(Math.max(...sides.map(Math.abs)) < 4, "small");
-  assert.ok(crossings.length >= 6);
-  assert.ok((crossings[5] - crossings[0]) / 5 < fps * 0.15, "quick");
+  assert.ok(crossings.length >= 4 && crossings.length <= 6);
+  assert.ok((crossings[3] - crossings[0]) / 3 < fps * 0.15, "quick");
+  const most = (list) => Math.max(...list.map(Math.abs));
+  assert.ok(most(sides.slice(first + 12)) < most(sides) / 4, "dies away");
   assert.ok(Math.abs(sides.at(-1)) < 0.01);
 });
 
