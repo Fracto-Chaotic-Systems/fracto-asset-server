@@ -215,6 +215,35 @@ test("in delight the eyes blink slowly, and stay half closed in between", async 
   });
 });
 
+test("the drop is in delight, and blinks as delight does", async () => {
+  const lids_of = async (name) => {
+    const { values } = JSON.parse(
+        await readFile(
+          new URL(
+            `../populations/docent/movements/${name}.json`,
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      ),
+      data = Buffer.from(values.eyeBlinkLeft, "base64");
+    assert.equal(values.eyeBlinkLeft, values.eyeBlinkRight);
+    return Array.from(
+      { length: data.length / 2 },
+      (_, f) => data.readInt16LE(f * 2) / 10000,
+    );
+  };
+  const drop = await lids_of("drop"),
+    delight = await lids_of("delight"),
+    first = (lids) => lids.findIndex((x) => x > 0.9),
+    ahead = first(delight) - first(drop);
+  // the same lids, until the delight of the drop begins to fade
+  for (let f = 16; f < 48; f++)
+    assert.ok(Math.abs(drop[f] - delight[f + ahead]) < 0.001, `frame ${f}`);
+  assert.equal(drop[0], drop[16]); // under way from the beginning
+  assert.equal(drop.at(-1), 0);
+});
+
 test("a docent looks where it hops, until it has landed", async () => {
   const hop = JSON.parse(
       await readFile(

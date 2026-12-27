@@ -11,6 +11,9 @@ Many individuals of one species, assembled in the game from a shared kit (root
 | `movements/` | One file per movement, shared by all, and `index.json`: their order, and in `groups` how the page "docents" sorts them (by hand; a movement in no group is shown as "not sorted yet"). Scripts can have `groups` too. | `character_moves.py`, in Blender; the eyes alone (`look_...`, `cross_eyed`, `eye_roll`) by `gaze.py`, without it. |
 | `scripts/` | What to do, one direction after the other, and `index.json`, their order. | By hand. |
 
+A movement can have another one in it, at the same time, without being a script: `hop` looks down at the carpet, `drop` is in delight. What the
+two share has one definition (`gaze.py`: `WITHIN`, `look_at`; `gestures.json` for face, ears and hair), so that a change to delight reaches the drop too.
+
 Served by `environment/populations.js` under `/environment-catalog/populations`:
 `GET /docent` (population with its edits), `GET /docent/kit/<file>`, `GET /docent/movements/<file>`, `GET /docent/scripts/<file>`,
 `PATCH /docent/individuals/<id>` with `{ revision, genes, verdict, note }`. Genes are checked against the kit. A docent's id is
