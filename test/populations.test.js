@@ -159,8 +159,23 @@ test("every movement listed is there, and the eyes go every way", async () => {
   assert.deepEqual([near[0], near[40], near.at(-1)], [0, 1, 0]);
   // a roll goes up and round by one side only
   const { path } = await eyes("eye_roll");
-  assert.ok(path.every(([left, up]) => left <= 0 && up >= 0));
-  assert.deepEqual(path.at(-1), [0, 0]);
+  const roll = path.slice(0, 54);
+  assert.ok(roll.every(([left, up]) => left <= 0 && up >= 0));
+  assert.deepEqual(roll.at(-1), [0, 0]);
+  // then the head shakes: to and fro, ever less, and the eyes stay on what is ahead
+  const sides = path.slice(54).map(([left]) => -left),
+    peaks = sides.filter(
+      (x, i) =>
+        Math.abs(x) > 0.5 &&
+        Math.abs(x) > Math.abs(sides[i - 1] ?? 0) &&
+        Math.abs(x) >= Math.abs(sides[i + 1] ?? 0),
+    );
+  assert.ok(peaks.length >= 4 && peaks.length <= 6, `${peaks}`);
+  peaks.slice(1).forEach((x, i) => {
+    assert.ok(x * peaks[i] < 0 && Math.abs(x) < Math.abs(peaks[i]) + 0.1);
+  });
+  assert.ok(Math.abs(peaks[0]) < 10, "slightly");
+  assert.equal(Math.abs(sides.at(-1)), 0);
 });
 
 test("flirting comes with quick blinks, two or three in a row", async () => {
