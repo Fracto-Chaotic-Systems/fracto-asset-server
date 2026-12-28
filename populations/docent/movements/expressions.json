@@ -1,0 +1,38 @@
+{
+  "schema": "fracto-expressions/1",
+  "expressions": {
+    "smile": {
+      "meaning": "The mouth and cheeks of every smile. A change here reaches all that are made from it.",
+      "values": { "mouthSmileLeft": 0.85, "mouthSmileRight": 0.85, "cheekSquintLeft": 0.6, "cheekSquintRight": 0.6 }
+    },
+    "happy": {
+      "meaning": "A smile of the whole face, as in delight.",
+      "from": { "smile": 1 },
+      "values": { "eyeSquintLeft": 0.35, "eyeSquintRight": 0.35, "browOuterUpLeft": 0.25, "browOuterUpRight": 0.25, "jawOpen": 0.18 }
+    },
+    "broad_smile": {
+      "meaning": "A really broad one: the corners as far as they go, the teeth to be seen, the cheeks up to the eyes.",
+      "from": { "happy": 1 },
+      "values": {
+        "mouthSmileLeft": 1, "mouthSmileRight": 1, "mouthDimpleLeft": 1, "mouthDimpleRight": 1, "mouthStretchLeft": 0.35, "mouthStretchRight": 0.35,
+        "cheekSquintLeft": 1, "cheekSquintRight": 1, "eyeSquintLeft": 0.6, "eyeSquintRight": 0.6,
+        "mouthUpperUpLeft": 0.35, "mouthUpperUpRight": 0.35, "mouthLowerDownLeft": 0.4, "mouthLowerDownRight": 0.4, "jawOpen": 0.17
+      }
+    },
+    "lopsided_smile": {
+      "meaning": "More on the docent's own left than on the right, as in flirt.",
+      "from": { "smile": { "left": 0.706, "right": 0.494 } },
+      "values": { "cheekSquintLeft": 0.4, "cheekSquintRight": 0.3, "eyeSquintLeft": 0.25, "eyeSquintRight": 0.25 }
+    },
+    "shy_smile": {
+      "meaning": "Small, and not quite even.",
+      "from": { "smile": { "left": 0.353, "right": 0.259 } },
+      "values": { "cheekSquintLeft": 0.3, "cheekSquintRight": 0.3 }
+    },
+    "faint_smile": {
+      "meaning": "Friendly, only in the corners of the mouth.",
+      "from": { "smile": 0.235 },
+      "values": { "cheekSquintLeft": 0, "cheekSquintRight": 0 }
+    }
+  }
+}

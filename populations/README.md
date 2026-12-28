@@ -11,6 +11,10 @@ Many individuals of one species, assembled in the game from a shared kit (root
 | `movements/` | One file per movement, shared by all, and `index.json`: their order, and in `groups` how the page "docents" sorts them (by hand; a movement in no group is shown as "not sorted yet"). Scripts can have `groups` too. | `character_moves.py`, in Blender; the eyes alone (`look_...`, `cross_eyed`, `eye_roll`) by `gaze.py`, `walk` and `run` by `gait.py`, turns of the torso by `torso.py`, gestures of the arms by `arms.py`, without it: `python skills/character-archetype/scripts/motion.py populations/docent` makes them all. |
 | `scripts/` | What to do, one direction after the other, and `index.json`, their order. | By hand. |
 
+**Expressions of the face** are said once, in `movements/expressions.json` (by hand): `values` are face shapes from 0 to 1, `from` other expressions it is made from, for each side its own measure if wanted. A movement only says which
+one it wears and how much, frame by frame (`expressions`). Change an expression there and reload the page: every movement and script that wears it shows the change, and nothing has to be made anew. A movement must not have a smile of
+its own (a test sees to it). Shapes of the mouth for speech can be added in the same way.
+
 `walk` and `run` go on the spot. `cycle`: the last frame is the first again. `stage`: where the page stands a docent to show it, from the pedestal (here on the carpet, along
 it); scripts and rooms take no notice of it. `pace`: metres a second at which the feet go back under the body, for when a docent is to travel.
 

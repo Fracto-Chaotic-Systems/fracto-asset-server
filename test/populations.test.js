@@ -295,7 +295,13 @@ test("what is made from other movements is as new as they are", async () => {
     read = async (name) =>
       JSON.parse(await readFile(new URL(`${name}.json`, folder), "utf8"));
   // as fingerprint() in skills/character-archetype/scripts/motion.py
-  const fingerprint = ({ turns, places, values, much = {} }) =>
+  const fingerprint = ({
+    turns,
+    places,
+    values,
+    much = {},
+    expressions = {},
+  }) =>
     createHash("sha256")
       .update(
         [
@@ -303,6 +309,9 @@ test("what is made from other movements is as new as they are", async () => {
           ...Object.entries(places).map(([n, p]) => `places ${n} ${p.data}`),
           ...Object.entries(values).map(([n, t]) => `values ${n} ${t}`),
           ...Object.entries(much).map(([n, t]) => `much ${n} ${t}`),
+          ...Object.entries(expressions).map(
+            ([n, t]) => `expressions ${n} ${t}`,
+          ),
         ]
           .sort()
           .join("\n"),
@@ -338,6 +347,41 @@ test("what is made from other movements is as new as they are", async () => {
     assert.deepEqual([Object.keys(turns), values], [adds, {}], name);
     for (const joint of adds) assert.match(joint, /^(head|neck|spine)/);
   }
+});
+
+test("what a smile is, is said in one place", async () => {
+  const folder = new URL("../populations/docent/", import.meta.url),
+    read = async (file) =>
+      JSON.parse(await readFile(new URL(file, folder), "utf8"));
+  const { schema, expressions } = await read("movements/expressions.json"),
+    { movements } = await read("movements/index.json"),
+    kit = await read("kit/kit.json"),
+    shapes = Object.keys(kit.parts.body.morphs);
+  assert.equal(schema, "fracto-expressions/1");
+  for (const [name, { from = {}, values = {} }] of Object.entries(expressions)) {
+    for (const other of Object.keys(from))
+      assert.ok(expressions[other], `${name} is made from ${other}`);
+    for (const [shape, amount] of Object.entries(values)) {
+      assert.ok(shapes.includes(shape), `${name}: ${shape}`);
+      assert.ok(amount >= 0 && amount <= 1, `${name}: ${shape}`);
+    }
+  }
+  const worn = {};
+  for (const name of movements) {
+    const movement = await read(`movements/${name}.json`);
+    // a smile of its own would miss the next change: name an expression instead (faces.py)
+    assert.ok(
+      !Object.keys(movement.values).some((n) => n.startsWith("mouthSmile")),
+      `${name} has a smile of its own`,
+    );
+    for (const [expression, text] of Object.entries(movement.expressions ?? {})) {
+      assert.ok(expressions[expression], `${name} wears ${expression}`);
+      assert.equal(Buffer.from(text, "base64").length, movement.frames * 2);
+      (worn[expression] ??= []).push(name);
+    }
+  }
+  assert.deepEqual(worn.broad_smile, ["greet"]);
+  assert.ok(worn.happy.includes("delight") && worn.happy.includes("drop"));
 });
 
 test("exertion rolls the hair: as delight does in a run, less in a walk, more than the air", async () => {
