@@ -340,6 +340,41 @@ test("what is made from other movements is as new as they are", async () => {
   }
 });
 
+test("exertion rolls the hair: as delight does in a run, less in a walk, more than the air", async () => {
+  const most = async (name) => {
+    const { values, frames } = JSON.parse(
+        await readFile(
+          new URL(
+            `../populations/docent/movements/${name}.json`,
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      ),
+      rows = Object.entries(values)
+        .filter(([value]) => value.startsWith("hairRoll"))
+        .map(([, text]) => {
+          const data = Buffer.from(text, "base64");
+          return Array.from(
+            { length: data.length / 2 },
+            (_, f) => data.readInt16LE(f * 2) / 10000,
+          );
+        });
+    assert.equal(rows.length, 3, name);
+    if (name !== "delight")
+      for (const row of rows) {
+        assert.equal(row.length, frames);
+        assert.ok(Math.abs(row[0] - row.at(-1)) < 0.01); // it goes round
+      }
+    return Math.max(...rows.flat());
+  };
+  const [walk, run, delight] = await Promise.all(
+    ["walk", "run", "delight"].map(most),
+  );
+  assert.ok(Math.abs(run - delight) < 0.02);
+  assert.ok(walk > 0.4 * delight && walk < 0.75 * delight, `${walk}`);
+});
+
 test("a greeting raises one arm and holds nothing of what it lies on", async () => {
   const { over, turns, much, adds, places } = JSON.parse(
     await readFile(
