@@ -321,7 +321,10 @@ test("what is made from other movements is as new as they are", async () => {
         `${source} has changed since ${name} was made from it: run motion.py`,
       );
     }
-    if (over) assert.ok(movements.includes(over) && under.includes(over), name);
+    if (!over) continue;
+    // on something the page offers, or on another layer
+    assert.ok(movements.includes(over), name);
+    assert.ok(under.includes(over) || (await read(over)).over, name);
   }
   assert.ok(borrowed >= 10);
   for (const name of under) assert.ok(movements.includes(name), name);
@@ -346,6 +349,51 @@ test("a greeting raises one arm and holds nothing of what it lies on", async () 
     assert.deepEqual([list[0], list.at(-1)], [0, 0], joint);
     assert.equal(Math.max(...list), 10000, joint);
   }
+});
+
+test("a wave is a greeting whose hand rocks evenly, mostly from the wrist", async () => {
+  const read = async (name) =>
+      JSON.parse(
+        await readFile(
+          new URL(
+            `../populations/docent/movements/${name}.json`,
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      ),
+    // degrees by which a joint is turned from where it is halfway through, to either side
+    rocking = ({ turns, hold }, joint) => {
+      const data = Buffer.from(turns[joint], "base64"),
+        rows = Array.from({ length: data.length / 8 }, (_, f) =>
+          [0, 2, 4, 6].map((k) => data.readInt16LE(f * 8 + k) / 32767),
+        ),
+        middle = rows[hold[0]];
+      return rows.map((q) => {
+        const same = q.reduce((sum, x, k) => sum + x * middle[k], 0);
+        return (2 * Math.acos(Math.min(1, Math.abs(same))) * 180) / Math.PI;
+      });
+    },
+    wave = await read("wave"),
+    greet = await read("greet");
+  assert.equal(wave.over, "greet");
+  assert.equal(wave.frames, greet.frames + wave.waits.frames);
+  assert.ok(greet.hold[0] < wave.waits.at && wave.waits.at < greet.hold[1]);
+  const [hand, fore, upper] = ["hand_r", "lowerarm_r", "upperarm_r"].map(
+      (joint) => rocking(wave, joint),
+    ),
+    most = (list) => Math.max(...list);
+  assert.ok(most(hand) > 12 && most(hand) < 25, `${most(hand)}`);
+  assert.ok(most(fore) > 1 && most(fore) < most(hand) / 3);
+  assert.ok(most(upper) > 0.5 && most(upper) < most(fore));
+  // there and back again, each time as long as the last
+  const peaks = hand.flatMap((x, f) =>
+    x > 10 && x > hand[f - 1] && x >= hand[f + 1] ? [f] : [],
+  );
+  assert.equal(peaks.length, 6);
+  peaks
+    .slice(1)
+    .forEach((f, i) => assert.ok(Math.abs(f - peaks[i] - 14) <= 2, `${peaks}`));
 });
 
 test("flirting comes with quick blinks, two or three in a row", async () => {

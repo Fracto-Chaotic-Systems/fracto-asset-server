@@ -15,7 +15,7 @@ Many individuals of one species, assembled in the game from a shared kit (root
 it); scripts and rooms take no notice of it. `pace`: metres a second at which the feet go back under the body, for when a docent is to travel.
 
 Movements are built from one another (root ADR-0036). `over`: this one is a layer; it holds only its own joints (`much`: how far each is taken over, frame by frame; `adds`: those that are only moved
-from where they are) and is played over that movement, or over any other the page or a room asks for. `under` in `index.json`: what the page offers for that. `uses`: what a movement was made
+from where they are; `waits`: the layer beneath is held at the frame `at` for so many `frames`) and is played over that movement, or over any other the page or a room asks for. `under` in `index.json`: what the page offers for that. `uses`: what a movement was made
 from, with fingerprints; the tests fail when a source has changed since. Then run `motion.py`.
 
 A movement can have another one in it, at the same time, without being a script: `hop` looks down at the carpet, `drop` is in delight. What the
