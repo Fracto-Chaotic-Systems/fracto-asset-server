@@ -376,7 +376,7 @@ test("exertion rolls the hair: as delight does in a run, less in a walk, more th
 });
 
 test("a greeting raises one arm and holds nothing of what it lies on", async () => {
-  const { over, turns, much, adds, places } = JSON.parse(
+  const { over, turns, much, adds, places, rules, frames } = JSON.parse(
     await readFile(
       new URL("../populations/docent/movements/greet.json", import.meta.url),
       "utf8",
@@ -394,14 +394,14 @@ test("a greeting raises one arm and holds nothing of what it lies on", async () 
     assert.deepEqual([list[0], list.at(-1)], [0, 0], joint);
     assert.equal(Math.max(...list), 10000, joint);
   }
-  // the hand of an "a": four fingers folded onto the palm, the thumb straight beside them
-  const bent = (joint) => {
-    const data = Buffer.from(turns[joint], "base64");
-    return (2 * Math.acos(Math.abs(data.readInt16LE(6) / 32767)) * 180) / Math.PI;
-  };
-  for (const finger of ["index", "middle", "ring", "pinky"])
-    assert.ok(bent(`${finger}_02_r`) > 70, finger);
-  assert.ok(bent("thumb_02_r") < 45 && bent("thumb_03_r") < 45);
+  // the hand of an "a" is worked out by the game on every docent's own hand
+  const { side, shape, much: far } = rules.find(({ rule }) => rule === "hand");
+  assert.equal(side, "r");
+  assert.equal(shape.bend.all[1], "palm");
+  assert.deepEqual(shape.together, ["index", "middle", "ring", "pinky"]);
+  assert.equal(shape.thumb.beside, "index");
+  assert.equal(far.length, frames);
+  assert.deepEqual([far[0], Math.max(...far), far.at(-1)], [0, 1, 0]);
 });
 
 test("a wave is a raised hand that rocks evenly, mostly from the wrist", async () => {
