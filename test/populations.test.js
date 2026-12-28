@@ -394,9 +394,17 @@ test("a greeting raises one arm and holds nothing of what it lies on", async () 
     assert.deepEqual([list[0], list.at(-1)], [0, 0], joint);
     assert.equal(Math.max(...list), 10000, joint);
   }
+  // the hand of an "a": four fingers folded onto the palm, the thumb straight beside them
+  const bent = (joint) => {
+    const data = Buffer.from(turns[joint], "base64");
+    return (2 * Math.acos(Math.abs(data.readInt16LE(6) / 32767)) * 180) / Math.PI;
+  };
+  for (const finger of ["index", "middle", "ring", "pinky"])
+    assert.ok(bent(`${finger}_02_r`) > 70, finger);
+  assert.ok(bent("thumb_02_r") < 45 && bent("thumb_03_r") < 45);
 });
 
-test("a wave is a greeting whose hand rocks evenly, mostly from the wrist", async () => {
+test("a wave is a raised hand that rocks evenly, mostly from the wrist", async () => {
   const read = async (name) =>
       JSON.parse(
         await readFile(
@@ -420,10 +428,10 @@ test("a wave is a greeting whose hand rocks evenly, mostly from the wrist", asyn
       });
     },
     wave = await read("wave"),
-    greet = await read("greet");
-  assert.equal(wave.over, "greet");
-  assert.equal(wave.frames, greet.frames + wave.waits.frames);
-  assert.ok(greet.hold[0] < wave.waits.at && wave.waits.at < greet.hold[1]);
+    raised = await read("raise_hand");
+  assert.equal(wave.over, "raise_hand");
+  assert.equal(wave.frames, raised.frames + wave.waits.frames);
+  assert.ok(raised.hold[0] < wave.waits.at && wave.waits.at < raised.hold[1]);
   const [hand, fore, upper] = ["hand_r", "lowerarm_r", "upperarm_r"].map(
       (joint) => rocking(wave, joint),
     ),
