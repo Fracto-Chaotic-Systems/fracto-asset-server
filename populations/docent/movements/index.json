@@ -20,7 +20,8 @@
   "cross_eyed",
   "eye_roll",
   "walk",
-  "run"
+  "run",
+  "greet"
  ],
  "groups": [
   {
@@ -41,6 +42,12 @@
    ]
   },
   {
+   "title": "Arms",
+   "movements": [
+    "greet"
+   ]
+  },
+  {
    "title": "Eyes",
    "movements": [
     "look_left",
@@ -58,5 +65,10 @@
     "tense"
    ]
   }
+ ],
+ "under": [
+  "idle",
+  "walk",
+  "run"
  ]
 }

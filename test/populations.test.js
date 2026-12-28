@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -287,6 +288,64 @@ test("walking and running go round without a jump, on the carpet", async () => {
   assert.ok(high(walk).every((x) => x === 0), "one foot is always down");
   assert.ok(high(run).some((x) => x > 0.01), "both are in the air");
   assert.ok(run.pace > 2 * walk.pace);
+});
+
+test("what is made from other movements is as new as they are", async () => {
+  const folder = new URL("../populations/docent/movements/", import.meta.url),
+    read = async (name) =>
+      JSON.parse(await readFile(new URL(`${name}.json`, folder), "utf8"));
+  // as fingerprint() in skills/character-archetype/scripts/motion.py
+  const fingerprint = ({ turns, places, values, much = {} }) =>
+    createHash("sha256")
+      .update(
+        [
+          ...Object.entries(turns).map(([n, t]) => `turns ${n} ${t}`),
+          ...Object.entries(places).map(([n, p]) => `places ${n} ${p.data}`),
+          ...Object.entries(values).map(([n, t]) => `values ${n} ${t}`),
+          ...Object.entries(much).map(([n, t]) => `much ${n} ${t}`),
+        ]
+          .sort()
+          .join("\n"),
+      )
+      .digest("hex")
+      .slice(0, 12);
+  const { movements, under } = await read("index");
+  let borrowed = 0;
+  for (const name of movements) {
+    const { uses = {}, over } = await read(name);
+    for (const [source, was] of Object.entries(uses)) {
+      borrowed++;
+      assert.equal(
+        fingerprint(await read(source)),
+        was,
+        `${source} has changed since ${name} was made from it: run motion.py`,
+      );
+    }
+    if (over) assert.ok(movements.includes(over) && under.includes(over), name);
+  }
+  assert.ok(borrowed >= 10);
+  for (const name of under) assert.ok(movements.includes(name), name);
+});
+
+test("a greeting raises one arm and holds nothing of what it lies on", async () => {
+  const { over, turns, much, adds, places } = JSON.parse(
+    await readFile(
+      new URL("../populations/docent/movements/greet.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(over, "idle");
+  assert.deepEqual(places, {});
+  for (const joint of Object.keys(turns))
+    assert.ok(joint.endsWith("_r") || adds.includes(joint), joint);
+  for (const [joint, text] of Object.entries(much)) {
+    const data = Buffer.from(text, "base64"),
+      list = Array.from({ length: data.length / 2 }, (_, i) =>
+        data.readInt16LE(i * 2),
+      );
+    assert.deepEqual([list[0], list.at(-1)], [0, 0], joint);
+    assert.equal(Math.max(...list), 10000, joint);
+  }
 });
 
 test("flirting comes with quick blinks, two or three in a row", async () => {
