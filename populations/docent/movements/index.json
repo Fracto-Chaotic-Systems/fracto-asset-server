@@ -22,7 +22,10 @@
   "walk",
   "run",
   "greet",
-  "wave"
+  "wave",
+  "torso_left",
+  "torso_right",
+  "torso_across"
  ],
  "groups": [
   {
@@ -40,6 +43,14 @@
     "delight",
     "walk",
     "run"
+   ]
+  },
+  {
+   "title": "Torso",
+   "movements": [
+    "torso_left",
+    "torso_right",
+    "torso_across"
    ]
   },
   {
@@ -72,5 +83,10 @@
   "idle",
   "walk",
   "run"
+ ],
+ "postures": [
+  "torso_left",
+  "torso_right",
+  "torso_across"
  ]
 }

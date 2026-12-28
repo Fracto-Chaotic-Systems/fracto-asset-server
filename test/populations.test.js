@@ -309,7 +309,7 @@ test("what is made from other movements is as new as they are", async () => {
       )
       .digest("hex")
       .slice(0, 12);
-  const { movements, under } = await read("index");
+  const { movements, under, postures } = await read("index");
   let borrowed = 0;
   for (const name of movements) {
     const { uses = {}, over } = await read(name);
@@ -328,6 +328,16 @@ test("what is made from other movements is as new as they are", async () => {
   }
   assert.ok(borrowed >= 10);
   for (const name of under) assert.ok(movements.includes(name), name);
+  // postures are layers that only move joints from where they are
+  assert.ok(postures.length);
+  for (const name of postures) {
+    assert.ok(movements.includes(name), name);
+    const { over, fits, frames, turns, adds, values } = await read(name);
+    assert.ok(under.includes(over), name);
+    assert.ok(0 < fits[0] && fits[0] < fits[1] && fits[1] < frames - 1, name);
+    assert.deepEqual([Object.keys(turns), values], [adds, {}], name);
+    for (const joint of adds) assert.match(joint, /^(head|neck|spine)/);
+  }
 });
 
 test("a greeting raises one arm and holds nothing of what it lies on", async () => {
