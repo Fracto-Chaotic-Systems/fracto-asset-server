@@ -394,6 +394,18 @@ test("a greeting raises one arm and holds nothing of what it lies on", async () 
     assert.deepEqual([list[0], list.at(-1)], [0, 0], joint);
     assert.equal(Math.max(...list), 10000, joint);
   }
+  // the snap: at rest, there within a few frames, a little too far, and at rest again
+  const data = Buffer.from(turns.upperarm_r, "base64"),
+    rows = Array.from({ length: frames }, (_, f) =>
+      [0, 2, 4, 6].map((k) => data.readInt16LE(f * 8 + k) / 32767),
+    ),
+    off = (f) => Math.hypot(...rows[f].map((x, k) => x - rows[0][k])),
+    start = rows.findIndex((_, f) => off(f) > 0.001),
+    farthest = rows.reduce((best, _, f) => (off(f) > off(best) ? f : best), 0);
+  assert.ok(farthest - start <= 3, `${start} ${farthest}`);
+  assert.ok(off(farthest) > 1.1 * off(frames - 1));
+  for (let f = farthest + 15; f < frames; f++)
+    assert.ok(Math.abs(off(f) - off(frames - 1)) < 0.02 * off(farthest));
   // the hand of an "a" is worked out by the game on every docent's own hand
   const { side, shape, much: far } = rules.find(({ rule }) => rule === "hand");
   assert.equal(side, "r");
