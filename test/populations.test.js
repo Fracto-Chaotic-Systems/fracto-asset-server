@@ -394,8 +394,11 @@ test("a greeting raises one arm and holds nothing of what it lies on", async () 
     assert.deepEqual([list[0], list.at(-1)], [0, 0], joint);
     assert.equal(Math.max(...list), 10000, joint);
   }
+  // the upper arm keeps still, once it is up
+  for (const joint of ["clavicle_r", "upperarm_r"])
+    assert.equal(Buffer.from(turns[joint], "base64").length, 8, joint);
   // the snap: at rest, out within a few frames, straight back, and at rest where it began
-  const data = Buffer.from(turns.upperarm_r, "base64"),
+  const data = Buffer.from(turns.lowerarm_r, "base64"),
     rows = Array.from({ length: frames }, (_, f) =>
       [0, 2, 4, 6].map((k) => data.readInt16LE(f * 8 + k) / 32767),
     ),
