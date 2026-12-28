@@ -8,8 +8,11 @@ Many individuals of one species, assembled in the game from a shared kit (root
 | `population.json` | Who there is: one genome for every emblem of the world layouts, and `rank`, the docent's place among those of the same number (`place.number`) from youngest (1) to oldest; age follows it (root ADR-0033). | `skills/character-archetype/scripts/population.py` (root repository). Do not edit by hand. |
 | `edits.json` | Reviews from the app: changed genes, verdict and note per docent. Appears with the first review. | The app's page "docents". Commit it to keep the reviews. |
 | `kit/` | The shared body, what every gene does to it, colour and hair rules, textures, provenance. | `character_kit.py`, in Blender. |
-| `movements/` | One file per movement, shared by all, and `index.json`: their order, and in `groups` how the page "docents" sorts them (by hand; a movement in no group is shown as "not sorted yet"). Scripts can have `groups` too. | `character_moves.py`, in Blender; the eyes alone (`look_...`, `cross_eyed`, `eye_roll`) by `gaze.py`, without it. |
+| `movements/` | One file per movement, shared by all, and `index.json`: their order, and in `groups` how the page "docents" sorts them (by hand; a movement in no group is shown as "not sorted yet"). Scripts can have `groups` too. | `character_moves.py`, in Blender; the eyes alone (`look_...`, `cross_eyed`, `eye_roll`) by `gaze.py`, `walk` and `run` by `gait.py`, without it. |
 | `scripts/` | What to do, one direction after the other, and `index.json`, their order. | By hand. |
+
+`walk` and `run` go on the spot. `cycle`: the last frame is the first again. `stage`: where the page stands a docent to show it, from the pedestal (here on the carpet, along
+it); scripts and rooms take no notice of it. `pace`: metres a second at which the feet go back under the body, for when a docent is to travel.
 
 A movement can have another one in it, at the same time, without being a script: `hop` looks down at the carpet, `drop` is in delight. What the
 two share has one definition (`gaze.py`: `WITHIN`, `look_at`; `gestures.json` for face, ears and hair), so that a change to delight reaches the drop too.

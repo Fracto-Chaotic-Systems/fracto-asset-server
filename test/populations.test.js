@@ -247,6 +247,48 @@ test("in the eye roll the ears go slowly back, and quickly home as the head shak
   }
 });
 
+test("walking and running go round without a jump, on the carpet", async () => {
+  const read = async (name) =>
+      JSON.parse(
+        await readFile(
+          new URL(
+            `../populations/docent/movements/${name}.json`,
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      ),
+    numbers = (text) => {
+      const data = Buffer.from(text, "base64");
+      return Array.from({ length: data.length / 2 }, (_, i) =>
+        data.readInt16LE(i * 2),
+      );
+    },
+    walk = await read("walk"),
+    run = await read("run");
+  for (const doc of [walk, run]) {
+    assert.equal(doc.cycle, true);
+    // the middle of the carpet, where the hop lands, and along it
+    assert.deepEqual(doc.stage, { at: [0, -0.975, -0.1], turn: 90 });
+    assert.ok(!("Root" in doc.places), "it does not travel");
+    for (const [joint, text] of Object.entries(doc.turns)) {
+      const list = numbers(text);
+      if (list.length === 4) continue;
+      assert.equal(list.length, doc.frames * 4, joint);
+      assert.deepEqual(list.slice(0, 4), list.slice(-4), joint);
+      for (let i = 4; i < list.length; i++) {
+        const step = Math.abs(list[i] - list[i - 4]) / 32767;
+        assert.ok(step < 0.3, `${doc.name} ${joint} ${step}`);
+      }
+    }
+  }
+  const high = ({ rules }) =>
+    rules.find(({ rule }) => rule === "soles_on_floor").high;
+  assert.ok(high(walk).every((x) => x === 0), "one foot is always down");
+  assert.ok(high(run).some((x) => x > 0.01), "both are in the air");
+  assert.ok(run.pace > 2 * walk.pace);
+});
+
 test("flirting comes with quick blinks, two or three in a row", async () => {
   const { values, fps } = JSON.parse(
       await readFile(
