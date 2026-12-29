@@ -337,12 +337,19 @@ test("what is made from other movements is as new as they are", async () => {
   }
   assert.ok(borrowed >= 10);
   for (const name of under) assert.ok(movements.includes(name), name);
-  // postures are layers that only move joints from where they are
+  // postures are layers that only move joints from where they are, or are held as they are by what no gesture needs
   assert.ok(postures.length);
   for (const name of postures) {
     assert.ok(movements.includes(name), name);
-    const { over, fits, frames, turns, adds, values } = await read(name);
+    const { over, fits, steady, frames, turns, adds, values } =
+      await read(name);
     assert.ok(under.includes(over), name);
+    if (steady !== undefined) {
+      assert.ok(0 < steady && steady < frames - 1, name);
+      for (const joint of Object.keys(turns))
+        assert.match(joint, /_l$|^(head|neck_01)$/, `${name} ${joint}`);
+      continue;
+    }
     assert.ok(0 < fits[0] && fits[0] < fits[1] && fits[1] < frames - 1, name);
     assert.deepEqual([Object.keys(turns), values], [adds, {}], name);
     for (const joint of adds) assert.match(joint, /^(head|neck|spine)/);
@@ -613,4 +620,76 @@ test("a docent looks where it hops, until it has landed", async () => {
   assert.ok(bow > 10 && bow < 35);
   assert.equal(much.length, hop.frames);
   assert.deepEqual([much[0], much[10], much[30], much.at(-1)], [0, 1, 1, 0]);
+});
+
+test("the torch is lit only in a closed hand, and held upright and high", async () => {
+  const folder = new URL("../populations/docent/", import.meta.url),
+    read = async (file) =>
+      JSON.parse(await readFile(new URL(file, folder), "utf8"));
+  const { over, rules, frames, steady, turns } = await read(
+      "movements/carry_torch.json",
+    ),
+    { postures } = await read("movements/index.json"),
+    { hands, skeleton } = await read("kit/kit.json");
+  assert.equal(over, "idle");
+  assert.ok(postures.includes("carry_torch"));
+  const hand = rules.find(({ rule }) => rule === "hand"),
+    { what, side, handle, there, burns } = rules.find(
+      ({ rule }) => rule === "holds",
+    );
+  assert.deepEqual([what, hand.side, hand.shape], ["hand-torch", side, "grip"]);
+  for (const list of [hand.much, there, burns]) {
+    assert.equal(list.length, frames);
+    assert.deepEqual([list[0], list[steady], list.at(-1)], [0, 1, 0]);
+  }
+  burns.forEach((x, f) => x > 0 && assert.equal(there[f], 1, `frame ${f}`));
+  there.forEach((x, f) => x === 1 && assert.ok(hand.much[f] > 0.97, `frame ${f}`));
+  // both hands close around the same handle
+  const { l, r, radius } = hands.handles[handle],
+    mirrored = ([x, ...rest]) => [-x, ...rest];
+  assert.deepEqual([l.at, l.way], [mirrored(r.at), mirrored(r.way)]);
+  assert.ok(radius > 0.012 && radius < 0.02);
+  // where its upper end points: the hand as the arm has it, joint by joint from the shoulder
+  const multiply = (a, b) => [
+      a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+      a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+      a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+      a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
+    ],
+    back = ([x, y, z, w]) => [-x, -y, -z, w],
+    rest = Object.fromEntries(skeleton.map((j) => [j.name, j.rest]));
+  let now = [0, 0, 0, 1];
+  for (const part of ["clavicle", "upperarm", "lowerarm", "hand"]) {
+    const joint = `${part}_${side}`,
+      data = Buffer.from(turns[joint], "base64"),
+      at = data.length > 8 ? steady * 8 : 0,
+      own = [0, 2, 4, 6].map((k) => data.readInt16LE(at + k) / 32767);
+    now = multiply(now, multiply(rest[joint], multiply(own, back(rest[joint]))));
+  }
+  const [x, , z] = multiply(multiply(now, [...hands.handles[handle][side].way, 0]), back(now));
+  assert.ok(z > 0.98, `upright: ${z}`);
+  assert.ok(x > 0, "away from the head");
+});
+
+test("the hand torch has no mount, and its grip is where it is held", async () => {
+  const file = await readFile(
+      new URL(
+        "../models/ingredients/hand-torch/runtime/hand_torch.glb",
+        import.meta.url,
+      ),
+    ),
+    gltf = JSON.parse(file.subarray(20, 20 + file.readUInt32LE(12))),
+    record = JSON.parse(
+      await readFile(
+        new URL("../models/ingredients/hand-torch/asset.json", import.meta.url),
+        "utf8",
+      ),
+    );
+  assert.deepEqual(gltf.meshes.map(({ name }) => name), ["bronze", "iron", "cord"]);
+  assert.deepEqual(gltf.asset.extras.effects, record.effects);
+  const { min, max } = gltf.accessors[
+    gltf.meshes[0].primitives[0].attributes.POSITION
+  ];
+  assert.ok(min[1] < -0.06 && max[1] > 0.2, "the origin is in the handle");
+  assert.ok(Math.abs(min[0] + max[0]) < 0.002, "upright");
 });

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "hand-torch",
+  "version": "2.0.0",
+  "name": "Hand torch",
+  "description": "The torch a docent carries: the fire torch without its bracket, upright, 0.37 m long, so that its handle fills the kit's hand. The origin is in the middle of the grip. A docent's own is as much larger or smaller as its hand is.",
+  "category": "environment",
+  "model_category": "material",
+  "tags": [
+    "torch",
+    "docent",
+    "fire",
+    "held in the hand"
+  ],
+  "parent_id": "fire-torch",
+  "imported_on": "2026-12-29",
+  "import_fingerprint": null,
+  "attribution": {
+    "status": "original",
+    "creator_name": "Fracto",
+    "creator_profile_url": null,
+    "source_url": null,
+    "license_name": "CC BY 4.0",
+    "license_file": null,
+    "credit_text": "\"Hand torch\" by Fracto, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+    "modification_conditions": null,
+    "redistribution_conditions": null,
+    "notes": "Fracto creation. Designed and made by Claude Opus 5.6 (claude-opus-5-6) for Mike Hall, 2026-12-29, in scripts/generate_torch.py: form, colors and surfaces; no third-party parts."
+  },
+  "sources": [],
+  "working_files": [],
+  "preview": null,
+  "runtime": {
+    "path": "runtime/hand_torch.glb",
+    "format": "glb",
+    "status": "generated-awaiting-review",
+    "files": [
+      "runtime/hand_torch.glb"
+    ],
+    "units": "meters",
+    "source_scale": 1,
+    "scale_verified": true,
+    "texture_roles_verified": true
+  },
+  "history": [
+    {
+      "date": "2026-12-29",
+      "action": "generate",
+      "description": "Made here from nothing together with the fire torch (scripts/generate_torch.py), for the docents' movement carry_torch (user). Replaces a version made from a bought model."
+    }
+  ],
+  "effects": [
+    {
+      "type": "fire",
+      "cardinality": 1,
+      "speed": 1,
+      "light": true,
+      "sparks": true,
+      "anchor": [
+        0,
+        0.169,
+        0
+      ],
+      "size": 0.27,
+      "intensity": 0.8,
+      "width": 0.15,
+      "shadows": false,
+      "light_offset": null
+    }
+  ],
+  "folder_path": "objects",
+  "deployment_todo": [],
+  "provenance": {
+    "origin": "fracto-original",
+    "declared_by": "generate_torch.py",
+    "declared_on": "2026-12-29",
+    "parts": []
+  }
+}

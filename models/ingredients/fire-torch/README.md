@@ -1,17 +1,13 @@
-# fire_torch
+# Fire torch
 
-Original files are preserved in source/files. ZIP/RAR contents are in source/extracted.
-Preview model: source/extracted/obj9/fire_torch.obj. Attribution and scale require review.
-working/ and runtime/ are reserved for editable sources and future derivatives.
+The torch on the wall, about 1 m, with its bracket. Fracto's own design, made from nothing by `python scripts/generate_torch.py` (asset server), which
+writes this one and [hand-torch](../hand-torch/README.md) together. No outside model, picture or texture is used.
 
-## Preview textures (2026-11-28)
+The Mandelbrot set standing on its needle: a bowl of iron, eight open ribs of bronze (the eight torches) that complete the main cardioid, the bulb of
+period 2 beneath it, the needle as the handle and a small set at its end; the bulbs of period 3 are the studs below the brim. The plate on the wall is
+a cardioid, the arm carries a spiral.
 
-The supplied `Map__0_Mix.tga` is a near-black brown noise, so the extracted
-`fire_torch.mtl` now maps generated metal textures instead: bronze body
-(`11___Default`), iron cup (`03___Default`) and iron bracket (`02___Default`,
-object `Tube02`). The textures are in `working/textures/`; regenerate them with
-`python3 working/make_metal_textures.py` (run from `working/`). The unedited
-MTL is kept as `working/fire_torch.original.mtl`; the source archives are unchanged.
-The pack contains no flame geometry or animation; the flame is an `effects` entry in
-`asset.json` (fire anchored in the crown at [0.3, 85, -14.5], 100 units tall and 60 wide;
-its light sits 30 up and 35 out from the wall and casts the torch's shadow).
+Meters, Y up, front +Z. The wall is the plane z = 0, and y = 0 the height it is placed at. It leans out by 24 degrees. The flame is told in `asset.json`
+(`effects`) and copied into the GLB: run the script after changing it, then pin the new revision where the torch is used (blueprint `torch-wall`).
+
+The id was that of a bought model until 2026-12-29 (root ADR-0040).

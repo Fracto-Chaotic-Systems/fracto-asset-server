@@ -1,169 +1,107 @@
 {
   "schema_version": 1,
   "id": "fire-torch",
-  "version": "1.0.0",
-  "name": "fire_torch",
-  "description": "Imported environment asset.",
+  "version": "2.0.0",
+  "name": "Fire torch",
+  "description": "The torch of the torch rooms on its bracket: the Mandelbrot set standing on its needle, a bowl of iron under eight open ribs of bronze that complete the cardioid, the bulb of period 2 beneath, and the needle as the handle. The plate on the wall is a cardioid too. About 1 m; leans out from the wall by 24 degrees.",
   "category": "environment",
   "model_category": "material",
-  "tags": [],
+  "tags": [
+    "torch",
+    "fire",
+    "wall",
+    "mandelbrot"
+  ],
   "parent_id": null,
-  "imported_on": "2026-11-28",
-  "import_fingerprint": "72c6055a0b2e14deecc385d6b35b92142a4cf39161931a2b5ce93363fe0ca5b5",
+  "imported_on": "2026-12-29",
+  "import_fingerprint": null,
   "attribution": {
-    "status": "unresolved",
-    "creator_name": null,
+    "status": "original",
+    "creator_name": "Fracto",
     "creator_profile_url": null,
     "source_url": null,
-    "license_name": null,
+    "license_name": "CC BY 4.0",
     "license_file": null,
-    "credit_text": null,
+    "credit_text": "\"Fire torch\" by Fracto, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
     "modification_conditions": null,
     "redistribution_conditions": null,
-    "notes": "Imported from a selected local folder. Creator and license details need review."
+    "notes": "Fracto creation. Designed and made by Claude Opus 5.6 (claude-opus-5-6) for Mike Hall, 2026-12-29, in scripts/generate_torch.py: form, colors and surfaces; no third-party parts."
   },
-  "sources": [
-    {
-      "path": "source/files/max2010.rar",
-      "format": "rar",
-      "sha256": "9d5a445fe7909750d5f3677f4ebec461d54e08ae3be8942a12d21d52105f3983",
-      "bytes": 136625
-    },
-    {
-      "path": "source/files/max9.rar",
-      "format": "rar",
-      "sha256": "4c779173e6ce186a10356e4755838eeaffd4979dd3761ecf1777200c4f087cdf",
-      "bytes": 399207
-    },
-    {
-      "path": "source/files/obj9.rar",
-      "format": "rar",
-      "sha256": "dca8c7fdcee20060a3d2017b74c05acdb473efd6e28fc96181601e873028d02c",
-      "bytes": 462245
-    }
-  ],
-  "working_files": [
-    "source/extracted/obj9/fire_torch.obj"
-  ],
+  "sources": [],
+  "working_files": [],
   "preview": null,
   "runtime": {
-    "path": "source/extracted/obj9/fire_torch.obj",
-    "format": "obj",
-    "status": "imported-awaiting-review",
+    "path": "runtime/fire_torch.glb",
+    "format": "glb",
+    "status": "generated-awaiting-review",
     "files": [
-      "source/files/max2010.rar",
-      "source/files/max9.rar",
-      "source/files/obj9.rar",
-      "source/extracted/max2010/max2010/torch_model.max",
-      "source/extracted/max9/fire_torch.max",
-      "source/extracted/max9/Map__0_Mix.tga",
-      "source/extracted/obj9/fire_torch.mtl",
-      "source/extracted/obj9/fire_torch.obj",
-      "source/extracted/obj9/Map__0_Mix.tga",
-      "working/textures/torch_body_bronze.png",
-      "working/textures/torch_cup_iron.png",
-      "working/textures/torch_bracket_iron.png"
+      "runtime/fire_torch.glb"
     ],
-    "units": "unverified",
+    "units": "meters",
     "source_scale": 1,
-    "scale_verified": false,
-    "texture_roles_verified": false
+    "scale_verified": true,
+    "texture_roles_verified": true
   },
   "history": [
     {
-      "date": "2026-11-28",
-      "action": "import",
-      "description": "Preserved selected folder files and extracted ZIP/RAR resources; registered a preview model. Attribution requires review."
-    },
-    {
-      "date": "2026-11-28",
-      "action": "edit",
-      "description": "Replaced the dark Map__0_Mix.tga look with generated metal textures (bronze body, iron cup, iron bracket) in the extracted fire_torch.mtl; textures and generator in working/, original MTL kept as working/fire_torch.original.mtl. Source archives unchanged."
-    },
-    {
-      "date": "2026-11-28",
-      "action": "edit",
-      "description": "Added a fire effect anchored in the crown (effects[0], orange). The supplied files contain no flame."
-    },
-    {
-      "date": "2026-11-28",
-      "action": "move-folder",
-      "description": "Added a fire effect anchored in the crown (effects[0], cardinality 1: the pattern-1 flame color). The supplied files contain no flame."
-    },
-    {
-      "date": "2026-11-28",
-      "action": "update-construction-metadata",
-      "description": "Recorded construction metadata: centimetres (0.01 m/unit), about 1.0 m tall; front faces away from the wall (-z); anchor at the back of the bracket at foot height so a placement is the mounting point on the wall face."
-    },
-    {
-      "date": "2026-11-28",
-      "action": "edit",
-      "description": "Made the crown fire much taller and fuller (size 42 to 100, width 60) and set intensity 0.7 so the larger flame and its light do not overexpose."
-    },
-    {
-      "date": "2026-11-28",
-      "action": "edit",
-      "description": "Fire light now casts shadows (shadows: true) from 30 units up and 35 units out from the wall (light_offset), so the torch throws a moving shadow of its crown and handle onto the wall behind it."
+      "date": "2026-12-29",
+      "action": "generate",
+      "description": "Made here from nothing (scripts/generate_torch.py), in place of a bought model of the same id whose license does not allow it in Fracto; that model and all its files were deleted (user). Same place on the wall, same lean and size."
     }
   ],
   "effects": [
     {
       "type": "fire",
-      "anchor": [
-        0.3,
-        85,
-        -14.5
-      ],
-      "size": 100,
       "cardinality": 1,
-      "intensity": 0.7,
       "speed": 1,
       "light": true,
       "sparks": true,
-      "width": 60,
+      "anchor": [
+        0,
+        0.6835,
+        0.4213
+      ],
+      "size": 1.05,
+      "intensity": 0.7,
+      "width": 0.6,
       "shadows": true,
       "light_offset": [
         0,
-        30,
-        -35
+        0.3,
+        0.35
       ]
     }
   ],
   "folder_path": "objects",
-  "deployment_todo": [
-    {
-      "id": "attribution",
-      "added": "2026-11-28",
-      "item": "Resolve creator, source and license for the imported fire_torch pack (attribution status 'unresolved')."
-    },
-    {
-      "id": "scale-metadata",
-      "added": "2026-11-28",
-      "item": "Confirm the recorded scale (centimetres, 0.01 m/unit, about 1.0 m tall) against the original product; the pack does not state its units."
-    }
-  ],
+  "deployment_todo": [],
   "construction": {
     "schema_version": 1,
     "kind": "model",
-    "source_units": "cm",
-    "meters_per_unit": 0.01,
+    "source_units": "m",
+    "meters_per_unit": 1,
     "dimensions_m": [
-      0.3903,
-      0.9962,
-      0.6852
+      0.3994,
+      0.9705,
+      0.6142
     ],
     "up_axis": "y",
-    "forward_axis": "-z",
+    "forward_axis": "z",
     "ground_anchor_m": [
       0,
       0,
-      0.3333
+      0
     ],
     "footprint_m": [
-      0.3903,
-      0.6852
+      0.3994,
+      0.6142
     ],
     "texture_size_m": null,
     "placement": "wall"
+  },
+  "provenance": {
+    "origin": "fracto-original",
+    "declared_by": "generate_torch.py",
+    "declared_on": "2026-12-29",
+    "parts": []
   }
 }

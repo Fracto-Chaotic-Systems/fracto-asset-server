@@ -12,7 +12,8 @@ Many individuals of one species, assembled in the game from a shared kit (root
 | `scripts/` | What to do, one direction after the other, and `index.json`, their order. | By hand. |
 
 **Hands** are the same for all, set on each docent in its own size (`hands` in `kit/kit.json`, root ADR-0037). They come from Meta's MHR (Apache License 2.0; `kit/MHR-LICENSE.txt`, `kit/fracto-provenance.json`), by
-`skills/character-archetype/scripts/mhr_hands/`. A movement names a shape of the hand: `fist`, `pinch`, `point`, `a` (rule `hand`).
+`skills/character-archetype/scripts/mhr_hands/`. A movement names a shape of the hand: `fist`, `pinch`, `point`, `a`, `grip` (rule `hand`).
+`hands.handles`: how a handle lies in such a hand, and how thick it is. A movement with the rule `holds` puts a thing there (`what`: a model of the library made for it, such as `hand-torch`; `there` and `burns`: how much, frame by frame; root ADR-0039).
 
 **Expressions of the face** are said once, in `movements/expressions.json` (by hand): `values` are face shapes from 0 to 1, `from` other expressions it is made from, for each side its own measure if wanted. A movement only says which
 one it wears and how much, frame by frame (`expressions`). Change an expression there and reload the page: every movement and script that wears it shows the change, and nothing has to be made anew. A movement must not have a smile of
@@ -22,7 +23,7 @@ its own (a test sees to it). Shapes of the mouth for speech can be added in the 
 it); scripts and rooms take no notice of it. `pace`: metres a second at which the feet go back under the body, for when a docent is to travel.
 
 Movements are built from one another (root ADR-0036). `over`: this one is a layer; it holds only its own joints (`much`: how far each is taken over, frame by frame; `adds`: those that are only moved
-from where they are; `waits`: the layer beneath is held at the frame `at` for so many `frames`; `fits`: between these two frames it is stretched, to last as long as all that lies over it) and is played over that movement, or over any other the page or a room asks for. `under` in `index.json`: what the page offers for that; `postures`: layers it offers between the two, such as a turned torso. `uses`: what a movement was made
+from where they are; `waits`: the layer beneath is held at the frame `at` for so many `frames`; `fits`: between these two frames it is stretched, to last as long as all that lies over it; `steady`: beneath another layer it stays at this frame, as a torch is held whatever else one does) and is played over that movement, or over any other the page or a room asks for. `under` in `index.json`: what the page offers for that; `postures`: layers it offers between the two, such as a turned torso. `uses`: what a movement was made
 from, with fingerprints; the tests fail when a source has changed since. Then run `motion.py`.
 
 A movement can have another one in it, at the same time, without being a script: `hop` looks down at the carpet, `drop` is in delight. What the

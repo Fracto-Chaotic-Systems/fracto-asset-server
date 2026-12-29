@@ -61,6 +61,9 @@ immutable runtime release using verified lossless GLB buffer compression. It
 changes no authoring records, calibration or original files. The owning code and
 accepted input limits are documented in `components/README.md`.
 
+`generate_torch.py` makes the torch of the walls (`fire-torch`) and of the docents' hands
+(`hand-torch`) from nothing, form and textures (root ADR-0040).
+
 `generate_stone_materials.py [--only ID ...]` regenerates the original stone
 doorway materials (stone-pillar, stone-lintel, stone-wall-block-large/-medium/-small)
 into each asset's `runtime/`. NumPy + Pillow only; deterministic. Geometry is in
