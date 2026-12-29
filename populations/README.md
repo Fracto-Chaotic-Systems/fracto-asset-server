@@ -11,6 +11,9 @@ Many individuals of one species, assembled in the game from a shared kit (root
 | `movements/` | One file per movement, shared by all, and `index.json`: their order, and in `groups` how the page "docents" sorts them (by hand; a movement in no group is shown as "not sorted yet"). Scripts can have `groups` too. | `character_moves.py`, in Blender; the eyes alone (`look_...`, `cross_eyed`, `eye_roll`) by `gaze.py`, `walk` and `run` by `gait.py`, turns of the torso by `torso.py`, gestures of the arms by `arms.py`, without it: `python skills/character-archetype/scripts/motion.py populations/docent` makes them all. |
 | `scripts/` | What to do, one direction after the other, and `index.json`, their order. | By hand. |
 
+**Hands** are the same for all, set on each docent in its own size (`hands` in `kit/kit.json`, root ADR-0037). They come from Meta's MHR (Apache License 2.0; `kit/MHR-LICENSE.txt`, `kit/fracto-provenance.json`), by
+`skills/character-archetype/scripts/mhr_hands/`. A movement names a shape of the hand: `fist`, `pinch`, `point`, `a` (rule `hand`).
+
 **Expressions of the face** are said once, in `movements/expressions.json` (by hand): `values` are face shapes from 0 to 1, `from` other expressions it is made from, for each side its own measure if wanted. A movement only says which
 one it wears and how much, frame by frame (`expressions`). Change an expression there and reload the page: every movement and script that wears it shows the change, and nothing has to be made anew. A movement must not have a smile of
 its own (a test sees to it). Shapes of the mouth for speech can be added in the same way.

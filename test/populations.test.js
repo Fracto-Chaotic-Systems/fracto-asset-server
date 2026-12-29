@@ -453,12 +453,19 @@ test("a greeting raises one arm and holds nothing of what it lies on", async () 
   assert.ok(off(farthest + 3) < 0.4 * off(farthest));
   for (let f = farthest + 15; f < frames; f++)
     assert.ok(off(f) < 0.02 * off(farthest));
-  // the hand of an "a" is worked out by the game on every docent's own hand
+  // the hand of an "a" is one of the shapes that the kit's hands know, on both sides
   const { side, shape, much: far } = rules.find(({ rule }) => rule === "hand");
   assert.equal(side, "r");
-  assert.equal(shape.bend.all[1], "palm");
-  assert.deepEqual(shape.together, ["index", "middle", "ring", "pinky"]);
-  assert.equal(shape.thumb.beside, "index");
+  assert.equal(shape, "a");
+  const { hands } = JSON.parse(
+    await readFile(
+      new URL("../populations/docent/kit/kit.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  for (const name of ["a", "fist", "pinch", "point"])
+    for (const hand of ["l", "r"])
+      assert.equal(Object.keys(hands.shapes[name][hand]).length, 15, name);
   assert.equal(far.length, frames);
   assert.deepEqual([far[0], Math.max(...far), far.at(-1)], [0, 1, 0]);
 });
