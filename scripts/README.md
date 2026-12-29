@@ -89,7 +89,7 @@ such as hairstyles, to the `character` category from a JSON list of names, sourc
 folders, descriptions and tags. Each source folder holds one model, its `fracto-provenance.json` and
 any recipe files, all kept in `source/files/`. Repeat runs report duplicates and change nothing; a
 changed model under a known name is refused unless `--update "what changed"` comes first: then model, recipe and
-provenance are replaced together, keeping id, folder and history. The docents came in this way from the root's `game/characters/docents/library.json`.
+provenance are replaced together, keeping id, folder and history.
 
 ## Asset provenance
 
