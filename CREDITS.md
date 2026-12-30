@@ -8,6 +8,7 @@ Fracto's own creations are licensed under CC BY 4.0 unless their entry says othe
 
 - "concierge" by Fracto, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Includes base human mesh, body targets and rig (MakeHuman system assets via MPFB 2) by MakeHuman (licence not recorded); ARKit 52 face shape keys (faceunits01 pack) by MakeHuman (licence not recorded); nose targets (nose01 pack) by an unrecorded creator (CC0); hair littleright_bobcut_hair (hair01 pack) by an unrecorded creator (CC0); eye material green.mhmat (eye materials 01 pack) by an unrecorded creator (CC0); eyebrow008, eyelashes01, teeth_base, tongue01 (MakeHuman assets) by MakeHuman (licence not recorded); modified by Fracto.
 - "Fire torch" by Fracto, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+- "Hand torch" by Fracto, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 - "Stone lintel" by Fracto, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Includes Granite003A texture by ambientCG (CC0 1.0); modified by Fracto.
 - "Stone pillar" by Fracto, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Includes Granite003A texture by ambientCG (CC0 1.0); modified by Fracto.
 - "Stone wall block, large" by Fracto, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).

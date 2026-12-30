@@ -1,10 +1,19 @@
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import {
+  access,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import express from "express";
+import { create_environment_catalog } from "../environment/catalog.js";
 import {
   create_population_router,
   create_population_store,
@@ -669,6 +678,22 @@ test("the torch is lit only in a closed hand, and held upright and high", async 
   const [x, , z] = multiply(multiply(now, [...hands.handles[handle][side].way, 0]), back(now));
   assert.ok(z > 0.98, `upright: ${z}`);
   assert.ok(x > 0, "away from the head");
+});
+
+test("whatever a docent holds can be fetched from the library", async () => {
+  const folder = new URL("../populations/docent/movements/", import.meta.url),
+    read = async (url) => JSON.parse(await readFile(url, "utf8")),
+    store = create_environment_catalog({ registry: null }),
+    held = new Set();
+  for (const name of (await readdir(folder)).filter((n) => n.endsWith(".json")))
+    for (const { rule, what } of (await read(new URL(name, folder))).rules ?? [])
+      if (rule === "holds") held.add(what);
+  assert.ok(held.has("hand-torch"));
+  // as the page asks for it: KitThings.js, thing_url
+  for (const what of held)
+    await access(
+      await store.file(what, `runtime/${what.replaceAll("-", "_")}.glb`),
+    );
 });
 
 test("the hand torch has no mount, and its grip is where it is held", async () => {
