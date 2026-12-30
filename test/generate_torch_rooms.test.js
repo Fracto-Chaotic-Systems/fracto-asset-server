@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { validate_material_effects } from "@fracto/sdk/FractoMaterialEffects.js";
 import { torch_room_shell } from "@fracto/sdk/game/TorchRoomShell.js";
 import { WORLD_LAYOUTS } from "@fracto/sdk/game/WorldLayouts.js";
 import { read_glb } from "../components/optimize_glb.js";
@@ -15,10 +16,15 @@ import {
 
 const json_of = async (file) => JSON.parse(await readFile(file, "utf8"));
 
-/** An empty library; removed after the test. */
+/** A library that has only the wall torch; removed after the test. */
 async function library(t) {
   const directory = await mkdtemp(path.join(tmpdir(), "fracto-rooms-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
+  await cp(
+    path.resolve(import.meta.dirname, "../models/ingredients/fire-torch"),
+    path.join(directory, "ingredients/fire-torch"),
+    { recursive: true },
+  );
   await writeFile(
     path.join(directory, "catalog.json"),
     JSON.stringify({ schema_version: 1, assets: [] }),
@@ -55,9 +61,9 @@ test("rooms become areas in their folder, with the shell's parts and measures", 
     );
   assert.deepEqual(
     json.meshes.map(({ name }) => name),
-    parts.map(({ name }) => name),
+    [...parts.map(({ name }) => name), "bronze", "iron", "cord"],
   );
-  json.meshes.forEach(({ primitives }, i) => {
+  json.meshes.slice(0, parts.length).forEach(({ primitives }, i) => {
     const [{ attributes }] = primitives,
       points = json.accessors[attributes.POSITION],
       { byteOffset } = json.bufferViews[points.bufferView];
@@ -86,6 +92,13 @@ test("rooms become areas in their folder, with the shell's parts and measures", 
   });
   for (const { bufferView } of json.accessors)
     assert.equal(json.bufferViews[bufferView].byteOffset % 4, 0);
+  for (const { source } of json.textures) assert.ok(json.images[source]);
+  for (const { primitives } of json.meshes)
+    for (const { attributes, indices, material } of primitives) {
+      assert.ok(json.materials[material] && json.accessors[indices]);
+      for (const index of Object.values(attributes))
+        assert.ok(json.accessors[index]);
+    }
   const { construction } = await json_of(
     path.join(directory, "environments/torch-room-05/asset.json"),
   );
@@ -140,4 +153,47 @@ test("the stone is whole near the floor and black in the dark; colours are linea
   assert.equal(stone_light(12, 10), 0);
   assert.deepEqual(linear_colour(0, 1, 0.5), [1, 0, 0]);
   assert.deepEqual(linear_colour(120, 1, 0.5), [0, 1, 0]);
+});
+
+test("eight torches burn over the door in the colours of their numbers, each at its own bowl", async (t) => {
+  const directory = await library(t);
+  await generate_torch_rooms([9], { directory });
+  const folder = path.join(directory, "environments/torch-room-09"),
+    { effects } = await json_of(path.join(folder, "asset.json")),
+    { json } = read_glb(
+      await readFile(path.join(folder, "runtime/torch-room-09.glb")),
+    ),
+    torch = await json_of(
+      path.join(directory, "ingredients/fire-torch/asset.json"),
+    );
+  assert.deepEqual(
+    validate_material_effects(effects).map(({ cardinality }) => cardinality),
+    [1, 3, 5, 7, 9, 11, 13, 15],
+  );
+  assert.ok(effects.every(({ shadows }) => shadows === false));
+  for (const fire of effects) {
+    const {
+        translation: p,
+        rotation: [x, y, z, w],
+        scale: [scale],
+      } = json.nodes.find(({ name }) => name === `torch-${fire.cardinality}`),
+      v = torch.effects[0].anchor.map((value) => value * scale),
+      // v turned by the node's quaternion: v + 2 q x (q x v + w v)
+      cross = (a, b) => [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+      ],
+      inner = cross([x, y, z], v).map((value, k) => value + w * v[k]),
+      turned = cross([x, y, z], inner);
+    fire.anchor.forEach((value, k) =>
+      assert.ok(
+        Math.abs(value - (p[k] + v[k] + 2 * turned[k])) < 1e-4,
+        `${fire.cardinality}`,
+      ),
+    );
+    // In front of the wall and over the lintel.
+    assert.ok(Math.hypot(fire.anchor[0], fire.anchor[2]) < Math.hypot(p[0], p[2]));
+    assert.ok(fire.anchor[1] > p[1]);
+  }
 });

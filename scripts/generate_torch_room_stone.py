@@ -1,9 +1,9 @@
-"""Generate the granite of the torch rooms: three seamless pictures for `generate_torch_rooms.js`.
+"""Generate the granite of the torch rooms: seamless pictures for `generate_torch_rooms.js`.
 
     python scripts/generate_torch_room_stone.py        (needs numpy and Pillow)
 
-Writes scripts/torch-room-stone/granite.jpg (4 m across), granite_normal.jpg and granite_roughness.jpg
-(2 m across). The relief is that of hewn stone, for torchlight to rake over: shallow facets a hand wide,
+Writes scripts/torch-room-stone/granite.jpg (4 m across), pale_granite.jpg for the frame of the
+doorway, granite_normal.jpg and granite_roughness.jpg (2 m across). The relief is that of hewn stone, for torchlight to rake over: shallow facets a hand wide,
 pits, grain; the roughness has crystals in it that glint. It is the
 weathered granite of the stone wall blocks (generate_stone_materials.py), with one difference: nothing
 in it is large or striking enough to be recognized. Every block takes its own piece, turned its own way;
@@ -20,7 +20,6 @@ from PIL import Image
 from generate_stone_materials import filtered_noise
 
 OUT = Path(__file__).resolve().parent / "torch-room-stone"
-BASE = np.array((0.60, 0.585, 0.55))
 
 
 def even(field, scale, size):
@@ -35,21 +34,22 @@ def save(array, name, quality):
     image.save(OUT / name, "JPEG", quality=quality, optimize=True)
 
 
-def colour(size=2048):
-    rng = np.random.default_rng(71)
+def colour(name, seed, base, stains, size):
+    """`stains`: how much lichen, pale spots and cracks there are."""
+    rng = np.random.default_rng(seed)
     noise = lambda scale, stretch=1.0: filtered_noise(rng, scale, stretch, size)
     mid, fine, grain, speck = noise(17), noise(4), noise(1.1), noise(1.4)
     value = 1 + 0.075 * even(noise(45), 260, size) + 0.075 * mid + 0.055 * fine + 0.05 * grain
-    rgb = value[..., None] * BASE
+    rgb = value[..., None] * np.array(base)
     rgb = rgb * (1 - 0.45 * np.clip(speck - 1.6, 0, 1))[..., None] + 0.25 * np.clip(-speck - 1.9, 0, 1)[..., None]
     # Lichen and pale spots: many and small, spread evenly.
-    lichen = np.clip((even(noise(15), 150, size) + 0.45 * noise(4) - 1.75) * 1.5, 0, 1)[..., None] * 0.55
+    lichen = np.clip((even(noise(15), 150, size) + 0.45 * noise(4) - 1.75) * 1.5, 0, 1)[..., None] * 0.55 * stains
     rgb = rgb * (1 - lichen) + lichen * np.array([0.66, 0.67, 0.56]) * (1 + 0.1 * fine[..., None])
-    pale = np.clip((even(noise(8), 100, size) + 0.3 * fine - 1.95) * 2, 0, 1)[..., None] * 0.5
+    pale = np.clip((even(noise(8), 100, size) + 0.3 * fine - 1.95) * 2, 0, 1)[..., None] * 0.5 * stains
     rgb = rgb * (1 - pale) + pale * np.array([0.80, 0.79, 0.75])
     # Fine cracks, short, all over.
     crack = np.exp(-(((noise(45, 0.5) + 0.3 * noise(5)) / 0.03) ** 2)) * np.clip((even(noise(60), 300, size) - 1.0) * 1.5, 0, 1)
-    save(rgb * (1 - 0.4 * crack)[..., None], "granite.jpg", 84)
+    save(rgb * (1 - 0.4 * stains * crack)[..., None], name, 84)
 
 
 def relief(size=1024):
@@ -72,7 +72,9 @@ def relief(size=1024):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    colour()
+    colour("granite.jpg", 71, (0.60, 0.585, 0.55), 1, 2048)
+    # The frame of the doorway: paler and cleaner, so that it stands out from the wall (2 m across).
+    colour("pale_granite.jpg", 73, (0.80, 0.785, 0.745), 0.25, 1024)
     relief()
     for file in sorted(OUT.glob("*.jpg")):
         print(file.name, file.stat().st_size // 1024, "KiB")

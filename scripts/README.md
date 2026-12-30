@@ -68,8 +68,9 @@ accepted input limits are documented in `components/README.md`.
 (`models/environments/torch-room-NN`) from the plan layouts in the SDK. With numbers it makes those
 rooms, without it makes again the ones that are there; unchanged rooms are not written. Names,
 notes and folder edited in the app are kept. The granite is
-`torch-room-stone/`, three seamless pictures (colour, hewn relief, roughness with glints) made by `generate_torch_room_stone.py` (NumPy + Pillow);
-the blocks themselves come from the SDK (`game/TorchRoomMasonry.js`).
+`torch-room-stone/`, seamless pictures (colour, hewn relief, roughness with glints, pale stone for the doorway) made by `generate_torch_room_stone.py` (NumPy + Pillow);
+the blocks themselves come from the SDK (`game/TorchRoomMasonry.js`). Run it again when `fire-torch`
+has changed: the rooms hold a copy of its model and fires.
 
 `generate_stone_materials.py [--only ID ...]` regenerates the original stone
 doorway materials (stone-pillar, stone-lintel, stone-wall-block-large/-medium/-small)

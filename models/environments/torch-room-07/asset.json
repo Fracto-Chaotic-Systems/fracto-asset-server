@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "id": "torch-room-07",
-  "version": "1.1.0",
+  "version": "1.5.0",
   "name": "Torch room 7",
-  "description": "The fixed parts of every torch room of torch 7 (numbers 7, 14; 22 rooms): floor and tiers of rough stone blocks in circles round the transport disk, carpet in the world's hue, and the wall of curved stone blocks with its doorway, open at the top and black from 10 m up. 2 rings of emblems (7, 14). Pedestals, docents, emblems, door frame and torches are not part of it. The door is at +X; positive i is at -Z.",
+  "description": "The fixed parts of every torch room of torch 7 (numbers 7, 14; 22 rooms): floor and tiers of rough stone blocks in circles round the transport disk, carpet in the world's hue, and the wall of curved stone blocks with its doorway, open at the top and black from 10 m up. 2 rings of emblems (7, 14). The doorway has a frame of pale stone, and over it the arc of eight torches, 1 to 15, burning in the colours of their numbers. Pedestals, docents and emblems are not part of it. The door is at +X; positive i is at -Z.",
   "category": "environment",
   "model_category": "area",
   "tags": [
@@ -53,6 +53,26 @@
       "date": "2026-12-30",
       "action": "generate",
       "description": "Hewn relief, glints in the stone and light on the bevelled edges (user)."
+    },
+    {
+      "date": "2026-12-30",
+      "action": "generate",
+      "description": "The doorway's frame and the arc of eight torches over it (user)."
+    },
+    {
+      "date": "2026-12-30",
+      "action": "generate",
+      "description": "The doorway is a lowercase pi, in proportions for docents (user)."
+    },
+    {
+      "date": "2026-12-30",
+      "action": "generate",
+      "description": "The doorway is a lowercase pi, in proportions for docents (user)."
+    },
+    {
+      "date": "2026-12-30",
+      "action": "generate",
+      "description": "Two columns under a wide lintel, by the golden ratio; steps as high as a pedestal (user)."
     }
   ],
   "construction": {
@@ -92,5 +112,175 @@
     "declared_by": "generate_torch_rooms.js",
     "declared_on": "2026-12-30",
     "parts": []
-  }
+  },
+  "effects": [
+    {
+      "type": "fire",
+      "cardinality": 1,
+      "speed": 1,
+      "light": true,
+      "sparks": true,
+      "anchor": [
+        4.2222,
+        1.86769,
+        -2.31808
+      ],
+      "size": 0.37906,
+      "intensity": 0.7,
+      "width": 0.21661,
+      "shadows": false,
+      "light_offset": [
+        -0.11228,
+        0.1083,
+        0.05795
+      ]
+    },
+    {
+      "type": "fire",
+      "cardinality": 3,
+      "speed": 1,
+      "light": true,
+      "sparks": true,
+      "anchor": [
+        4.50557,
+        2.11469,
+        -1.70095
+      ],
+      "size": 0.37906,
+      "intensity": 0.7,
+      "width": 0.21661,
+      "shadows": false,
+      "light_offset": [
+        -0.11903,
+        0.1083,
+        0.04241
+      ]
+    },
+    {
+      "type": "fire",
+      "cardinality": 5,
+      "speed": 1,
+      "light": true,
+      "sparks": true,
+      "anchor": [
+        4.7041,
+        2.23356,
+        -1.0294
+      ],
+      "size": 0.37906,
+      "intensity": 0.7,
+      "width": 0.21661,
+      "shadows": false,
+      "light_offset": [
+        -0.12373,
+        0.1083,
+        0.0256
+      ]
+    },
+    {
+      "type": "fire",
+      "cardinality": 7,
+      "speed": 1,
+      "light": true,
+      "sparks": true,
+      "anchor": [
+        4.80282,
+        2.28506,
+        -0.34424
+      ],
+      "size": 0.37906,
+      "intensity": 0.7,
+      "width": 0.21661,
+      "shadows": false,
+      "light_offset": [
+        -0.12606,
+        0.1083,
+        0.00855
+      ]
+    },
+    {
+      "type": "fire",
+      "cardinality": 9,
+      "speed": 1,
+      "light": true,
+      "sparks": true,
+      "anchor": [
+        4.80282,
+        2.28506,
+        0.34424
+      ],
+      "size": 0.37906,
+      "intensity": 0.7,
+      "width": 0.21661,
+      "shadows": false,
+      "light_offset": [
+        -0.12606,
+        0.1083,
+        -0.00855
+      ]
+    },
+    {
+      "type": "fire",
+      "cardinality": 11,
+      "speed": 1,
+      "light": true,
+      "sparks": true,
+      "anchor": [
+        4.7041,
+        2.23356,
+        1.0294
+      ],
+      "size": 0.37906,
+      "intensity": 0.7,
+      "width": 0.21661,
+      "shadows": false,
+      "light_offset": [
+        -0.12373,
+        0.1083,
+        -0.0256
+      ]
+    },
+    {
+      "type": "fire",
+      "cardinality": 13,
+      "speed": 1,
+      "light": true,
+      "sparks": true,
+      "anchor": [
+        4.50557,
+        2.11469,
+        1.70095
+      ],
+      "size": 0.37906,
+      "intensity": 0.7,
+      "width": 0.21661,
+      "shadows": false,
+      "light_offset": [
+        -0.11903,
+        0.1083,
+        -0.04241
+      ]
+    },
+    {
+      "type": "fire",
+      "cardinality": 15,
+      "speed": 1,
+      "light": true,
+      "sparks": true,
+      "anchor": [
+        4.2222,
+        1.86769,
+        2.31808
+      ],
+      "size": 0.37906,
+      "intensity": 0.7,
+      "width": 0.21661,
+      "shadows": false,
+      "light_offset": [
+        -0.11228,
+        0.1083,
+        -0.05795
+      ]
+    }
+  ]
 }
