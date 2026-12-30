@@ -64,6 +64,13 @@ accepted input limits are documented in `components/README.md`.
 `generate_torch.py` makes the torch of the walls (`fire-torch`) and of the docents' hands
 (`hand-torch`) from nothing, form and textures (root ADR-0040).
 
+`generate_torch_rooms.js [--note "what changed"] [torch ...]` writes the torch rooms as areas
+(`models/environments/torch-room-NN`) from the plan layouts in the SDK. With numbers it makes those
+rooms, without it makes again the ones that are there; unchanged rooms are not written. Names,
+notes and folder edited in the app are kept. The granite is
+`torch-room-stone/`, three seamless pictures (colour, hewn relief, roughness with glints) made by `generate_torch_room_stone.py` (NumPy + Pillow);
+the blocks themselves come from the SDK (`game/TorchRoomMasonry.js`).
+
 `generate_stone_materials.py [--only ID ...]` regenerates the original stone
 doorway materials (stone-pillar, stone-lintel, stone-wall-block-large/-medium/-small)
 into each asset's `runtime/`. NumPy + Pillow only; deterministic. Geometry is in

@@ -8,3 +8,14 @@ Give each environment a permanent asset ID and the same per-asset layout describ
 in `../README.md`. Document its component IDs/versions, scene arrangement, edits
 and combined attribution/license requirements. Register its record in
 `../catalog.json` as `environments/<asset-id>/asset.json`.
+
+## Torch rooms
+
+`torch-room-01`, `-03` ... `-15` (page "areas", folder "torch rooms") are the fixed parts of
+every torch room of that torch: floor, tiers, transport disk, carpet and wall. They are generated
+from the plan layouts by `scripts/generate_torch_rooms.js`; do not edit the GLBs. Nodes are named
+`floor`, `tier-<number>`, `disk`, `carpet`, `carpet-edge`, `wall` and `mortar` (the bed in the joints).
+`wall` has three materials, with less sheen the higher the course, so that the top stays black.
+Every stone block is modelled, no two alike; its grime and shade are in the colors of its points. Meters, Y up, the origin on the
+floor under the disk, the door at +X, positive i at -Z. Plan of work: root
+`game/experiences/torch-room/AREA-PLAN.md`.

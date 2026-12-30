@@ -1,5 +1,8 @@
 # Asset service tests
 
+`generate_torch_rooms.test.js` makes torch rooms in a temporary library: parts and measures of the
+files, records and folder, what a repeated run keeps, and the darkening of the stone.
+
 `optimize_glb.test.js` verifies byte-exact decoding, retained geometry/morph/clip
 metadata and image payloads, deterministic encoding, immutable derived packages,
 source preservation, and safe rejection of unsupported input. It uses temporary
