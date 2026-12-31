@@ -9,7 +9,13 @@
 // what follows from the model is written, so names, notes and folder can be edited in the app.
 //
 // With them come the eight torches over the door: the library's own wall torch (`fire-torch`), in the
-// size of the one a docent carries. Their fires are effects of the room, for whoever draws it.
+// size of the one a docent carries (`generate_torch.py`, `HELD`). Their fires are effects of the room, for whoever
+// draws it. Torches and doorway are marked `casts_shadow`: each fire throws their shadows on the stone, where the
+// fires beside it still shine, so a shadow has the colours of its neighbours. The stone itself casts none, or eight
+// lights would draw the whole room dozens of times for each picture.
+//
+// On every place of an emblem stands the library's pedestal, its front to the centre. Its nameplate is blank in
+// the file; the node says what is etched into it (`extras.nameplate`, the room code), for whoever draws it.
 //
 // Materials: granite (`generate_torch_room_stone.py`), the same in every room, each block with its own
 // piece of it, darkening with height to black; the carpet in the hue of the world, as on the docents'
@@ -31,8 +37,12 @@ export const TORCH_ROOM_FOLDER = "torch rooms";
 const STONE = path.join(import.meta.dirname, "torch-room-stone");
 const STONE_TILE = 4; // metres to one width of the granite
 const FRAME_TILE = 2; // the same of the pale granite of the doorway
-const TORCH = "ingredients/fire-torch"; // the wall torch: as large as the hand torch times
-const TORCH_SCALE = 2.77; // this, so it is made that much smaller here
+const TORCH = "ingredients/fire-torch"; // the wall torch
+const PEDESTAL = "ingredients/torch-room-pedestal"; // its front is +Z
+// Where a fire's light stands from its bowl, in metres of the wall torch: higher in the flame and nearer the wall
+// than that torch has it alone, so that the shadows run down the wall to the lintel.
+const LIGHT = [0, 0.5, 0.2];
+const CASTS = { extras: { casts_shadow: true } };
 const RELIEF_TILES = 2; // how often its relief repeats in that
 // Stone glints, but not where it is dark: a sheen does not fade with the colour, so high courses have
 // less of it, and the highest, like the bed of the joints, none. `above`: the light left on a course.
@@ -106,10 +116,12 @@ const read_granite = async () => ({
   pale: await readFile(path.join(STONE, "pale_granite.jpg")),
 });
 
-/** The wall torch of the library: its model and its fires. */
-async function read_torch(directory) {
-  const folder = path.join(directory, TORCH),
-    record = JSON.parse(await readFile(path.join(folder, "asset.json"), "utf8"));
+/** A model of the library, with its fires if it has any. */
+async function read_model(directory, asset) {
+  const folder = path.join(directory, asset),
+    record = JSON.parse(
+      await readFile(path.join(folder, "asset.json"), "utf8"),
+    );
   return {
     ...read_glb(await readFile(path.join(folder, record.runtime.path))),
     effects: record.effects,
@@ -137,31 +149,32 @@ export function torch_fires(torches, effects) {
       ...fire,
       cardinality: torch.number,
       anchor: on_wall(fire.anchor, torch).map((value, k) =>
-        tidy(torch.position[k] + value / TORCH_SCALE),
+        tidy(torch.position[k] + value * torch.scale),
       ),
-      size: tidy(fire.size / TORCH_SCALE),
-      width: tidy(fire.width / TORCH_SCALE),
-      // Eight lights that cast shadows would draw the room dozens of times for each picture.
-      shadows: false,
+      size: tidy(fire.size * torch.scale),
+      width: tidy(fire.width * torch.scale),
       light_offset: [
-        ...on_wall([fire.light_offset[0], 0, fire.light_offset[2]], {
+        ...on_wall([LIGHT[0], 0, LIGHT[2]], {
           ...torch,
           tilt: 0,
         }),
-      ].map((value, k) =>
-        tidy((k === 1 ? fire.light_offset[1] : value) / TORCH_SCALE),
-      ),
+      ].map((value, k) => tidy((k === 1 ? LIGHT[1] : value) * torch.scale)),
     })),
   );
 }
 
-/** Adds the torch's model to a file being made, once, and a node for each place it hangs. */
-function hang_torches({ json, view, torch, torches }) {
-  const { json: from, binary } = torch,
+/** Adds a model to a file being made, once; returns [{ name, mesh }], its parts as they are there. */
+function add_model({ json, view, model }) {
+  const { json: from, binary } = model,
     first = Object.fromEntries(
-      ["accessors", "images", "textures", "materials", "meshes", "samplers"].map(
-        (key) => [key, json[key].length],
-      ),
+      [
+        "accessors",
+        "images",
+        "textures",
+        "materials",
+        "meshes",
+        "samplers",
+      ].map((key) => [key, json[key].length]),
     ),
     views = from.bufferViews.map(({ byteOffset = 0, byteLength, target }) =>
       view(binary.subarray(byteOffset, byteOffset + byteLength), target),
@@ -174,7 +187,10 @@ function hang_torches({ json, view, torch, torches }) {
     })),
   );
   json.images.push(
-    ...from.images.map((one) => ({ ...one, bufferView: views[one.bufferView] })),
+    ...from.images.map((one) => ({
+      ...one,
+      bufferView: views[one.bufferView],
+    })),
   );
   json.samplers.push(...from.samplers);
   json.textures.push(
@@ -194,6 +210,7 @@ function hang_torches({ json, view, torch, torches }) {
         ),
       },
       normalTexture: texture(one.normalTexture),
+      emissiveTexture: texture(one.emissiveTexture),
     })),
   );
   json.meshes.push(
@@ -211,21 +228,46 @@ function hang_torches({ json, view, torch, torches }) {
       })),
     })),
   );
+  return from.meshes.map(({ name }, i) => ({ name, mesh: first.meshes + i }));
+}
+
+/** A node for each torch where it hangs, in one for all; returns its number. */
+function hang_torches({ json, parts, torches }) {
   const add = (node) => json.nodes.push(node) - 1;
-  const hung = torches.map(({ number, position, turn, tilt }) => {
+  const hung = torches.map(({ number, position, turn, tilt, scale }) => {
     const [sy, cy] = [Math.sin(turn / 2), Math.cos(turn / 2)],
       [sz, cz] = [Math.sin(tilt / 2), Math.cos(tilt / 2)];
     return add({
       name: `torch-${number}`,
       translation: position,
       rotation: [sy * sz, sy * cz, cy * sz, cy * cz], // tilt first, then turn
-      scale: Array(3).fill(1 / TORCH_SCALE),
-      children: from.meshes.map(({ name }, i) =>
-        add({ name: `torch-${number} ${name}`, mesh: first.meshes + i }),
+      scale: Array(3).fill(scale),
+      children: parts.map(({ name, mesh }) =>
+        add({ name: `torch-${number} ${name}`, mesh, ...CASTS }),
       ),
     });
   });
   return add({ name: "torches", children: hung });
+}
+
+/** The same for the pedestals, one for each emblem. */
+function stand_pedestals({ json, parts, emblems }) {
+  const add = (node) => json.nodes.push(node) - 1;
+  const standing = emblems.map(({ code, position, turn }) =>
+    add({
+      name: `pedestal-${code}`,
+      translation: position,
+      rotation: [0, Math.sin(turn / 2), 0, Math.cos(turn / 2)],
+      children: parts.map(({ name, mesh }) =>
+        add({
+          name: `pedestal-${code} ${name}`,
+          mesh,
+          ...(name === "designation" && { extras: { nameplate: code } }),
+        }),
+      ),
+    }),
+  );
+  return add({ name: "pedestals", children: standing });
 }
 
 const material_of = (part) =>
@@ -256,7 +298,7 @@ function by_sheen(part, { wall }) {
 }
 
 /** { bytes, size, triangles, effects } of one layout's room as a GLB. */
-export function torch_room_glb(layout, granite, torch) {
+export function torch_room_glb(layout, granite, { torch, pedestal }) {
   const { parts, measures } = torch_room_shell(layout),
     hue = FractoColors.pattern_hue(layout.world),
     chunks = [],
@@ -425,10 +467,7 @@ export function torch_room_glb(layout, granite, torch) {
     ["granite", { mimeType: "image/jpeg", bytes: granite.colour }],
     ["granite relief", { mimeType: "image/jpeg", bytes: granite.relief }],
     ["tufts", { mimeType: "image/png", bytes: tufts() }],
-    [
-      "granite roughness",
-      { mimeType: "image/jpeg", bytes: granite.roughness },
-    ],
+    ["granite roughness", { mimeType: "image/jpeg", bytes: granite.roughness }],
     ["pale granite", { mimeType: "image/jpeg", bytes: granite.pale }],
   ].map(([name, { mimeType, bytes }]) => ({
     name,
@@ -441,7 +480,11 @@ export function torch_room_glb(layout, granite, torch) {
       extensionsUsed: ["KHR_materials_specular", "KHR_texture_transform"],
       scene: 0,
       scenes: [{ name: room, nodes: [] }],
-      nodes: parts.map(({ name }, mesh) => ({ name, mesh })),
+      nodes: parts.map(({ name }, mesh) => ({
+        name,
+        mesh,
+        ...(name === "frame" && CASTS),
+      })),
       meshes,
       materials,
       samplers: [
@@ -452,10 +495,23 @@ export function torch_room_glb(layout, granite, torch) {
       accessors,
       bufferViews,
     };
-  const arc = hang_torches({ json, view, torch, torches: measures.torches });
+  const furniture = [
+    hang_torches({
+      json,
+      parts: add_model({ json, view, model: torch }),
+      torches: measures.torches,
+    }),
+    stand_pedestals({
+      json,
+      parts: add_model({ json, view, model: pedestal }),
+      emblems: measures.emblems,
+    }),
+  ];
   json.scenes[0].nodes.push(
-    json.nodes.push({ name: room, children: [...parts.map((_, i) => i), arc] }) -
-      1,
+    json.nodes.push({
+      name: room,
+      children: [...parts.map((_, i) => i), ...furniture],
+    }) - 1,
   );
   json.buffers = [{ byteLength: offset }];
   const count = (list, each) => list.reduce((sum, one) => sum + each(one), 0);
@@ -466,16 +522,24 @@ export function torch_room_glb(layout, granite, torch) {
       (metres) => Math.round(metres * 1000) / 1000,
     ),
     effects: torch_fires(measures.torches, torch.effects),
-    // As drawn: the torch is in the file once, but hangs there eight times.
+    // As drawn: torch and pedestal are in the file once, but stand there many times.
     triangles:
       count(parts, ({ indices }) => indices.length / 3) +
-      measures.torches.length *
-        count(torch.json.meshes, ({ primitives }) =>
-          count(
-            primitives,
-            ({ indices }) => torch.json.accessors[indices].count / 3,
-          ),
-        ),
+      [
+        [torch, measures.torches],
+        [pedestal, measures.emblems],
+      ].reduce(
+        (sum, [model, places]) =>
+          sum +
+          places.length *
+            count(model.json.meshes, ({ primitives }) =>
+              count(
+                primitives,
+                ({ indices }) => model.json.accessors[indices].count / 3,
+              ),
+            ),
+        0,
+      ),
   };
 }
 
@@ -488,7 +552,7 @@ function new_record(layout, id, date) {
     id,
     version: "1.0.0",
     name,
-    description: `The fixed parts of every torch room of torch ${world} (numbers ${numbers.join(", ")}; ${rooms} rooms): floor and tiers of rough stone blocks in circles round the transport disk, carpet in the world's hue, and the wall of curved stone blocks with its doorway, open at the top and black from 10 m up. ${layout.rings.length === 1 ? "One ring of emblems" : `${layout.rings.length} rings of emblems`} (${rings}). The doorway has a frame of pale stone, and over it the arc of eight torches, 1 to 15, burning in the colours of their numbers. Pedestals, docents and emblems are not part of it. The door is at +X; positive i is at -Z.`,
+    description: `The fixed parts of every torch room of torch ${world} (numbers ${numbers.join(", ")}; ${rooms} rooms): floor and tiers of rough stone blocks in circles round the transport disk, carpet in the world's hue, and the wall of curved stone blocks with its doorway, open at the top and black from 10 m up. ${layout.rings.length === 1 ? "One ring of emblems" : `${layout.rings.length} rings of emblems`} (${rings}). The doorway has a frame of pale stone, and over it the arc of eight torches, 1 to 15, burning in the colours of their numbers. A pedestal stands at the place of every emblem, facing the centre. Docents and emblems are not part of it. The door is at +X; positive i is at -Z.`,
     category: "environment",
     model_category: "area",
     tags: ["torch room", "docent", "area", "stone", "carpet"],
@@ -548,7 +612,10 @@ export async function generate_torch_rooms(
     return layout;
   });
   const granite = await read_granite(),
-    torch = await read_torch(directory),
+    models = {
+      torch: await read_model(directory, TORCH),
+      pedestal: await read_model(directory, PEDESTAL),
+    },
     index_file = path.join(directory, "catalog.json"),
     index = JSON.parse(await readFile(index_file, "utf8")),
     date = now.toISOString().slice(0, 10),
@@ -558,7 +625,7 @@ export async function generate_torch_rooms(
     const id = `torch-room-${String(layout.world).padStart(2, "0")}`,
       folder = path.join(directory, "environments", id),
       model = `runtime/${id}.glb`,
-      made = torch_room_glb(layout, granite, torch),
+      made = torch_room_glb(layout, granite, models),
       known = await read_or(path.join(folder, "asset.json"), null),
       before = await read_or(path.join(folder, model), null),
       record = known ? JSON.parse(known) : new_record(layout, id, date),

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "id": "hand-torch",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "name": "Hand torch",
-  "description": "The torch a docent carries: the fire torch without its bracket, upright, 0.37 m long, so that its handle fills the kit's hand. The origin is in the middle of the grip. A docent's own is as much larger or smaller as its hand is.",
+  "description": "The torch a docent carries: the fire torch without its bracket, upright, 0.52 m long, in the size of the torches over the doors of the torch rooms; its handle is drawn in where it fills the kit's hand. The origin is in the middle of the grip. A docent's own is as much larger or smaller as its hand is.",
   "category": "environment",
   "model_category": "material",
   "tags": [
@@ -47,6 +47,11 @@
       "date": "2026-12-29",
       "action": "generate",
       "description": "Made here from nothing together with the fire torch (scripts/generate_torch.py), for the docents' movement carry_torch (user). Replaces a version made from a bought model."
+    },
+    {
+      "date": "2026-12-30",
+      "action": "generate",
+      "description": "1.42 times as large, with the flame in the proportions of torch_wall (user); the grip stays as thick as the hand closes around. By Claude Opus 5.6 (claude-opus-5-6)."
     }
   ],
   "effects": [
@@ -58,12 +63,12 @@
       "sparks": true,
       "anchor": [
         0,
-        0.169,
+        0.2404,
         0
       ],
-      "size": 0.27,
-      "intensity": 0.8,
-      "width": 0.15,
+      "size": 0.5392,
+      "intensity": 0.7,
+      "width": 0.3081,
       "shadows": false,
       "light_offset": null
     }

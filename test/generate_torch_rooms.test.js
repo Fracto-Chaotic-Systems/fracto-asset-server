@@ -16,15 +16,16 @@ import {
 
 const json_of = async (file) => JSON.parse(await readFile(file, "utf8"));
 
-/** A library that has only the wall torch; removed after the test. */
+/** A library that has only the wall torch and the pedestal; removed after the test. */
 async function library(t) {
   const directory = await mkdtemp(path.join(tmpdir(), "fracto-rooms-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
-  await cp(
-    path.resolve(import.meta.dirname, "../models/ingredients/fire-torch"),
-    path.join(directory, "ingredients/fire-torch"),
-    { recursive: true },
-  );
+  for (const asset of ["fire-torch", "torch-room-pedestal"])
+    await cp(
+      path.resolve(import.meta.dirname, "../models/ingredients", asset),
+      path.join(directory, "ingredients", asset),
+      { recursive: true },
+    );
   await writeFile(
     path.join(directory, "catalog.json"),
     JSON.stringify({ schema_version: 1, assets: [] }),
@@ -61,7 +62,11 @@ test("rooms become areas in their folder, with the shell's parts and measures", 
     );
   assert.deepEqual(
     json.meshes.map(({ name }) => name),
-    [...parts.map(({ name }) => name), "bronze", "iron", "cord"],
+    [
+      ...parts.map(({ name }) => name),
+      ...["bronze", "iron", "cord"],
+      ...["wood", "designation", "platform", "metal", "light"],
+    ],
   );
   json.meshes.slice(0, parts.length).forEach(({ primitives }, i) => {
     const [{ attributes }] = primitives,
@@ -69,7 +74,10 @@ test("rooms become areas in their folder, with the shell's parts and measures", 
       { byteOffset } = json.bufferViews[points.bufferView];
     assert.equal(points.count, parts[i].positions.length / 3);
     assert.equal(
-      primitives.reduce((sum, one) => sum + json.accessors[one.indices].count, 0),
+      primitives.reduce(
+        (sum, one) => sum + json.accessors[one.indices].count,
+        0,
+      ),
       parts[i].indices.length,
     );
     // Stone loses its sheen on the way up into the dark.
@@ -170,7 +178,11 @@ test("eight torches burn over the door in the colours of their numbers, each at 
     validate_material_effects(effects).map(({ cardinality }) => cardinality),
     [1, 3, 5, 7, 9, 11, 13, 15],
   );
-  assert.ok(effects.every(({ shadows }) => shadows === false));
+  assert.ok(effects.every(({ shadows }) => shadows));
+  // The torches and the doorway cast shadows, the many blocks of the room do not.
+  const casting = json.nodes.filter(({ extras }) => extras?.casts_shadow);
+  assert.equal(casting.length, 8 * 3 + 1);
+  assert.ok(casting.every(({ name }) => /^(frame$|torch-\d+ )/.test(name)));
   for (const fire of effects) {
     const {
         translation: p,
@@ -193,7 +205,59 @@ test("eight torches burn over the door in the colours of their numbers, each at 
       ),
     );
     // In front of the wall and over the lintel.
-    assert.ok(Math.hypot(fire.anchor[0], fire.anchor[2]) < Math.hypot(p[0], p[2]));
+    assert.ok(
+      Math.hypot(fire.anchor[0], fire.anchor[2]) < Math.hypot(p[0], p[2]),
+    );
     assert.ok(fire.anchor[1] > p[1]);
   }
+});
+
+test("a glowing pedestal stands at every emblem of the layout, its nameplate to the centre", async (t) => {
+  const directory = await library(t);
+  await generate_torch_rooms([5], { directory });
+  const { json } = read_glb(
+      await readFile(
+        path.join(
+          directory,
+          "environments/torch-room-05/runtime/torch-room-05.glb",
+        ),
+      ),
+    ),
+    layout = WORLD_LAYOUTS.find(({ world }) => world === 5),
+    pedestals = json.nodes.filter(({ name }) => /^pedestal-\S+$/.test(name)),
+    codes = layout.rings.flatMap(({ emblems }) =>
+      emblems.map(({ code }) => code),
+    );
+  assert.deepEqual(
+    pedestals.map(({ name }) => name),
+    codes.map((code) => `pedestal-${code}`),
+  );
+  for (const { ring, emblem } of layout.rings.flatMap((ring) =>
+    ring.emblems.map((emblem) => ({ ring, emblem })),
+  )) {
+    const {
+        translation: [x, y, z],
+        rotation: [, sin, , cos],
+        children,
+      } = pedestals.find(({ name }) => name === `pedestal-${emblem.code}`),
+      far = Math.hypot(x, z);
+    assert.ok(
+      Math.abs(far - ring.radius * layout.plan.metres_per_unit) < 0.001,
+    );
+    assert.ok(Math.abs(y - ring.elevation_m) < 0.01, emblem.code);
+    // +Z, turned, points at the middle.
+    assert.ok(Math.abs(2 * sin * cos + x / far) < 1e-6);
+    assert.ok(Math.abs(cos * cos - sin * sin + z / far) < 1e-6);
+    const plates = children
+      .map((child) => json.nodes[child])
+      .filter(({ extras }) => extras);
+    assert.deepEqual(
+      plates.map(({ name, extras }) => [name, extras]),
+      [[`pedestal-${emblem.code} designation`, { nameplate: emblem.code }]],
+    );
+  }
+  for (const name of ["white metal", "light"])
+    assert.ok(
+      json.materials.find((one) => one.name === name).emissiveFactor[0] > 0.1,
+    );
 });

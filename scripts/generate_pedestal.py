@@ -36,6 +36,10 @@ PLATE_WIDTH, PLATE_HEIGHT, PLATE_THICK, PLATE_CORNER = 0.20, 0.048, 0.0024, 0.00
 SEGMENTS, REPEATS = 128, 4
 
 
+# How much light the white parts give by themselves, always, so that a pedestal is seen in the dark (user, 2026-12-30).
+GLOW, RING_GLOW = 0.8, 1.0
+
+
 def slope(y):
     return BASE_R + (TOP_R - BASE_R) * y / HEIGHT
 
@@ -313,9 +317,9 @@ def main():
     materials = [
         textured("wood", 0, 0.0, 0.5, 0.7),
         textured("brass", 2, 0.7, 0.34, 0.4),
-        textured("white metal", 4, 0.12, 0.42, 0.6),
+        {**textured("white metal", 4, 0.12, 0.42, 0.6), "emissiveTexture": {"index": 4}, "emissiveFactor": [GLOW] * 3},
         {"name": "steel", "pbrMetallicRoughness": {"baseColorFactor": [0.115, 0.125, 0.14, 1], "metallicFactor": 0.95, "roughnessFactor": 0.27}},
-        {"name": "light", "pbrMetallicRoughness": {"baseColorFactor": [0.62, 0.66, 0.68, 1], "metallicFactor": 0.0, "roughnessFactor": 0.25}, "emissiveFactor": [0, 0, 0]},
+        {"name": "light", "pbrMetallicRoughness": {"baseColorFactor": [0.62, 0.66, 0.68, 1], "metallicFactor": 0.0, "roughnessFactor": 0.25}, "emissiveFactor": [RING_GLOW] * 3},
     ]
     write_glb({"wood": (wood, 0), "designation": (nameplate(), 1), "platform": (deck, 2), "metal": (metal, 3), "light": (light, 4)}, materials, images, OUT,
               {"diameter_m": 2 * BASE_R, "platform_diameter_m": 2 * TOP_R, "height_m": HEIGHT, "nameplate_m": [PLATE_WIDTH, PLATE_HEIGHT]})

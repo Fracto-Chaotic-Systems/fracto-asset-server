@@ -12,7 +12,8 @@ sit the bulbs of period 3 at their true height and size.
 The plate on the wall is the cardioid once more.
 
 Hand torch: meters, Y up, the origin in the middle of the grip, as thick there as the kit's hand closes around
-(`hands.handles.grip.radius`). Wall torch: meters, Y up, front +Z, the wall is the plane z = 0 and y = 0 the height it is placed at.
+(`hands.handles.grip.radius`). Everything else of it is `HELD` times the design, the size of the torches in the torch rooms, so the
+handle is drawn in where the hand lies. Wall torch: meters, Y up, front +Z, the wall is the plane z = 0 and y = 0 the height it is placed at.
 The flames are told in the two `asset.json` (`effects`) and copied into the files: run this after changing them.
 
 Design and making: Claude Opus 5.6 (claude-opus-5-6), for Mike Hall. No outside model, picture or texture is used.
@@ -32,6 +33,7 @@ SMALL, SMALL_CUSP = 0.030, -0.098  # the same of the set at the end of the needl
 RIBS = 8
 BRIM, TIPS, COALS = 1.95, 0.95, -0.22  # along the cardioid: the edge of the bowl, the ends of the ribs; the height of the coals in it
 WALL, LEAN, FOOT, GRIP = 2.77, np.radians(24), 0.117, 0.28  # size to the hand torch; its axis: from the wall at y 0; the grip on it
+HELD = 1.4225  # the hand torch to the design: WALL times `torch_scale` of the rooms' layouts (game/worlds/build_manifest.py)
 TILE = 0.12  # meters of the hand torch to one width of a texture
 PIXELS = 512
 MATERIALS = {"bronze": (0.8, 0.95), "iron": (0.65, 1.0), "cord": (0.0, 1.0)}  # metallic, roughness (times the texture)
@@ -146,8 +148,8 @@ def coals(floor, radius):
         yield "iron", (p + (np.sin(a) * far, floor + 0.004, np.cos(a) * far), n, uv, f)
 
 
-def torch():
-    """What both have in common, as the hand torch has it: a list of (material, part)."""
+def torch(held=1):
+    """What both have in common: a list of (material, part). `held`: made that much larger, but not in the grip."""
     r, h = cardioid(np.linspace(BRIM, np.pi, 16))
     outside = np.stack([r * BOWL, CUSP + (h - 0.25) * BOWL], 1)
     (wide, brim), wall = outside[0], 0.004
@@ -172,16 +174,18 @@ def torch():
     ]
     low = bulb - BOWL / 4
     # collar, shaft, collar, needle
+    slim = RADIUS / held
+    grip = [(RADIUS, 0.0535), *([(RADIUS, 0.0515), ((RADIUS + slim) / 2, 0.0455), (slim, 0.0395)] if held > 1 else []), (slim, 0.02)]
     parts += [
         ("iron", turned([(0, low + 0.008), (0.0125, low + 0.008), (0.0185, low + 0.004), (0.0195, low), (0.0185, low - 0.004), (0.0145, low - 0.007)])),
         ("bronze", turned([(0.0145, low - 0.006), (0.0145, -0.062)], 24)),
-        ("cord", turned([(0.0145, 0.0555), (RADIUS, 0.0535), (RADIUS, 0.02), (RADIUS, -0.02), (RADIUS, -0.0535), (0.0145, -0.0555)], 24, twist=1 / 12)),
+        ("cord", turned([(0.0145, 0.0555), *grip, *((r, -y) for r, y in grip[::-1]), (0.0145, -0.0555)], 24, twist=1 / 12)),
         ("iron", turned([(0.0145, -0.058), (0.018, -0.061), (0.019, -0.065), (0.018, -0.069), (0.0125, -0.073), (0.0085, -0.08),
                          (0.0065, -0.09), (0.0055, SMALL_CUSP - 0.004)], 24)),
         ("bronze", turned(bowl(SMALL, SMALL_CUSP, 17), 24)),
         ("bronze", ball((0, SMALL_CUSP - 1.25 * SMALL, 0), SMALL / 4, 16, 10)),
     ]
-    return parts
+    return [(material, (p * held, n, uv, f)) for material, (p, n, uv, f) in parts]
 
 
 def on_the_wall(parts):
@@ -334,9 +338,9 @@ def write(asset, parts, pictures):
 
 
 def main():
-    parts, pictures = torch(), textures()
-    write("hand-torch", parts, pictures)
-    write("fire-torch", on_the_wall(parts), pictures)
+    pictures = textures()
+    write("hand-torch", torch(HELD), pictures)
+    write("fire-torch", on_the_wall(torch()), pictures)
 
 
 if __name__ == "__main__":

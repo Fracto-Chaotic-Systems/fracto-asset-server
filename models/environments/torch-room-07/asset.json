@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "id": "torch-room-07",
-  "version": "1.5.0",
+  "version": "1.9.0",
   "name": "Torch room 7",
-  "description": "The fixed parts of every torch room of torch 7 (numbers 7, 14; 22 rooms): floor and tiers of rough stone blocks in circles round the transport disk, carpet in the world's hue, and the wall of curved stone blocks with its doorway, open at the top and black from 10 m up. 2 rings of emblems (7, 14). The doorway has a frame of pale stone, and over it the arc of eight torches, 1 to 15, burning in the colours of their numbers. Pedestals, docents and emblems are not part of it. The door is at +X; positive i is at -Z.",
+  "description": "The fixed parts of every torch room of torch 7 (numbers 7, 14; 22 rooms): floor and tiers of rough stone blocks in circles round the transport disk, carpet in the world's hue, and the wall of curved stone blocks with its doorway, open at the top and black from 10 m up. 2 rings of emblems (7, 14). The doorway has a frame of pale stone, and over it the arc of eight torches, 1 to 15, burning in the colours of their numbers. A pedestal stands at the place of every emblem, facing the centre. Docents and emblems are not part of it. The door is at +X; positive i is at -Z.",
   "category": "environment",
   "model_category": "area",
   "tags": [
@@ -73,6 +73,26 @@
       "date": "2026-12-30",
       "action": "generate",
       "description": "Two columns under a wide lintel, by the golden ratio; steps as high as a pedestal (user)."
+    },
+    {
+      "date": "2026-12-30",
+      "action": "generate",
+      "description": "The arch of torches rises higher; torches and flames in the proportions of torch_wall, casting shadows (user)."
+    },
+    {
+      "date": "2026-12-30",
+      "action": "generate",
+      "description": "Generated from the plan layout with generate_torch_rooms.js."
+    },
+    {
+      "date": "2026-12-30",
+      "action": "generate",
+      "description": "A pedestal at the place of every emblem, glowing slightly (user)."
+    },
+    {
+      "date": "2026-12-30",
+      "action": "generate",
+      "description": "The white of the pedestals much brighter (user)."
     }
   ],
   "construction": {
@@ -121,18 +141,18 @@
       "light": true,
       "sparks": true,
       "anchor": [
-        4.2222,
-        1.86769,
-        -2.31808
+        4.14126,
+        1.9579,
+        -2.33491
       ],
-      "size": 0.37906,
+      "size": 0.53907,
       "intensity": 0.7,
-      "width": 0.21661,
-      "shadows": false,
+      "width": 0.30804,
+      "shadows": true,
       "light_offset": [
-        -0.11228,
-        0.1083,
-        0.05795
+        -0.09124,
+        0.2567,
+        0.04709
       ]
     },
     {
@@ -142,18 +162,18 @@
       "light": true,
       "sparks": true,
       "anchor": [
-        4.50557,
-        2.11469,
-        -1.70095
+        4.43232,
+        2.45065,
+        -1.71525
       ],
-      "size": 0.37906,
+      "size": 0.53907,
       "intensity": 0.7,
-      "width": 0.21661,
-      "shadows": false,
+      "width": 0.30804,
+      "shadows": true,
       "light_offset": [
-        -0.11903,
-        0.1083,
-        0.04241
+        -0.09672,
+        0.2567,
+        0.03446
       ]
     },
     {
@@ -163,18 +183,18 @@
       "light": true,
       "sparks": true,
       "anchor": [
-        4.7041,
-        2.23356,
-        -1.0294
+        4.63654,
+        2.75111,
+        -1.03909
       ],
-      "size": 0.37906,
+      "size": 0.53907,
       "intensity": 0.7,
-      "width": 0.21661,
-      "shadows": false,
+      "width": 0.30804,
+      "shadows": true,
       "light_offset": [
-        -0.12373,
-        0.1083,
-        0.0256
+        -0.10055,
+        0.2567,
+        0.0208
       ]
     },
     {
@@ -184,18 +204,18 @@
       "light": true,
       "sparks": true,
       "anchor": [
-        4.80282,
-        2.28506,
-        -0.34424
+        4.73824,
+        2.89093,
+        -0.34767
       ],
-      "size": 0.37906,
+      "size": 0.53907,
       "intensity": 0.7,
-      "width": 0.21661,
-      "shadows": false,
+      "width": 0.30804,
+      "shadows": true,
       "light_offset": [
-        -0.12606,
-        0.1083,
-        0.00855
+        -0.10244,
+        0.2567,
+        0.00695
       ]
     },
     {
@@ -205,18 +225,18 @@
       "light": true,
       "sparks": true,
       "anchor": [
-        4.80282,
-        2.28506,
-        0.34424
+        4.73824,
+        2.89093,
+        0.34767
       ],
-      "size": 0.37906,
+      "size": 0.53907,
       "intensity": 0.7,
-      "width": 0.21661,
-      "shadows": false,
+      "width": 0.30804,
+      "shadows": true,
       "light_offset": [
-        -0.12606,
-        0.1083,
-        -0.00855
+        -0.10244,
+        0.2567,
+        -0.00695
       ]
     },
     {
@@ -226,18 +246,18 @@
       "light": true,
       "sparks": true,
       "anchor": [
-        4.7041,
-        2.23356,
-        1.0294
+        4.63654,
+        2.75111,
+        1.03909
       ],
-      "size": 0.37906,
+      "size": 0.53907,
       "intensity": 0.7,
-      "width": 0.21661,
-      "shadows": false,
+      "width": 0.30804,
+      "shadows": true,
       "light_offset": [
-        -0.12373,
-        0.1083,
-        -0.0256
+        -0.10055,
+        0.2567,
+        -0.0208
       ]
     },
     {
@@ -247,18 +267,18 @@
       "light": true,
       "sparks": true,
       "anchor": [
-        4.50557,
-        2.11469,
-        1.70095
+        4.43232,
+        2.45065,
+        1.71525
       ],
-      "size": 0.37906,
+      "size": 0.53907,
       "intensity": 0.7,
-      "width": 0.21661,
-      "shadows": false,
+      "width": 0.30804,
+      "shadows": true,
       "light_offset": [
-        -0.11903,
-        0.1083,
-        -0.04241
+        -0.09672,
+        0.2567,
+        -0.03446
       ]
     },
     {
@@ -268,18 +288,18 @@
       "light": true,
       "sparks": true,
       "anchor": [
-        4.2222,
-        1.86769,
-        2.31808
+        4.14126,
+        1.9579,
+        2.33491
       ],
-      "size": 0.37906,
+      "size": 0.53907,
       "intensity": 0.7,
-      "width": 0.21661,
-      "shadows": false,
+      "width": 0.30804,
+      "shadows": true,
       "light_offset": [
-        -0.11228,
-        0.1083,
-        -0.05795
+        -0.09124,
+        0.2567,
+        -0.04709
       ]
     }
   ]

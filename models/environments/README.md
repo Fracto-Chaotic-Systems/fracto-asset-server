@@ -17,7 +17,9 @@ from the plan layouts by `scripts/generate_torch_rooms.js`; do not edit the GLBs
 `floor`, `tier-<number>`, `disk`, `carpet`, `carpet-edge`, `wall`, `mortar` (the bed in the joints),
 `frame` (the doorway, a lowercase pi in proportions for docents), `doorway` (the dark in it) and `torches`, with
 `torch-1` ... `torch-15`: the library's `fire-torch`, once in the file, hung eight times in the size a
-docent carries. Their fires are in `effects` of the record, without shadows.
+docent carries. Their fires are in `effects` of the record; torches and frame are marked `casts_shadow` (glTF extras).
+`pedestals` holds `pedestal-<room code>`, the library's `torch-room-pedestal` at every emblem of the layout, front to the
+centre; its blank nameplate says in `extras.nameplate` what to etch into it.
 `wall` has three materials, with less sheen the higher the course, so that the top stays black.
 Every stone block is modelled, no two alike; its grime and shade are in the colors of its points. Meters, Y up, the origin on the
 floor under the disk, the door at +X, positive i at -Z. Plan of work: root
