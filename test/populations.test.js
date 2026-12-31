@@ -17,6 +17,7 @@ import { create_environment_catalog } from "../environment/catalog.js";
 import {
   create_population_router,
   create_population_store,
+  validate_hand,
 } from "../environment/populations.js";
 
 async function sample(t) {
@@ -96,6 +97,84 @@ test("genes the kit does not have, or cannot be, are refused", async (t) => {
   );
 });
 
+const HAND = {
+  wrist: [0, 0, 0],
+  fingers: Object.fromEntries(
+    ["thumb", "index", "middle", "ring", "pinky"].map((name) => [
+      name,
+      [
+        [10.04, -3, 0],
+        [50, 0, 0],
+        [20, 0, 0],
+      ],
+    ]),
+  ),
+};
+
+test("shapes of the hand are saved by name, and nobody's work is written over", async (t) => {
+  const { store, folder } = await sample(t);
+  assert.deepEqual(await store.hands("docent"), { shapes: {} });
+  const [m, b] = await Promise.all([
+    store.save_hand("docent", "M", { revision: "none", shape: HAND }),
+    store.save_hand("docent", "B", { revision: "none", shape: HAND }),
+  ]);
+  assert.equal(m.hand.changed_on, "2026-12-24");
+  assert.deepEqual(m.hand.fingers.thumb[0], [10, -3, 0]);
+  const { shapes } = await store.hands("docent");
+  assert.deepEqual(Object.keys(shapes), ["B", "M"]);
+  assert.equal(shapes.B.revision, b.hand.revision);
+  await assert.rejects(
+    store.save_hand("docent", "M", { revision: "none", shape: HAND }),
+    /file_conflict/,
+  );
+  await store.save_hand("docent", "M", {
+    revision: m.hand.revision,
+    shape: null,
+  });
+  assert.deepEqual(Object.keys((await store.hands("docent")).shapes), ["B"]);
+  assert.deepEqual(await readdir(path.join(folder, "poses")), ["hands.json"]);
+});
+
+test("what is not a shape of the hand is refused", async (t) => {
+  const { store } = await sample(t);
+  const { thumb, ...four } = HAND.fingers;
+  for (const shape of [
+    {},
+    [],
+    { ...HAND, note: "x" },
+    { ...HAND, wrist: [0, 0] },
+    { ...HAND, wrist: [0, 0, 200] },
+    { ...HAND, wrist: [0, 0, "1"] },
+    { ...HAND, fingers: four },
+    { ...HAND, fingers: { ...four, thumb: thumb.slice(1) } },
+  ])
+    await assert.rejects(
+      store.save_hand("docent", "M", { revision: "none", shape }),
+      /invalid_population_edit/,
+    );
+  for (const name of ["../M", "", "1"])
+    await assert.rejects(
+      store.save_hand("docent", name, { revision: "none", shape: HAND }),
+      /invalid_population_edit/,
+    );
+  await assert.rejects(store.hands("nobody"), /population_not_found/);
+});
+
+test("the letters of the docents are shapes of the hand", async () => {
+  const { schema, credits, shapes } = JSON.parse(
+    await readFile(
+      new URL("../populations/docent/poses/hands.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(schema, "fracto-hand-shapes/1");
+  assert.ok(credits.length);
+  for (const { changed_on, ...shape } of Object.values(shapes)) {
+    assert.match(changed_on, /^\d{4}-\d\d-\d\d$/);
+    assert.deepEqual(validate_hand(shape), shape);
+  }
+});
+
 test("only kit, movement and script files are served", async (t) => {
   const { store, folder } = await sample(t);
   await mkdir(path.join(folder, "scripts"));
@@ -112,6 +191,17 @@ test("only kit, movement and script files are served", async (t) => {
   assert.equal(kit.headers.get("cache-control"), "private, no-cache");
   assert.equal((await kit.json()).genes.length, 2);
   assert.equal((await get("docent/scripts/intro.json")).status, 200);
+  assert.deepEqual(await (await get("docent/hands")).json(), { shapes: {} });
+  const sent = await fetch(
+    `http://127.0.0.1:${server.address().port}/populations/docent/hands/A`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ revision: "none", shape: HAND }),
+    },
+  );
+  assert.equal(sent.status, 200);
+  assert.equal((await sent.json()).name, "A");
   for (const url of [
     "docent/kit/missing.jpg",
     "docent/other/kit.json",
@@ -297,6 +387,70 @@ test("walking and running go round without a jump, on the carpet", async () => {
   assert.ok(high(walk).every((x) => x === 0), "one foot is always down");
   assert.ok(high(run).some((x) => x > 0.01), "both are in the air");
   assert.ok(run.pace > 2 * walk.pace);
+});
+
+test("in contrapposto one leg carries, and shoulders and hips tilt against each other", async () => {
+  const folder = new URL("../populations/docent/", import.meta.url),
+    read = async (file) =>
+      JSON.parse(await readFile(new URL(file, folder), "utf8")),
+    doc = await read("movements/contrapposto.json"),
+    { skeleton } = await read("kit/kit.json"),
+    { under } = await read("movements/index.json");
+  assert.ok(under.includes("contrapposto"), "gestures can lie on it");
+  const times = ([ax, ay, az, aw], [bx, by, bz, bw]) => [
+      aw * bx + ax * bw + ay * bz - az * by,
+      aw * by - ax * bz + ay * bw + az * bx,
+      aw * bz + ax * by - ay * bx + az * bw,
+      aw * bw - ax * bx - ay * by - az * bz,
+    ],
+    back = ([x, y, z, w]) => [-x, -y, -z, w],
+    names = skeleton.map(({ name }) => name);
+  /** How a joint has turned from rest at a frame, in the character's axes. */
+  const change = (name, frame) => {
+    const i = names.indexOf(name),
+      { parent, rest } = skeleton[i],
+      data = doc.turns[name] && Buffer.from(doc.turns[name], "base64"),
+      at = data && data.length > 8 ? frame * 8 : 0,
+      own = data
+        ? [0, 2, 4, 6].map((k) => data.readInt16LE(at + k) / 32767)
+        : [0, 0, 0, 1],
+      turned = times(times(rest, own), back(rest));
+    return parent < 0 ? turned : times(change(names[parent], frame), turned);
+  };
+  // degrees by which a line from the docent's left to its right rises
+  const tilt = (q) => {
+    const [, , z] = times(times(q, [-1, 0, 0, 0]), back(q));
+    return (Math.asin(z) * 180) / Math.PI;
+  };
+  const bend = (side, frame) => {
+    const [, , , w] = times(
+      back(change(`thigh_${side}`, frame)),
+      change(`calf_${side}`, frame),
+    );
+    return (2 * Math.acos(Math.min(1, Math.abs(w))) * 180) / Math.PI;
+  };
+  for (const frame of [0, 45, 90, doc.frames - 1]) {
+    assert.ok(tilt(change("pelvis", frame)) > 5);
+    assert.ok(tilt(change("spine_03", frame)) < -3);
+    assert.ok(bend("l", frame) > bend("r", frame) + 20, "the free knee bends");
+  }
+  assert.deepEqual(
+    doc.rules.map(({ rule, side }) => [rule, side]),
+    [
+      ["hands_follow_arms", undefined],
+      ["soles_on_floor", "r"],
+      ["foot_on_floor", "l"],
+    ],
+  );
+  // it goes on without a jump
+  for (const [joint, text] of Object.entries(doc.turns)) {
+    const data = Buffer.from(text, "base64");
+    if (data.length === 8) continue;
+    for (let k = 0; k < 4; k++) {
+      const step = data.readInt16LE(data.length - 8 + k * 2) - data.readInt16LE(k * 2);
+      assert.ok(Math.abs(step) / 32767 < 0.02, joint);
+    }
+  }
 });
 
 test("what is made from other movements is as new as they are", async () => {

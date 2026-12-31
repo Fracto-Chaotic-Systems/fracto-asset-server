@@ -8,7 +8,8 @@ Many individuals of one species, assembled in the game from a shared kit (root
 | `population.json` | Who there is: one genome for every emblem of the world layouts, and `rank`, the docent's place among those of the same number (`place.number`) from youngest (1) to oldest; age follows it (root ADR-0033). | `skills/character-archetype/scripts/population.py` (root repository). Do not edit by hand. |
 | `edits.json` | Reviews from the app: changed genes, verdict and note per docent. Appears with the first review. | The app's page "docents". Commit it to keep the reviews. |
 | `kit/` | The shared body, what every gene does to it, colour and hair rules, textures, provenance. | `character_kit.py`, in Blender. |
-| `movements/` | One file per movement, shared by all, and `index.json`: their order, and in `groups` how the page "docents" sorts them (by hand; a movement in no group is shown as "not sorted yet"). Scripts can have `groups` too. | `character_moves.py`, in Blender; the eyes alone (`look_...`, `cross_eyed`, `eye_roll`) by `gaze.py`, `walk` and `run` by `gait.py`, turns of the torso by `torso.py`, gestures of the arms by `arms.py`, without it: `python skills/character-archetype/scripts/motion.py populations/docent` makes them all. |
+| `movements/` | One file per movement, shared by all, and `index.json`: their order, and in `groups` how the page "docents" sorts them (by hand; a movement in no group is shown as "not sorted yet"). Scripts can have `groups` too. | `character_moves.py`, in Blender; the eyes alone (`look_...`, `cross_eyed`, `eye_roll`) by `gaze.py`, `walk` and `run` by `gait.py`, `contrapposto` by `stance.py`, turns of the torso by `torso.py`, gestures of the arms by `arms.py`, without it: `python skills/character-archetype/scripts/motion.py populations/docent` makes them all. |
+| `poses/hands.json` | Shapes of the hand by name, such as the letters of fingerspelling: degrees from rest for the wrist and three joints of each finger (`[bend, aside, roll]`; root ADR-0041). Drafts, not checked by a signer. The game does not use them yet. | The app's page "expressions", tab "hands". Commit it to keep them. |
 | `scripts/` | What to do, one direction after the other, and `index.json`, their order. | By hand. |
 
 **Hands** are the same for all, set on each docent in its own size (`hands` in `kit/kit.json`, root ADR-0037). They come from Meta's MHR (Apache License 2.0; `kit/MHR-LICENSE.txt`, `kit/fracto-provenance.json`), by
@@ -31,6 +32,7 @@ two share has one definition (`gaze.py`: `WITHIN`, `look_at`; `gestures.json` fo
 
 Served by `environment/populations.js` under `/environment-catalog/populations`:
 `GET /docent` (population with its edits), `GET /docent/kit/<file>`, `GET /docent/movements/<file>`, `GET /docent/scripts/<file>`,
+`GET /docent/hands` and `PATCH /docent/hands/<name>` with `{ revision, shape }` (`shape: null` forgets it),
 `PATCH /docent/individuals/<id>` with `{ revision, genes, verdict, note }`. Genes are checked against the kit. A docent's id is
 its room code, `W5-N2b` (root ADR-0030).
 

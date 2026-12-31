@@ -6,10 +6,11 @@
  *   edits.json       what a reviewer changed: genes, a verdict and a note per individual
  *   kit/             the species' shared body, genes and textures (built in Blender)
  *   movements/       one small file per movement, shared by all
+ *   poses/           hands.json: shapes of the hand made in the app, such as letters (ADR-0041)
  *   scripts/         movements and other scripts in a row, to be played as one (ADR-0031)
  */
 import { createHash, randomUUID } from "node:crypto";
-import { readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
@@ -21,6 +22,9 @@ const FOLDERS = ["kit", "movements", "scripts"];
 export const VERDICTS = ["approved", "revise"];
 const MAX_NOTE = 2000;
 const EDITS_SCHEMA = "fracto-population-edits/1";
+const HANDS_SCHEMA = "fracto-hand-shapes/1";
+const HAND = /^[A-Za-z][A-Za-z0-9_]{0,31}$/; // the name of a shape: a letter, or a word
+const DIGITS = ["thumb", "index", "middle", "ring", "pinky"];
 
 const fail = (message, status = 400) => {
   throw Object.assign(new Error(message), { status });
@@ -61,6 +65,38 @@ export function validate_genes(genes, known) {
   return out;
 }
 
+const only = (value, keys) =>
+  value &&
+  typeof value === "object" &&
+  !Array.isArray(value) &&
+  Object.keys(value).length === keys.length &&
+  keys.every((key) => Object.hasOwn(value, key));
+const three_angles = (value) => {
+  if (
+    !Array.isArray(value) ||
+    value.length !== 3 ||
+    !value.every((x) => Number.isFinite(x) && Math.abs(x) <= 180)
+  )
+    fail("invalid_population_edit");
+  return value.map((x) => Math.round(x * 10) / 10 || 0);
+};
+/** A shape of the hand: degrees from rest, of the wrist and of the three joints of every finger; in tenths. */
+export function validate_hand(shape) {
+  if (!only(shape, ["wrist", "fingers"]) || !only(shape.fingers, DIGITS))
+    fail("invalid_population_edit");
+  return {
+    wrist: three_angles(shape.wrist),
+    fingers: Object.fromEntries(
+      DIGITS.map((name) => {
+        const joints = shape.fingers[name];
+        if (!Array.isArray(joints) || joints.length !== 3)
+          fail("invalid_population_edit");
+        return [name, joints.map(three_angles)];
+      }),
+    ),
+  };
+}
+
 export function create_population_store({
   directory = populations_directory(),
   now = () => new Date(),
@@ -89,6 +125,32 @@ export function create_population_store({
       throw error;
     }
   };
+  const read_hands = async (species) => {
+    try {
+      const hands = await read_json(
+        path.join(folder(species), "poses", "hands.json"),
+      );
+      if (hands.schema !== HANDS_SCHEMA) throw new Error("hands_schema");
+      return hands;
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      await read(species, "population.json"); // there is such a species
+      return { schema: HANDS_SCHEMA, species, credits: [], shapes: {} };
+    }
+  };
+  /** One change after the other, so that none is lost. */
+  const in_turn = (run) => {
+    const result = queue.then(run, run);
+    queue = result.catch(() => {});
+    return result;
+  };
+  const write = async (target, value) => {
+    const stage = `${target}.${randomUUID()}.tmp`;
+    await writeFile(stage, `${JSON.stringify(value, null, 1)}\n`, "utf8");
+    await rename(stage, target);
+  };
+  const hand_with_revision = (hand) =>
+    hand && { ...hand, revision: revision_of(hand) };
   const with_revision = (edit) => ({
     genes: {},
     verdict: null,
@@ -117,7 +179,7 @@ export function create_population_store({
     },
     /** Saves one individual's review. An individual back at its own genes, with no verdict or note, is forgotten. */
     edit(species, id, body) {
-      const run = async () => {
+      return in_turn(async () => {
         if (
           !INDIVIDUAL.test(id ?? "") ||
           !body ||
@@ -160,15 +222,48 @@ export function create_population_store({
             a < b ? -1 : 1,
           ),
         );
-        const target = path.join(folder(species), "edits.json"),
-          stage = `${target}.${randomUUID()}.tmp`;
-        await writeFile(stage, `${JSON.stringify(edits, null, 1)}\n`, "utf8");
-        await rename(stage, target);
+        await write(path.join(folder(species), "edits.json"), edits);
         return { id, edit: with_revision(edits.individuals[id]) };
+      });
+    },
+    /** The shapes of the hand that were made in the app, by name, each with its revision. */
+    async hands(species) {
+      const { shapes } = await read_hands(species);
+      return {
+        shapes: Object.fromEntries(
+          Object.entries(shapes).map(([name, hand]) => [
+            name,
+            hand_with_revision(hand),
+          ]),
+        ),
       };
-      const result = queue.then(run, run);
-      queue = result.catch(() => {});
-      return result;
+    },
+    /** Saves one shape of the hand: { revision, shape }. Without a shape it is forgotten. */
+    save_hand(species, name, body) {
+      return in_turn(async () => {
+        if (!HAND.test(name ?? "") || !only(body, ["revision", "shape"]))
+          fail("invalid_population_edit");
+        const shape = body.shape === null ? null : validate_hand(body.shape),
+          hands = await read_hands(species),
+          was = Object.hasOwn(hands.shapes, name) ? hands.shapes[name] : null;
+        if (body.revision !== revision_of(was)) fail("file_conflict", 409);
+        const { [name]: _, ...others } = hands.shapes;
+        const next = shape && {
+          ...shape,
+          changed_on: now().toISOString().slice(0, 10),
+        };
+        const shapes = Object.fromEntries(
+          Object.entries(next ? { ...others, [name]: next } : others).sort(
+            ([a], [b]) => (a < b ? -1 : 1),
+          ),
+        );
+        await mkdir(path.join(folder(species), "poses"), { recursive: true });
+        await write(path.join(folder(species), "poses", "hands.json"), {
+          ...hands,
+          shapes,
+        });
+        return { name, hand: hand_with_revision(next) };
+      });
     },
   };
 }
@@ -223,6 +318,17 @@ export function create_population_router(store = create_population_store()) {
     "/:species/individuals/:id",
     express.json({ limit: "64kb", strict: true }),
     respond((req) => store.edit(req.params.species, req.params.id, req.body)),
+  );
+  router.get(
+    "/:species/hands",
+    respond((req) => store.hands(req.params.species)),
+  );
+  router.patch(
+    "/:species/hands/:name",
+    express.json({ limit: "16kb", strict: true }),
+    respond((req) =>
+      store.save_hand(req.params.species, req.params.name, req.body),
+    ),
   );
   router.use((error, req, res, next) =>
     error
