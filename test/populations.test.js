@@ -160,6 +160,53 @@ test("what is not a shape of the hand is refused", async (t) => {
   await assert.rejects(store.hands("nobody"), /population_not_found/);
 });
 
+test("a letter can have its arm held otherwise", async (t) => {
+  const { store } = await sample(t);
+  const { hand } = await store.save_hand("docent", "G", {
+    revision: "none",
+    shape: { ...HAND, arm: [-5.04, 2, 8] },
+  });
+  assert.deepEqual(hand.arm, [-5, 2, 8]);
+  for (const arm of [null, [1, 2], [0, 0, 200], "out"])
+    await assert.rejects(
+      store.save_hand("docent", "H", {
+        revision: "none",
+        shape: { ...HAND, arm },
+      }),
+      /invalid_population_edit/,
+    );
+});
+
+test("a letter can move: positions one after the other", async (t) => {
+  const { store } = await sample(t);
+  const place = (at) => ({ at, wrist: [10, 0, 0], arm: [-5, 0, 1], stop: false }),
+    motion = { finger: "pinky", positions: [place(0.204), place(0.5)] };
+  const { hand } = await store.save_hand("docent", "J", {
+    revision: "none",
+    shape: { ...HAND, motion },
+  });
+  assert.equal(hand.motion.positions[0].at, 0.2);
+  const refused = [
+    null,
+    { ...motion, finger: "nose" },
+    { ...motion, positions: [] },
+    { ...motion, positions: [place(0)] },
+    { ...motion, positions: [place(0.5), place(0.5)] },
+    { ...motion, positions: [place(11)] },
+    { ...motion, positions: [{ ...place(1), arm: [0, 0] }] },
+    { ...motion, positions: [{ ...place(1), stop: "yes" }] },
+    { ...motion, positions: Array.from({ length: 17 }, (_, i) => place(i / 2 + 1)) },
+  ];
+  for (const wrong of refused)
+    await assert.rejects(
+      store.save_hand("docent", "Z", {
+        revision: "none",
+        shape: { ...HAND, motion: wrong },
+      }),
+      /invalid_population_edit/,
+    );
+});
+
 test("the letters of the docents are shapes of the hand", async () => {
   const { schema, credits, shapes } = JSON.parse(
     await readFile(

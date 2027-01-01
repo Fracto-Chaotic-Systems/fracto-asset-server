@@ -71,29 +71,76 @@ const only = (value, keys) =>
   !Array.isArray(value) &&
   Object.keys(value).length === keys.length &&
   keys.every((key) => Object.hasOwn(value, key));
-const three_angles = (value) => {
+const angles = (value, count = 3) => {
   if (
     !Array.isArray(value) ||
-    value.length !== 3 ||
+    value.length !== count ||
     !value.every((x) => Number.isFinite(x) && Math.abs(x) <= 180)
   )
     fail("invalid_population_edit");
   return value.map((x) => Math.round(x * 10) / 10 || 0);
 };
-/** A shape of the hand: degrees from rest, of the wrist and of the three joints of every finger; in tenths. */
+const MAX_POSITIONS = 16;
+const MAX_SECONDS = 10;
+/** Where wrist and arm go in a letter that moves, one position after the other. */
+function validate_motion(motion) {
+  if (
+    !only(motion, ["finger", "positions"]) ||
+    !DIGITS.includes(motion.finger) ||
+    !Array.isArray(motion.positions) ||
+    !motion.positions.length ||
+    motion.positions.length > MAX_POSITIONS
+  )
+    fail("invalid_population_edit");
+  let before = 0;
+  const positions = motion.positions.map((each) => {
+    if (
+      !only(each, ["at", "wrist", "arm", "stop"]) ||
+      typeof each.stop !== "boolean" ||
+      !Number.isFinite(each.at)
+    )
+      fail("invalid_population_edit");
+    const at = Math.round(each.at * 100) / 100;
+    if (at <= before || at > MAX_SECONDS) fail("invalid_population_edit");
+    before = at;
+    return {
+      at,
+      wrist: angles(each.wrist),
+      arm: angles(each.arm),
+      stop: each.stop,
+    };
+  });
+  return { finger: motion.finger, positions };
+}
+/**
+ * A shape of the hand: degrees from rest, of the wrist and of the three joints of every finger; in tenths. `arm`: only if the
+ * hand is not in its usual place, centimetres [out, up, ahead]; `motion`: only of what moves.
+ */
 export function validate_hand(shape) {
-  if (!only(shape, ["wrist", "fingers"]) || !only(shape.fingers, DIGITS))
+  const moves = shape?.motion !== undefined,
+    lifted = shape?.arm !== undefined;
+  if (
+    !only(shape, [
+      "wrist",
+      "fingers",
+      ...(lifted ? ["arm"] : []),
+      ...(moves ? ["motion"] : []),
+    ]) ||
+    !only(shape.fingers, DIGITS)
+  )
     fail("invalid_population_edit");
   return {
-    wrist: three_angles(shape.wrist),
+    wrist: angles(shape.wrist),
+    ...(lifted ? { arm: angles(shape.arm) } : {}),
     fingers: Object.fromEntries(
       DIGITS.map((name) => {
         const joints = shape.fingers[name];
         if (!Array.isArray(joints) || joints.length !== 3)
           fail("invalid_population_edit");
-        return [name, joints.map(three_angles)];
+        return [name, joints.map((joint) => angles(joint))];
       }),
     ),
+    ...(moves ? { motion: validate_motion(shape.motion) } : {}),
   };
 }
 
