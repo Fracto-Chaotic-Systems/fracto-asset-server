@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "torch-room-05",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "name": "Torch room 5",
   "description": "The fixed parts of every torch room of torch 5 (numbers 5, 10; 23 rooms): floor and tiers of rough stone blocks in circles round the transport disk, carpet in the world's hue, and the wall of curved stone blocks with its doorway, open at the top and black from 10 m up. 2 rings of emblems (5, 10). The doorway has a frame of pale stone, and over it the arc of eight torches, 1 to 15, burning in the colours of their numbers. A pedestal stands at the place of every emblem, facing the centre. Docents and emblems are not part of it. The door is at +X; positive i is at -Z.",
   "category": "environment",
@@ -128,6 +128,11 @@
       "date": "2026-12-30",
       "action": "generate",
       "description": "The white of the pedestals much brighter (user)."
+    },
+    {
+      "date": "2027-01-01",
+      "action": "generate",
+      "description": "The walking paths come down to the way to the door, by a step or by stairs, and the carpet over them (Mike Hall, 2027-01-01)."
     }
   ],
   "construction": {
